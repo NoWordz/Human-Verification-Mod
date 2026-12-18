@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.niuqu.humanverification.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "Open",
+    "Create",
+    "Join",
+    "Delete",
+    "Game",
+    "Craft",
+    "Render"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

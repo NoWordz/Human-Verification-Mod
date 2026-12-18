@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "$id",
+  "name": "$name",
+  "version": "$version",
+  "environment": "client",
+  "entrypoints": {"client": ["com.niuqu.humanverification.HumanVerificationClient"],"modmenu":["com.niuqu.humanverification.MenuIntegration"]},
+  "mixins": ["humanverification.mixins.json"],
+  "depends": {
+    "java": ">=$jdk", "minecraft": "=$mc", "fabricloader": ">=$loader",
+    "fabric-api": ">=$api", "atomlib": ">=$lib"
+  }
+}

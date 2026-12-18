@@ -1,0 +1,134 @@
+package com.niuqu.humanverification;
+import static org.junit.jupiter.api.Assertions.*;
+import java.util.Random;
+import org.junit.jupiter.api.Test;
+class PolicyTest {
+    final Random rng=new Random(119);
+    final Policy p=new Policy();
+    @Test void legacySettingsKeepTheirIndicesAndDefaultLibrarySplit(){
+        Policy legacy=new Policy();
+        legacy.settings=new int[]{25,7,15,80,5,90,125,3,35,0};
+        p.realPercent=10;
+        p.apply(legacy);
+        assertEquals(50,p.realPercent);
+        assertArrayEquals(new int[]{25,7,15,80,5,90,125,3,35,0},p.settings);
+    }
+    @Test void presetAppliesLibraryPercentIncludingEndpointsAndResetsToHalf(){
+        Policy custom=new Policy();
+        for(int value:new int[]{0,37,100}){
+            custom.realPercent=value;
+            p.apply(custom);
+            assertEquals(value,p.realPercent);
+            assertEquals(10,p.settings.length);
+        }
+        p.apply(new Policy());
+        assertEquals(50,p.realPercent);
+    }
+    @Test void invalidLibraryPercentCannotPartiallyApplyPreset(){
+        Policy invalid=new Policy();
+        invalid.settings[1]=5;
+        p.realPercent=72;
+        for(int value:new int[]{-1,101}){
+            invalid.realPercent=value;
+            assertThrows(IllegalArgumentException.class,invalid::validate);
+            assertThrows(IllegalArgumentException.class,()->p.apply(invalid));
+            assertEquals(72,p.realPercent);
+            assertEquals(0,p.settings[1]);
+        }
+    }
+    @Test void cooldownOnlyLimitsGameplay(){
+        p.settings[1]=5;
+        p.chance[4]=100;
+        p.success(1000);
+        assertEquals(0,p.request(0,2000,rng));
+        assertEquals(-1,p.request(4,300999,rng));
+        assertTrue(p.request(4,301000,rng)>=0);
+    }
+    @Test void defaultEntryAllowsAllGameplayImmediately(){
+        assertEquals(0,p.settings[1]);
+        assertEquals(30,p.settings[2]);
+        p.success(1000);
+        for(int a=4;a<10;a++){
+            p.chance[a]=100;
+            assertTrue(p.request(a,1001,rng)>=0,"action "+a);
+        }
+    }
+    @Test void disablingActiveCooldownAppliesWithoutRejoining(){
+        p.settings[1]=5;
+        p.chance[6]=100;
+        p.success(1000);
+        assertEquals(-1,p.request(6,2000,rng));
+        Policy draft=new Policy();
+        draft.settings[1]=0;
+        draft.chance[6]=100;
+        p.apply(draft);
+        assertTrue(p.request(6,2001,rng)>=0);
+    }
+    @Test void cancellationAndProtection(){
+        p.pending=1<<4;
+        p.protection=30000;
+        assertEquals(-1,p.request(4,29999,rng));
+        assertTrue(p.request(4,30000,rng)>=0);
+        p.success(30100);
+        assertEquals(0,p.pending);
+    }
+    @Test void disabledAndZero(){
+        p.enabled[0]=0;
+        assertEquals(-1,p.request(0,100,rng));
+        for(int i=1;i<100;i++)assertEquals(6,p.request(1,i*100,rng));
+        p.chance[1]=0;
+        assertEquals(-1,p.request(1,10000,rng));
+    }
+    @Test void splitImageWingAndEdges(){
+        var answer=GridAnswer.SHUTTLE;
+        assertFalse(answer.accepts(0x0888));
+        assertTrue(answer.accepts(0x08c8));
+        assertTrue(answer.accepts(0x0ccc));
+        assertFalse(answer.accepts(0x88c8));
+    }
+    @Test void noVisibleDuplicatesAndCorrectReplacement(){
+        SceneDeck d=new SceneDeck();int last=-1;
+        for(int n=0;n<1000;n++){
+            int t=d.nextTarget(rng);assertNotEquals(last,t);last=t;
+            int[] cells=new int[9];
+            for(int i=0;i<9;i++)cells[i]=d.draw(rng,t,i<2,cells);
+            var history=new java.util.HashSet<Integer>();for(int cell:cells)history.add(cell);
+            for(int j=0;j<7;j++){
+                assertEquals(9,java.util.Arrays.stream(cells).distinct().count());
+                assertEquals(9,java.util.Arrays.stream(cells).mapToObj(i->SceneDeck.scene(i).site()).distinct().count());
+                int next=d.draw(rng,t,j<4,cells,history);
+                assertEquals(j<4,SceneDeck.matches(next,t));
+                for(int id:cells){assertNotEquals(id,next);assertNotEquals(SceneDeck.scene(id).site(),SceneDeck.scene(next).site());}
+                assertTrue(history.add(next),"repeated "+SceneDeck.scene(next));
+                cells[0]=next;
+            }
+        }
+    }
+    @Test void staticBiomesAndStructures(){
+        SceneDeck d=new SceneDeck();var topics=new java.util.HashSet<Integer>();
+        for(int n=0;n<1000;n++){
+            int t=d.nextTarget(rng,false);topics.add(t);
+            int[] cells=new int[9];
+            for(int i=0;i<9;i++){
+                boolean hit=i>=9-d.maxMatches(t);
+                cells[i]=d.draw(rng,t,hit,cells);
+                assertEquals(hit,SceneDeck.matches(cells[i],t));
+                if(!hit&&(t==11||t==14))assertFalse(java.util.Set.of("wild4_16.png","wild4_17.png").contains(SceneDeck.scene(cells[i]).file()));
+
+            }
+            assertEquals(9,java.util.Arrays.stream(cells).mapToObj(i->SceneDeck.scene(i).site()).distinct().count());
+        }
+        assertTrue(topics.containsAll(java.util.List.of(3,11,13,14,15,16,17,19)));
+    }
+    @Test void fullDeckBeforeRepeats(){
+        SceneDeck d=new SceneDeck();var ids=new java.util.HashSet<Integer>();
+        for(int i=0;i<SceneDeck.catalog.size();i++)assertTrue(ids.add(d.single(rng)));
+        assertEquals(SceneDeck.catalog.size(),ids.size());
+        for(int id:ids)assertNotNull(SceneDeck.class.getResource("/assets/humanverification/photos/"+SceneDeck.scene(id).file()));
+    }
+    @Test void emptyGridAndOmissions(){
+        assertTrue(new GridAnswer(0,0).accepts(0));
+        assertFalse(new GridAnswer(0,0).accepts(1));
+        assertFalse(new GridAnswer(5,2).accepts(3));
+    }
+}

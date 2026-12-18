@@ -1,0 +1,12 @@
+Original files: https://github.com/scikit-image/scikit-image/tree/v0.22.0/skimage/data/
+Licenses: https://github.com/scikit-image/scikit-image/blob/v0.22.0/skimage/data/_fetchers.py
+camera.png Lav Varshney CC0
+astronaut.png NASA public domain
+chelsea.png Stefan van der Walt CC0
+coffee.png Rachel Michetti CC0
+clock_motion.png Stefan van der Walt public domain
+rocket.jpg SpaceX public domain
+hubble_deep_field.jpg NASA public domain
+brick.png grass.png gravel.png CC0 Textures CC0
+
+real.tsv: target is an English subject tag. legacy_index refers to the original Panel.files order only. Credits and licenses above are inherited from the existing inventory, pending individual verification.

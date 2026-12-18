@@ -1,0 +1,29 @@
+import groovy.json.JsonSlurper
+
+def root = file('../..')
+def identity = new Properties()
+new File(root,'gradle.properties').withReader('UTF-8') { identity.load(it) }
+ext.mod = identity
+version = identity.mod_version
+group = identity.mod_group_id
+
+def json = new JsonSlurper()
+def t = json.parse(new File(root,'versions/targets.json'))[projectDir.name]
+if (!t || new File(root,t.project).canonicalFile != projectDir.canonicalFile) {
+    throw new GradleException("Unregistered target: $projectDir")
+}
+ext.targetSpec = t
+def layers = json.parse(new File(root,'versions/layers.json'))
+def roots = [new File(root,'shared')]
+t.layers.each { name ->
+    def rule = layers[name]
+    if (!rule || rule.loader != t.loader) throw new GradleException("Invalid loader layer: $name")
+    roots << new File(root,"layers/loader/$name")
+}
+roots.each { base ->
+    [sourceSets.main, sourceSets.test].each { src ->
+        src.java.srcDir new File(base,"src/$src.name/java")
+        src.resources.srcDir new File(base,"src/$src.name/resources")
+    }
+}
+layout.buildDirectory.set(file('build/atomlib-consumer'))

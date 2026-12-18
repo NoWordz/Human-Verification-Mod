@@ -1,0 +1,172 @@
+package com.niuqu.humanverification;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.phys.*;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.*;
+import net.minecraft.core.BlockPos;
+import java.util.Random;
+
+public final class VerificationScreen extends Screen {
+ static final LocalData data=LocalData.load();
+ static final Policy p=data.config;
+ final long opened=now();boolean missed,ended;
+ void answer(boolean ok){if(action<0)return;data.record(3,1);if(!ok){missed=true;data.record(4,1);}}
+ void end(int reason){if(action<0||ended)return;ended=true;data.record(0,1);data.record(2,now()-opened);if(reason==1&&!missed)data.record(1,1);if(reason>=5)data.record(reason,1);data.save();}
+ static final Random rng=new Random();
+ static int bypass=-1;
+ static BlockPos lastBlock;
+ static Object miningWorld,miningState;
+ public static void resetMining(){lastBlock=null;miningWorld=miningState=null;}
+ public static Screen suspended;
+ private static final RetryGate retry=new RetryGate();
+ private RetryGate.Target original;
+ public static void checkRetry(){retry.validate();}
+ public static boolean waitingFor(int action){return retry.waitingFor(action);}
+ public static void discardRetry(){retry.clear();}
+ private static RetryGate.Target blockTarget(int action,InteractionHand hand){
+    var m=Minecraft.getInstance();var level=m.level;var player=m.player;
+    var hit=(BlockHitResult)m.hitResult;var pos=hit.getBlockPos().immutable();
+    var state=level.getBlockState(pos);var entity=level.getBlockEntity(pos);
+    var stack=player.getItemInHand(hand).copy();
+    return new RetryGate.Target(action,hand,()->m.level==level&&m.player==player&&player.isAlive()
+        &&m.gui.screen()==null&&m.hitResult instanceof BlockHitResult current
+        &&current.getType()==HitResult.Type.BLOCK&&pos.equals(current.getBlockPos())
+        &&(action==4||hit.getDirection()==current.getDirection())
+        &&level.getBlockState(pos)==state&&level.getBlockEntity(pos)==entity
+        &&ItemStack.matches(stack,player.getItemInHand(hand)));
+ }
+ private record Click(Slot slot,int index,int button,ContainerInput input){}
+ public static boolean craft(Slot slot,int index,int button,ContainerInput input){
+    if(!(slot instanceof ResultSlot)||!slot.hasItem()){retry.clear();return false;}
+    var click=new Click(slot,index,button,input);
+    if(retry.consume(7,click))return false;
+    var m=Minecraft.getInstance();var level=m.level;var player=m.player;
+    var screen=m.gui.screen();var menu=player.containerMenu;
+    var result=slot.getItem().copy();var carried=menu.getCarried().copy();
+    return ask(7,null,new RetryGate.Target(7,click,()->m.level==level&&m.player==player&&player.isAlive()
+        &&m.gui.screen()==screen&&player.containerMenu==menu&&ItemStack.matches(result,slot.getItem())
+        &&ItemStack.matches(carried,menu.getCarried())));
+ }
+ static long now(){return System.nanoTime()/1000000L;}
+ public static boolean ask(int a,Runnable resume){
+    return ask(a,resume,null);
+ }
+ private static boolean ask(int a,Runnable resume,RetryGate.Target target){
+    retry.clear();
+    if(bypass==a){bypass=-1;return false;}
+    Minecraft m=Minecraft.getInstance();
+    Screen parent=m.gui.screen();
+    if(parent instanceof VerificationScreen)return true;
+    int service=p.request(a,now(),rng);
+    if(service<0)return false;
+    if(a==7)suspended=parent;
+    try{
+        var screen=new VerificationScreen(parent,a,service,resume);
+        screen.original=target;
+        m.gui.setScreen(screen);
+    }finally{suspended=null;}
+    return true;
+ }
+ public static boolean mine(boolean fresh){
+    var mc=Minecraft.getInstance();
+    if(!(mc.hitResult instanceof BlockHitResult b)||b.getType()!=HitResult.Type.BLOCK)return false;
+    var state=mc.level.getBlockState(b.getBlockPos());
+    if(!fresh && miningWorld==mc.level&&state==miningState&&b.getBlockPos().equals(lastBlock))return false;
+    miningWorld=mc.level;miningState=state;
+    lastBlock=b.getBlockPos();
+    if(fresh&&retry.consume(4,InteractionHand.MAIN_HAND))return false;
+    return ask(4,null,blockTarget(4,InteractionHand.MAIN_HAND));
+ }
+ public static int classify(InteractionHand hand){
+    var m=Minecraft.getInstance();var player=m.player;
+    if(player==null||m.level==null||player.isUsingItem()||m.gameMode==null)return -1;
+    if(m.hitResult instanceof EntityHitResult)return 8;
+    if(!(m.hitResult instanceof BlockHitResult b)||b.getType()!=HitResult.Type.BLOCK)return -1;
+    var pos=b.getBlockPos();var state=m.level.getBlockState(pos);var block=state.getBlock();
+    boolean usable=state.getMenuProvider(m.level,pos)!=null||block instanceof BedBlock||block instanceof DoorBlock||block instanceof LeverBlock||block instanceof ButtonBlock||block instanceof TrapDoorBlock||block instanceof FenceGateBlock;
+    if(!usable||player.isSecondaryUseActive()&&(!player.getMainHandItem().isEmpty()||!player.getOffhandItem().isEmpty()))return player.getItemInHand(hand).getItem() instanceof BlockItem?5:-1;
+    return block instanceof BedBlock?9:6;
+ }
+ public static boolean use(InteractionHand hand,int a){
+    if(a==5)return !retry.consume(5,hand)&&ask(a,null,blockTarget(a,hand));
+    var m=Minecraft.getInstance();var player=m.player;var mode=m.gameMode;
+    var stack=player.getItemInHand(hand).copy();
+    if(m.hitResult instanceof EntityHitResult e){var target=e.getEntity();
+        return ask(a,()->{if(m.gameMode==mode&&target.isAlive()&&target.level()==m.level&&player.isWithinEntityInteractionRange(target,0)&&net.minecraft.world.item.ItemStack.matches(stack,player.getItemInHand(hand)))mode.interact(player,target,e,hand);});}
+    var b=(BlockHitResult)m.hitResult;var pos=b.getBlockPos();var state=m.level.getBlockState(pos);var entity=m.level.getBlockEntity(pos);
+    return ask(a,()->{if(m.gameMode==mode&&m.level.getBlockState(pos)==state&&m.level.getBlockEntity(pos)==entity&&player.isWithinBlockInteractionRange(pos,0)&&net.minecraft.world.item.ItemStack.matches(stack,player.getItemInHand(hand)))mode.useItemOn(player,hand,b);});
+ }
+ boolean restoring;
+ void restore(){restoring=true;minecraft.gui.setScreen(parent);}
+ final Screen parent; final int action; final Runnable resume;
+ final Object world,owner;int damage;
+ final Panel panel=new Panel(this);
+ VerificationScreen(Screen from,int a,int kind,Runnable run){
+    super(Component.translatable("screen.humanverification.title"));parent=from;action=a;resume=run;
+    world=minecraft.level;owner=minecraft.player;damage=owner==null?0:minecraft.player.hurtTime;
+    panel.start(kind);
+ }
+ @Override public boolean isPauseScreen(){return minecraft.getSingleplayerServer()!=null&&!minecraft.getSingleplayerServer().isPublished();}
+ @Override public void tick(){
+    if(world!=minecraft.level||owner!=minecraft.player||owner!=null&&!minecraft.player.isAlive()){minecraft.gui.setScreen(null);return;}
+    if(action==7&&parent instanceof AbstractContainerScreen<?> c&&c.getMenu()!=minecraft.player.containerMenu){minecraft.gui.setScreen(null);return;}
+    if(owner!=null&&!isPauseScreen()&&minecraft.player.hurtTime>damage){end(6);if(action>=0)p.protection=now()+p.settings[2]*1000L;restore();return;}
+    if(owner!=null)damage=minecraft.player.hurtTime;
+    panel.update();
+ }
+ void finish(){
+    if(minecraft.gui.screen()!=this)return;
+    end(1);if(action>=0)p.success(now());
+    restore();
+    if(original!=null)retry.arm(original);
+    if(resume!=null&&minecraft.level==world&&minecraft.player==owner){
+        bypass=action;try{resume.run();}finally{bypass=-1;}
+    }
+ }
+ @Override public void onClose(){
+    if(ended||panel.back()||action>=0&&panel.phase==3)return;
+    end(5);if(action>=4)p.pending|=1<<action;restore();
+ }
+ @Override public void removed(){
+    resetMining();end(0);panel.close();
+    if(!restoring&&action==7&&parent instanceof AbstractContainerScreen<?> c&&owner!=null&&owner==minecraft.player&&c.getMenu()==minecraft.player.containerMenu)c.removed();
+ }
+ // The in-world panel supplies its own dimmer. Keep the menu panorama blur.
+ @Override protected void extractBlurredBackground(net.minecraft.client.gui.GuiGraphicsExtractor graphics){
+    if(minecraft.level==null)super.extractBlurredBackground(graphics);
+ }
+ public void draw(){var mouse=minecraft.mouseHandler;var window=minecraft.getWindow();
+    panel.draw(width,height,mouse.getScaledXPos(window),mouse.getScaledYPos(window),mouse.isLeftPressed());}
+ @Override public boolean mouseClicked(MouseButtonEvent e,boolean twice){if(e.button()==InputConstants.MOUSE_BUTTON_LEFT)panel.click(e.x(),e.y());return true;}
+ @Override public boolean mouseDragged(MouseButtonEvent e,double dx,double dy){panel.drag(e.x(),false);return true;}
+ @Override public boolean mouseReleased(MouseButtonEvent e){panel.drag(e.x(),true);return true;}
+ @Override public boolean mouseScrolled(double x,double y,double dx,double dy){panel.turn(dy>0?-1:1);return true;}
+ @Override public boolean charTyped(CharacterEvent e){
+    if(!panel.editingNumber())return super.charTyped(e);
+    panel.typeDigit(e.codepoint());return true;
+ }
+ @Override public boolean keyPressed(KeyEvent e){
+    if(panel.editingNumber()){
+        if(e.key()==InputConstants.KEY_ESCAPE)panel.finishNumber(false);
+        else switch(e.shortcutKey()){
+            case InputConstants.KEYCODE_RETURN,InputConstants.KEYCODE_NUMPADENTER->panel.finishNumber(true);
+            case InputConstants.KEYCODE_BACKSPACE->panel.eraseNumber(false);
+            case InputConstants.KEYCODE_DELETE->panel.eraseNumber(true);
+        }
+        return true;
+    }
+    switch(e.shortcutKey()){
+    case InputConstants.KEYCODE_LEFT->panel.turn(-1);
+    case InputConstants.KEYCODE_RIGHT->panel.turn(1);
+    case InputConstants.KEYCODE_RETURN->panel.submit();
+    default->{return super.keyPressed(e);}
+ }return true;}
+}

@@ -1,0 +1,9 @@
+{
+  "26.3-fabric": {
+    "project":"platforms/26.3-fabric", "minecraft":"26.3", "loader":"Fabric",
+    "loader_version":"0.20.1", "fabric_api":"0.169.4+26.3", "java":25,
+    "loader_min":"0.19.5", "fabric_api_min":"0.166.2",
+    "gradle":"9.9.4", "mappings":"official", "buildable":false,
+    "layers":["fabric"], "note":"开发中，未进入分发"
+  }
+}

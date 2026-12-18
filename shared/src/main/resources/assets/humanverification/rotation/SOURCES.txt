@@ -1,0 +1,24 @@
+Rotation photographs / 旋转题实物照片
+
+The following photographs by Evan-Amos are public domain as stated on their
+Wikimedia Commons file pages. The bundled PNGs are the Wikimedia 500 px
+transparent thumbnails, unchanged. No generative AI was used.
+下列实物照片由 Evan-Amos 拍摄，来源页声明为公有领域。直接使用维基共享资源
+提供的透明缩略图，未使用生成式 AI。正立校正角度只用于显示，不参与判题。
+
+game_boy.png — Nintendo Game Boy, dated 2014-11-18, PD-author (Evan-Amos).
+Original photograph Game-Boy-FL.jpg converted to PNG with white background
+removed by Commons contributors. Display correction: -20 degrees.
+https://commons.wikimedia.org/wiki/File:Game-Boy-FL.png
+https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Game-Boy-FL.png/500px-Game-Boy-FL.png
+SHA-256 be5e86ed1249d97d7c70744dc106a53cac77bd3187e85b7d0c77cbe1a27fcdd8
+
+controller.png — Xbox 360 S controller, 2011-11-22, own work by Evan-Amos,
+released into the public domain by the copyright holder. Display correction: -13 degrees.
+https://commons.wikimedia.org/wiki/File:Xbox-360-S-Controller.png
+https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Xbox-360-S-Controller.png/500px-Xbox-360-S-Controller.png
+SHA-256 6721608191dfedf9b73c4f531d4430ff43cbcf0a2b461231362c2ea22461c4cd
+
+This dedication covers photographs only. Minecraft item textures are read from
+the active client resource packs at runtime and are not redistributed here.
+公有领域声明仅适用于照片。MC 物品贴图运行时读取当前客户端资源包，不随此目录分发。

@@ -1,0 +1,29 @@
+before panel
+screen set
+追加图片 %
+直接通过 %
+空题 %
+缩放 %
+遮罩 %
+HV capture 80
+HV capture 100
+selection=1
+HV capture 120
+selection=0
+HV capture 140
+HV capture 160
+HV capture 180
+HV capture 200
+HV capture 220
+PASS 200 rounds 100 wrong 100 correct swaps=830
+tab=0
+tab=1
+tab=2
+tab=3
+tab=4
+tab=5
+tab=6
+10 tabs, 10 distinct weights PASS
+percent=73
+flower_pot
+controller

@@ -1,0 +1,25 @@
+const $=s=>document.querySelector(s),pages=['概览','触发策略','验证服务','测试验证','难度设置','外观设置','配置预设'],types=['勾选验证','静态九宫格','动态九宫格','4×4 分割图','旋转验证','滑块拼图','自动检测'],actions=['进入已有存档','创建新世界','加入服务器','删除存档','破坏方块','放置方块','功能方块交互','合成物品','实体交互','使用床睡觉']
+const defaults={prob:[100,100,100,100,2,2,10,5,10,30],more:[30,0,30],on:types.map(()=>1),weights:[[100,0,0,0,0,0,0],[80,0,0,0,0,0,20],[20,0,0,0,0,0,80],[0,20,60,20,0,0,0],[0,50,20,15,10,5,0],[0,15,10,10,15,50,0],[0,15,10,10,50,15,0],[0,20,10,50,10,10,0],[0,15,10,10,50,15,0],[60,10,0,0,10,0,20]],mix:[70,50,30,20,40,40,20,1,1],range:[[1,3],[2,4],[1,2],[1,3],[1,1],[1,3]],time:[10,120],look:[100,2,28,1]}
+let cfg=structuredClone(defaults),saved=[],page=3,service=1,act=0,toastTimer,epoch=0
+function toast(s){let o=$('output');o.textContent=s;o.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>o.hidden=true,2400)}
+function valid(v,t){return Array.isArray(t)?Array.isArray(v)&&v.length===t.length&&t.every((a,i)=>valid(v[i],a)):typeof t==='number'?Number.isInteger(v)&&v>=0&&v<=9999:v&&Object.keys(t).every(k=>valid(v[k],t[k]))}
+try{let data=JSON.parse(localStorage.getItem('hv.draft.1'));if(data){if(!valid(data.cfg,defaults)||!Array.isArray(data.saved)||!data.saved.every(x=>valid(x,defaults)))throw Error('配置格式错误');cfg=data.cfg;saved=data.saved}}catch(e){toast('未读取本地配置：'+e.message)}
+function save(){try{localStorage.setItem('hv.draft.1',JSON.stringify({cfg,saved}));toast('已保存到本机浏览器')}catch(e){toast('仅本次有效：'+e.message)}}
+const paths=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M14 2 4 14h7l-1 8 10-13h-7z','M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 11l3 3 5-5','M5 3v18l15-9z','M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z','M3 4h18v13H3zM12 17v4m-5 0h10','M2 8V5h8l2 3h10v12H2z','M4 11a8 8 0 1 1 2 7M4 4v7h7']
+const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i]+'"/></svg>'
+function row(s,x){return '<div class="row"><span>'+s+'</span>'+x+'</div>'}
+function num(k,i,min=0,max=100){let a=k.split('.').reduce((o,j)=>o[j],cfg);return '<input aria-label="'+k+i+'" type=number min='+min+' max='+max+' value='+a[i]+' onchange="change(this, cfg.'+k.replace(/\.(\d+)/,'[$1]')+','+i+')">'}
+function change(el,a,i){a[i]=el.value=Math.min(+el.max,Math.max(+el.min,Math.round(+el.value||0)));if(cfg.range.includes(a)&&a[0]>a[1])a[1-i]=a[i];if(page===2||page===4)show(page)}
+function check(k,i){return '<input type=checkbox aria-label="启用" '+(cfg[k][i]?'checked':'')+' onchange="cfg.'+k+'['+i+']=+this.checked;show(page)">'}
+function warn(i){return cfg.weights[i].some((x,j)=>x&&cfg.on[j])?'':'<small class="warn">当前操作没有可用的验证服务</small>'}
+function show(p){page=p;epoch++;$('nav').innerHTML=pages.map((s,i)=>'<button class="'+(i===p?'active':'')+'" onclick="show('+i+')">'+icon(i)+s+'</button>').join('');$('.top span').textContent=pages[p]
+ let title='<div class="head"><h1>'+pages[p]+'</h1>',html='';if(p===3)return preview(title)
+ if(!p){html='<p>示例数据 · 测试验证不计入统计</p><div class="stats">'+['本次游戏','今日','历史累计'].map((s,i)=>'<section><h3>'+s+'</h3>'+['验证次数','首次通过率','平均耗时','累计耗时','答题数','答错次数','答题正确率','主动取消','受伤中断'].map((n,j)=>row(n,[10,'80%','6 秒','1 分钟',20,2,'90%',1,0].map((v,k)=>[1,2,6].includes(k)?v:parseInt(v)*[1,3,24][i]+(k===3?' 分钟':''))[j])).join('')+'</section>').join('')+'</div>'}
+ if(p===1)html='<p>操作触发概率（%） · 游戏内按风险评分调整，草稿不拦截游戏操作。</p>'+actions.map((s,i)=>row(s+warn(i),num('prob',i))).join('')+['进档追加图片题（%）','共享冷却（分钟）','受伤保护（秒）'].map((s,i)=>row(s,num('more',i,0,i?9999:100))).join('')
+ if(p===2)html=row('全局启停 / 当前操作权重'+warn(act),'<select onchange="act=this.selectedIndex;show(2)">'+actions.map((a,i)=>'<option '+(i===act?'selected':'')+'>'+a+'</option>').join('')+'</select>')+types.map((s,i)=>row(s,check('on',i)+num('weights.'+act,i,0,999))).join('')+'<h3>分支与素材</h3>'+['自动检测直接通过（%）','追加 · 静态权重','追加 · 动态权重','追加 · 分割权重','现实照片权重（仅配置）','游戏截图权重（仅配置）','混合权重（仅配置）','图片转正权重','模型方向权重'].map((s,i)=>row(s,num('mix',i))).join('')
+ if(p===4)html=['静态九宫格（轮）','动态补图（次）','分割图（轮）','旋转验证（轮）','滑块拼图（轮）','自动检测（秒）'].map((s,i)=>row(s,num('range.'+i,0,1,30)+' 至 '+num('range.'+i,1,1,30))).join('')+row('九宫格空题概率（%）',num('time',0))+row('空闲超时（秒，0 关闭）',num('time',1,0,9999))
+ if(p===5)html=row('验证界面缩放（%）',num('look',0,75,140))+row('背景模糊（px）',num('look',1,0,12))+row('遮罩浓度（%）',num('look',2))+row('过渡动画',check('look',3))+'<p>切换到测试验证查看效果，小窗口自动适配。</p>'
+ if(p===6)html='<p>草稿示例：轻度 / 高频分别将局内基础概率减半 / 翻倍，适度采用默认值。应用后可另行保存。</p>'+['轻度整蛊','适度整蛊','高频折磨',...saved.map((_,i)=>'自定义 '+(i+1))].map((s,i)=>row(s,'<button onclick="preset('+i+')">应用</button>')).join('')+'<button onclick="saved.push(structuredClone(cfg));save();show(6)">＋ 保存当前为自定义预设</button>'
+ $('article').innerHTML=title+'</div>'+(p?'<section>'+html+'<div class="buttons"><button onclick="cfg=structuredClone(defaults);show(page);toast(&quot;已恢复全部默认值，保存后生效于下次打开&quot;)">全部恢复默认</button><button class="blue" onclick="save()">保存更改</button></div></section>':html)
+}
+function preset(i){cfg=structuredClone(i<3?defaults:saved[i-3]);if(i<3)cfg.prob=cfg.prob.map((x,j)=>j<4?x:Math.round(x*[.5,1,2][i]));toast('已应用到当前草稿')}

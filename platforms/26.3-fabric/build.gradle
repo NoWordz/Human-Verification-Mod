@@ -1,0 +1,44 @@
+plugins { id 'fabric-loom' version '1.20.2' }
+apply from: '../../gradle/layers.gradle'
+
+def t = targetSpec
+def repo = providers.gradleProperty('atomlibMavenRepo').orElse(providers.environmentVariable('ATOMLIB_MAVEN_REPO'))
+if (!repo.present || !file(repo.get()).isDirectory()) throw new GradleException('Set ATOMLIB_MAVEN_REPO to AtomLib test-maven')
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = file(repo.get()).toURI() } }
+        filter { includeGroup 'com.atom.lib' }
+    }
+    mavenCentral()
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:$t.minecraft"
+    implementation "net.fabricmc:fabric-loader:$t.loader_version"
+    implementation "net.fabricmc.fabric-api:fabric-api:$t.fabric_api"
+    implementation "com.atom.lib:atomlib-$projectDir.name:$mod.atomlib_version"
+    if (providers.gradleProperty('modMenuJar').present) compileOnly files(providers.gradleProperty('modMenuJar').get())
+    else compileOnly 'com.terraformersmc:modmenu:21.0.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+configurations { policyRuntime { canBeConsumed = false } }
+dependencies {
+    policyRuntime 'org.junit.jupiter:junit-jupiter:5.11.4'
+    policyRuntime 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+test {
+    useJUnitPlatform()
+    classpath = files(sourceSets.main.output, sourceSets.test.output, configurations.policyRuntime)
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(t.java) }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+def fields = [id:mod.mod_id, name:mod.mod_name, version:version, mc:t.minecraft, loader:t.loader_min,
+              api:t.fabric_api_min, lib:mod.atomlib_version, jdk:t.java]
+processResources {
+    inputs.properties fields
+    filesMatching('fabric.mod.json') { expand(fields) }
+}
+jar {
+    archiveFileName = "${mod.mod_name}-$t.loader-$t.minecraft-v${project.version}.jar"
+}

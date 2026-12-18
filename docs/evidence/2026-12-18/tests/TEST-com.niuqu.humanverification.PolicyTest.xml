@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.niuqu.humanverification.PolicyTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-18T14:07:34.656Z" hostname="E33EPUS" time="0.197">
+  <properties/>
+  <testcase name="presetAppliesLibraryPercentIncludingEndpointsAndResetsToHalf()" classname="com.niuqu.humanverification.PolicyTest" time="0.012"/>
+  <testcase name="fullDeckBeforeRepeats()" classname="com.niuqu.humanverification.PolicyTest" time="0.012"/>
+  <testcase name="cancellationAndProtection()" classname="com.niuqu.humanverification.PolicyTest" time="0.001"/>
+  <testcase name="cooldownOnlyLimitsGameplay()" classname="com.niuqu.humanverification.PolicyTest" time="0.0"/>
+  <testcase name="noVisibleDuplicatesAndCorrectReplacement()" classname="com.niuqu.humanverification.PolicyTest" time="0.106"/>
+  <testcase name="emptyGridAndOmissions()" classname="com.niuqu.humanverification.PolicyTest" time="0.002"/>
+  <testcase name="defaultEntryAllowsAllGameplayImmediately()" classname="com.niuqu.humanverification.PolicyTest" time="0.001"/>
+  <testcase name="disabledAndZero()" classname="com.niuqu.humanverification.PolicyTest" time="0.001"/>
+  <testcase name="legacySettingsKeepTheirIndicesAndDefaultLibrarySplit()" classname="com.niuqu.humanverification.PolicyTest" time="0.001"/>
+  <testcase name="splitImageWingAndEdges()" classname="com.niuqu.humanverification.PolicyTest" time="0.001"/>
+  <testcase name="disablingActiveCooldownAppliesWithoutRejoining()" classname="com.niuqu.humanverification.PolicyTest" time="0.0"/>
+  <testcase name="invalidLibraryPercentCannotPartiallyApplyPreset()" classname="com.niuqu.humanverification.PolicyTest" time="0.001"/>
+  <testcase name="staticBiomesAndStructures()" classname="com.niuqu.humanverification.PolicyTest" time="0.046"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
