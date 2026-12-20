@@ -1,0 +1,124 @@
+{
+  "java": "C:\\Program Files\\Microsoft\\jdk-25.0.5.21-hotspot\\bin/java.exe",
+  "memePages": false,
+  "loader": "net.fabricmc:fabric-loader:0.20.1",
+  "candidateSha256": "C50BBD23303AEB49D1CB363AB7F0B850CF7F35456EC95D7A049E62B017A41D87",
+  "hashes": [
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[模组菜单] modmenu-21.0.1.jar",
+      "Hash": "D7BE5D007B1D908EE3C3109E337B208D94E6EF7DD6BD143397237A0E03579005"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[钠 · 扩展] sodium-extra-fabric-0.9.4+mc26.3.jar",
+      "Hash": "FB0A24FA4D46F3669B827E73B7F33BE8B48821FDCA3DEA3D283022330BF6A874"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[钠] sodium-fabric-0.9.3-beta.1+mc26.3.jar",
+      "Hash": "84CDB90D273AADBC00CDDBCC82EDE6E44FD33AC635F23C1D43FEC28CC43B9BD6"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[实体渲染机制优化] entityculling-fabric-1.12.1-mc26.3.jar",
+      "Hash": "60B9A5490A0EBA5CAA9BCB679B1A1E700A5D63DCD82D721E0D238477C0DFAF0F"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[输入法冲突修复] IMBlocker-7.3.3-fabric-26.1.jar",
+      "Hash": "6ED1C12C585746C11E3837134775F64AF68747D6C8B354B7B710A280770398C8"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[铁氧体磁芯] ferritecore-9.0.0-fabric.jar",
+      "Hash": "213966C72ED967ACC7392BEB28A866FBA301FF56B9976C2E7801C2DB7DE6BF22"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[文本占位符 API] placeholder-api-3.2.0+26.3.jar",
+      "Hash": "D9A5351B42A8D79CFC2E7F2A471472F9E4DFF3B13874C8D420DBB93600B91A85"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[Xaero的世界地图] xaeroworldmap-fabric-26.3-1.47.2.jar",
+      "Hash": "815FBFD7DA1E0C3B6A7A05227B7B342C7857FE6AB0FE42F072E14F8DFC19E1F8"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[Xaero的小地图] xaerominimap-fabric-26.3-26.6.2.jar",
+      "Hash": "418F8B1481CFA133D366C2224ECDDEC79CC466152754FEBCB1B386137E2D5F71"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\AtomChat-Fabric-26.3-v1.2.3.jar",
+      "Hash": "A78916C678F3301109C8328E72438F3A72D10D56DD75D010334EEA61EAE076E8"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\AtomChat-Voice-Fabric-26.3-v0.3.0.jar",
+      "Hash": "09567EFE5445017114EB1631110E7E8DFEA5732539E2D5309A2ECC80E79EBFC8"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\AtomLib-Fabric-26.3-v0.10.0-hotfix.jar",
+      "Hash": "C23455FC7D833A54F71474A757155097CCA2BB2701E629506BC41DE6239FAE46"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\fabric-api-0.166.2+26.3.jar",
+      "Hash": "E8ACACC7836F39237C83C2A664B039647EE36F93822797ACC40CDA44666002EA"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\Female-Gender-Mod-5.0.0+mc26.3-fabric.jar",
+      "Hash": "0E0A310861E4B445985996765E6572A46B7249774F45F1E184C6CFD007193E8A"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\fgmplus-fabric-26.3-1.7.0-26.3-test.2.jar",
+      "Hash": "1AAD5BF82008F502C70FD20BC970286CA2A17AA8CEEFEA116DDAF551E4124488"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\ImmediatelyFast-Fabric-1.17.1+26.3.jar",
+      "Hash": "4B346661CD0811D98A6DF8C9FAEB8FAFD9326AB88248430E8BEC845EF1FF6DCA"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\iris-fabric-1.11.7+mc26.3.jar",
+      "Hash": "83AB4D3013DD56AC05AE503A2F596968911001C4EF3D82C59C5C79E64C34DD98"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\modernfix-5.27.21-build.2.jar",
+      "Hash": "9B87DBCBED2A0DAAE939B82613648C2FC498B7FB73AC88534057BCB29CEE2486"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\ModernUI-Lumen-Fabric-26.3-3.13.0.16-universal.jar",
+      "Hash": "F74EB1D7F12883E63186E5961B190E33E51CBD73D56DAF02DEE8A3B679C98CFA"
+    },
+    {
+      "Path": "D:\\Human Verification-Main\\platforms\\26.3-fabric\\build\\atomlib-consumer\\libs\\Human Verification-Fabric-26.3-v0.0.0-dev.jar",
+      "Hash": "C50BBD23303AEB49D1CB363AB7F0B850CF7F35456EC95D7A049E62B017A41D87"
+    },
+    {
+      "Path": "D:\\Myworld\\.minecraft\\libraries\\net\\fabricmc\\fabric-loader\\0.20.1\\fabric-loader-0.20.1.jar",
+      "Hash": "D0C5A082E07410AAFF9DE7AB196AA6B4236002870F9BA3AD5C1260FCCE5110AD"
+    }
+  ],
+  "instance": "26.3-Fabric",
+  "rapidPages": false,
+  "versionJson": "D:/Myworld/.minecraft/versions/26.3-Fabric/26.3-Fabric.json",
+  "candidate": "D:\\Human Verification-Main\\platforms\\26.3-fabric\\build\\atomlib-consumer\\libs\\Human Verification-Fabric-26.3-v0.0.0-dev.jar",
+  "baseline": false,
+  "scalePages": false,
+  "id": "cca0b7c5d6724aca95a0bfbd1cbf9c2e",
+  "traceCrash": true,
+  "startedUtc": "2026-12-20T10:19:42.7351235+00:00",
+  "stackPreTouch": false,
+  "mods": [
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[模组菜单] modmenu-21.0.1.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[钠 · 扩展] sodium-extra-fabric-0.9.4+mc26.3.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[钠] sodium-fabric-0.9.3-beta.1+mc26.3.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[实体渲染机制优化] entityculling-fabric-1.12.1-mc26.3.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[输入法冲突修复] IMBlocker-7.3.3-fabric-26.1.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[铁氧体磁芯] ferritecore-9.0.0-fabric.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[文本占位符 API] placeholder-api-3.2.0+26.3.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[Xaero的世界地图] xaeroworldmap-fabric-26.3-1.47.2.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\[Xaero的小地图] xaerominimap-fabric-26.3-26.6.2.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\AtomChat-Fabric-26.3-v1.2.3.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\AtomChat-Voice-Fabric-26.3-v0.3.0.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\AtomLib-Fabric-26.3-v0.10.0-hotfix.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\fabric-api-0.166.2+26.3.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\Female-Gender-Mod-5.0.0+mc26.3-fabric.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\fgmplus-fabric-26.3-1.7.0-26.3-test.2.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\ImmediatelyFast-Fabric-1.17.1+26.3.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\iris-fabric-1.11.7+mc26.3.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\modernfix-5.27.21-build.2.jar",
+    "D:\\Myworld\\.minecraft\\versions\\26.3-Fabric\\mods\\ModernUI-Lumen-Fabric-26.3-3.13.0.16-universal.jar",
+    "D:\\Human Verification-Main\\platforms\\26.3-fabric\\build\\atomlib-consumer\\libs\\Human Verification-Fabric-26.3-v0.0.0-dev.jar"
+  ]
+}

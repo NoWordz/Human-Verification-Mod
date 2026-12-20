@@ -1,0 +1,52 @@
+world screen=null overlay=null distance=32
+world cap=260 reason=NONE
+kawase-static-off-unguarded guard=false blur=0 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=null
+kawase-static-off-unguarded cap=260 reason=NONE
+kawase-static-off-unguarded-end guard=false blur=0 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=null
+kawase-static-on-unguarded guard=false blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=8, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=0]
+kawase-static-on-unguarded cap=260 reason=NONE
+kawase-static-on-unguarded-end guard=false blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=8, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=0]
+kawase-static-on-guard guard=true blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=8, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=0]
+kawase-static-on-guard cap=60 reason=NONE
+kawase-static-on-guard-end guard=true blur=2 visual=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false] key=Key[source=8, width=1920, height=1080, divisor=4, passes=2, radius=1.0, revision=0]
+panel cap=60 reason=NONE
+mode=REDUCED actual=Frame[progress=1.0, mode=REDUCED, quality=LOW_BLUR, closed=false]
+mode=OFF actual=Frame[progress=1.0, mode=OFF, quality=LOW_BLUR, closed=false]
+mode=FULL actual=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false]
+rapid-console first=13894191 paint=13894191 quality=LOW_BLUR
+rapid-console before=2 guard=true frame=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false] firstPaint=13894191 paint=13894265 options=0.12231405 opacity=0.4778281,0.0
+rapid-console options=0.12231405 shell=1.0 y=0.0
+rapid-console first=13894343 paint=13894343 quality=LOW_BLUR
+rapid-console before=4 guard=true frame=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false] firstPaint=13894343 paint=13894503 options=0.2644628 opacity=0.8059484,0.0
+rapid-console options=0.2644628 shell=1.0 y=0.0
+rapid-console first=13894567 paint=13894567 quality=LOW_BLUR
+rapid-console before=3 guard=true frame=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false] firstPaint=13894567 paint=13894624 options=0.09421488 opacity=0.385875,0.0
+rapid-console options=0.09421488 shell=1.0 y=0.0
+rapid-console settled paintMs=613 options=1.0
+image cap=60 reason=NONE
+rapid-trust first=14021343 paint=14021343 quality=MERGED
+rapid-trust before=2 guard=true frame=Frame[progress=1.0, mode=FULL, quality=MERGED, closed=false] firstPaint=14021343 paint=14021409 options=1.0 opacity=1.0,1.0
+rapid-trust options=1.0 shell=1.0 y=0.0
+rapid-trust first=14021427 paint=14021427 quality=MERGED
+rapid-trust before=4 guard=true frame=Frame[progress=1.0, mode=FULL, quality=MERGED, closed=false] firstPaint=14021427 paint=14021493 options=1.0 opacity=1.0,1.0
+rapid-trust options=1.0 shell=1.0 y=0.0
+rapid-trust first=14021513 paint=14021513 quality=MERGED
+rapid-trust before=3 guard=true frame=Frame[progress=1.0, mode=FULL, quality=MERGED, closed=false] firstPaint=14021513 paint=14021576 options=1.0 opacity=1.0,1.0
+rapid-trust options=1.0 shell=1.0 y=0.0
+rapid-trust settled paintMs=612 options=1.0
+exit-tail progress=0.24 y=18.12093 alpha=0.09325116
+kawase-dynamic-off-unguarded guard=false blur=0 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=null
+kawase-dynamic-off-unguarded cap=60 reason=OUT_OF_LEVEL_MENU
+kawase-dynamic-off-unguarded-end guard=false blur=0 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=null
+kawase-dynamic-on-unguarded guard=false blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=8, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=-9223372036854775808]
+kawase-dynamic-on-unguarded cap=60 reason=OUT_OF_LEVEL_MENU
+kawase-dynamic-on-unguarded-end guard=false blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=8, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=-9223372036854775808]
+entry-neutral draws=1 local=180,250 hover=[0.0, 0.0, 0.0]
+entry-check draws=1 local=180,250 hover=[0.0, 0.0, 0.0]
+entry-privacy draws=1 local=180,250 hover=[0.0, 0.0, 0.0]
+entry-terms draws=1 local=180,250 hover=[0.0, 0.0, 0.0]
+recorded file=D:\Human Verification-Main\build\instanceqa\70a1c0fc8b4f48cb84cddd1f9bf16694\game\config\humanverification-trust.dat live=Stats[seen=1, passed=1, clean=1, quit=0, hurt=0, millis=7026] disk=Stats[seen=1, passed=1, clean=1, quit=0, hurt=0, millis=7026] total=Stats[seen=1, passed=1, clean=1, quit=0, hurt=0, millis=7026]
+after-replay file=D:\Human Verification-Main\build\instanceqa\70a1c0fc8b4f48cb84cddd1f9bf16694\game\config\humanverification-trust.dat live=Stats[seen=1, passed=1, clean=1, quit=0, hurt=0, millis=7026] disk=Stats[seen=1, passed=1, clean=1, quit=0, hurt=0, millis=7026] total=Stats[seen=1, passed=1, clean=1, quit=0, hurt=0, millis=7026]
+reloaded before 5
+reloaded before 19
+reloaded before 34

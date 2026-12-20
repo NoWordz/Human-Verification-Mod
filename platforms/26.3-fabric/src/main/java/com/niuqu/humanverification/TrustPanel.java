@@ -94,12 +94,13 @@ public final class TrustPanel {
         p.button(25+hits.size(),x,y,w,h,label,primary);
         hits.add(new Hit(x,y,w,h,run));
     }
-    private void line(int y,String label){p.text(label,210,y,484,17,dark,false);}
+    private void line(int y,String label){p.region(210,y-18,484,y+18,17,dark,false,true,HvTokens.TYPE_COMPACT_LINE,label);}
     private void row(int i,String label,String value){
         int y=76+i*44;
         p.listRow(i,204,y,496,41);
-        p.text(label,218,y+20,275,16,dark,false);
-        p.text(value,501,y+20,190,16,blue,true);p.page.end();
+        int gap=HvTokens.LAYOUT_GAP;
+        p.region(218,y+1,207,y+40,16,dark,false,true,HvTokens.TYPE_COMPACT_LINE,label);
+        p.flow(425+gap,y+1,690-425-gap,y+40,16,blue,true,HvTokens.TYPE_COMPACT_LINE,value);p.page.end();
     }
     private static final String[] TABS={"身份概览","验证统计","验证图鉴","成就","风控报告","背景档案","本地资料"};
     private String title(int i){return t("tab"+i,TABS[i]);}
@@ -110,7 +111,7 @@ public final class TrustPanel {
         hits.clear();
         p.box(0,0,184,500,0xff15243d);
         PanelArt.icon(p,-1,25,32,29);
-        p.text(p.t("trust"),47,32,132,18,white,false);
+        p.caption(p.t("trust"),42,5,Panel.NAV-42,54,18,white,false);
         for(int i=0;i<TABS.length;i++){
             int index=i,y=69+46*i;
             p.nav(i,y,44,i==tab,title(i));
@@ -141,7 +142,7 @@ public final class TrustPanel {
         if(book.discovered()>0)p.box(222,178,458f*book.discovered()/COUNT,6,blue);
         row(4,t("mastered","已通过题目"),book.mastered()+" / "+COUNT);
         row(5,t("checks","验证次数"),""+book.sum(-1).seen());
-        line(379,t("hint","完成或退出实际验证后收录。练习不计入档案。"));
+        p.prose(210,356,484,434-HvTokens.LAYOUT_GAP,17,dark,false,t("hint","完成或退出实际验证后收录。练习不计入档案。"));
         button(204,434,240,44,title(2),true,()->select(2));
         button(460,434,240,44,title(5),false,()->select(5));
     }
@@ -165,19 +166,20 @@ public final class TrustPanel {
             p.text(brandName(b),262,98,410,21,blue,false);
             String play=switch(k){
                 case 7 -> t("grid","点选九宫格");
-                case 13 -> t("counter","反制申请方");
+                case 13 -> t("counter","双向核验");
                 case 8,9 -> t("sequence","顺序点选");
                 case 10,11,12 -> t("drag","拖放匹配");
-                case 14 -> t("letter","通知与申诉");
+                case 14 -> book.restored()?t("letter","通知与申诉"):p.t("service14");
                 default -> p.t("service"+k);
             };
             row(1,t("play","玩法"),play);
-            row(2,t("topic","题目"),p.t("service"+k));
+            row(2,t("topic","题目"),p.t((k==15||k==27||k==35?"topic":"service")+k));
             row(3,t("checks","验证次数"),""+s.seen());
             row(4,t("passed","通过"),""+s.passed());
             row(5,t("clean","无误通过"),""+s.clean());
             if(k==13||k==14){
-                row(6,t("event","特殊事件"),k==13?t("swap","身份互换"):t("lock","账号暂停"));
+                String event=k==13?(book.countered()?t("swap","身份互换"):unknown()):t("lock","账号暂停");
+                row(6,t("event","特殊事件"),event);
                 row(7,t("ending","隐藏结局"),k==13&&book.countered()?p.t("counterWin"):
                         k==14&&book.restored()?p.t("restored"):unknown());
             }
@@ -225,7 +227,7 @@ public final class TrustPanel {
         row(3,t("risk","风险提示"),s.passed()<s.seen()?t("incomplete","存在中断"):s.clean()<s.passed()?t("miss","曾有答错"):t("clear","未见异常"));
         String[] replies={"经核对，您与自己的相似度过高。维持原判。","已检查影子。影子拒绝单独作证。","经人工确认，您不是客服。工单关闭。","身份已归还。请提醒上一位使用者退出。"};
         if(book.reviewed(b)){
-            line(312,t("reviewed","人工复核回执 · 本地模拟"));line(352,t("reply"+b,replies[b]));
+            p.prose(210,300,484,432-HvTokens.LAYOUT_GAP,17,dark,false,t("reviewed","人工复核回执 · 本地模拟"),t("reply"+b,replies[b]));
         }else button(204,310,496,44,t("review","申请人工复核 · 本地模拟"),true,()->{book.review(b);save();});
         button(204,432,496,44,title(5),false,()->follow(5,b));
     }
@@ -244,16 +246,18 @@ public final class TrustPanel {
                 if(book.sum(i==4?-1:i).seen()==0)row(i,"#0"+(i+1),unknown());
                 else button(204,76+i*44,496,41,t("file"+i,NOTES[i].name)+"    →",false,()->detail=index);
             }
-            line(363,t("reliability","可信度只衡量来源，不保证正文属实。"));return;
+            p.prose(210,350,484,480,17,dark,false,t("reliability","可信度只衡量来源，不保证正文属实。"));return;
         }
         if(detail==NOTES.length){
             PanelArt.icon(p,4,230,98,34);
-            line(94,t("candidateTitle","Redstone Authority · 红石审计局"));
+            int titleX=230+17+HvTokens.LAYOUT_GAP;
+            p.text(t("candidateTitle","Redstone Authority · 红石审计局"),titleX,98,694-titleX,17,dark,false);
             row(1,t("status","状态"),t("candidateStatus","候选档案 · 未参与正式抽题"));
             row(2,t("specialty","专长"),t("candidateSpecialty","红石逻辑与方块状态"));
-            line(210,t("candidateBody","审计员坚持先测中继器，再讨论因果。"));
-            line(244,t("candidateJoke","其 SLA：灯亮之前，责任归上一位审计员。"));
-            line(302,t("candidateDecision","档案提案不改变当前权重或玩家开关。"));
+            p.prose(210,205+HvTokens.LAYOUT_GAP,484,480,17,dark,false,
+                t("candidateBody","审计员坚持先测中继器，再讨论因果。"),
+                t("candidateJoke","其 SLA：灯亮之前，责任归上一位审计员。"),
+                t("candidateDecision","档案提案不改变当前权重或玩家开关。"));
             return;
         }
         var note=NOTES[detail];
@@ -264,20 +268,21 @@ public final class TrustPanel {
         row(3,t("confidence","可信度"),t(key+".confidence",note.reliability));
         row(4,t("integrity","完整性"),t(key+".integrity",note.integrity));
         row(5,t("subject","关联对象"),detail==4?t("miner","失踪矿工"):brandName(detail));
-        line(346,t(key+".a",note.a));line(380,t(key+".b",note.b));
+        var body=new ArrayList<String>();
+        body.add(t(key+".a",note.a));body.add(t(key+".b",note.b));
         if(detail<4 && book.reviewed(detail)){
-            line(431,t("stamp","复核签名：矿工。签署时间：03:05。"));
+            body.add(t("stamp","复核签名：矿工。签署时间：03:05。"));
         }else if(detail==4){
-            if(book.countered())line(425,t("trace","反制后，申请人那一栏写着我的名字。"));
-            if(book.restored())line(460,t("echo","申诉通过后，床上方出现了两个相同的名字。"));
+            if(book.countered())body.add(t("trace","反制后，申请人那一栏写着我的名字。"));
+            if(book.restored())body.add(t("echo","申诉通过后，床上方出现了两个相同的名字。"));
         }
+        p.prose(210,337+HvTokens.LAYOUT_GAP,484,490,16,dark,false,body.toArray(String[]::new));
     }
     private boolean failed;
     private void storage(){
         if(confirm){
-            line(106,t("confirm","清除本机信任中心的全部资料？此操作无法撤销。"));
-            line(156,t("scope","包括图鉴、成就、档案进度、报告和旧统计快照。"));
-            line(202,t("retain","控制台原有统计与设置保留。"));
+            p.prose(210,94,484,260,17,dark,false,t("confirm","清除本机信任中心的全部资料？此操作无法撤销。"),
+                t("scope","包括图鉴、成就、档案进度、报告和旧统计快照。"),t("retain","控制台原有统计与设置保留。"));
             if(failed)line(276,t("failed","清除失败，已保留原记录。请检查日志。"));
             button(204,396,236,44,t("cancel","取消"),true,this::back);
             button(460,396,240,44,t("erase","确认清除"),false,()->{

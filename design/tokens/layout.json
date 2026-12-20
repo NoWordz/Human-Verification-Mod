@@ -3,6 +3,8 @@
   "panel_width": 360,
   "height": 500,
   "gap": 10,
+  "control_gap": 3,
+  "control_inset": 8,
   "radius": 6,
   "stroke": 1
 }

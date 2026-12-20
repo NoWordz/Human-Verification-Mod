@@ -1,0 +1,1 @@
+reserved bytes -> stacks Counter({16384: 76, 1024000: 30, 1019904: 3, 978944: 1})

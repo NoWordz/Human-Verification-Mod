@@ -1,0 +1,13 @@
+field.tsv, source and jar: 79 verified
+Human Verification-Fabric-26.3-v0.0.0-dev.jar c50bbd23303aeb49d1cb363ab7f0b850cf7f35456ec95d7a049e62b017a41d87
+2026-12-20T09:12:38.374Z hvGlTest com.niuqu.humanverification.HvFilterGlTest tests=1 failures=0 errors=0 skipped=0
+2026-12-20T09:12:37.353Z test com.niuqu.humanverification.ChallengeTest tests=8 failures=0 errors=0 skipped=0
+2026-12-20T09:12:37.383Z test com.niuqu.humanverification.HvShellTest tests=4 failures=0 errors=0 skipped=0
+2026-12-20T09:12:37.393Z test com.niuqu.humanverification.PolicyTest tests=13 failures=0 errors=0 skipped=0
+2026-12-20T09:12:37.591Z test com.niuqu.humanverification.RetryGateTest tests=3 failures=0 errors=0 skipped=0
+2026-12-20T09:12:37.595Z test com.niuqu.humanverification.RotationItemsTest tests=3 failures=0 errors=0 skipped=0
+2026-12-20T09:12:37.098Z test com.niuqu.humanverification.SceneDeckTest tests=5 failures=0 errors=0 skipped=0
+2026-12-20T09:12:37.716Z test com.niuqu.humanverification.TrustBookTest tests=4 failures=0 errors=0 skipped=0
+JDK symbols 356a4b17ca56840291102d78f2b86a3a3eb314f1b82cbc06b031bbedcbc1b94b
+77 entries, jvm symbols: []
+bea3 stack dimensions: 471 records (1024k).

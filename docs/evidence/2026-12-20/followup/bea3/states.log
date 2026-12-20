@@ -1,0 +1,19 @@
+world screen=null overlay=null distance=32
+world cap=260 reason=NONE
+kawase-static-off-unguarded guard=false blur=0 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=null
+kawase-static-off-unguarded cap=260 reason=NONE
+kawase-static-off-unguarded-end guard=false blur=0 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=null
+kawase-static-on-unguarded guard=false blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=8, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=0]
+kawase-static-on-unguarded cap=260 reason=NONE
+kawase-static-on-unguarded-end guard=false blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=8, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=0]
+kawase-static-on-guard guard=true blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=8, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=0]
+kawase-static-on-guard cap=260 reason=NONE
+kawase-static-on-guard-end guard=true blur=2 visual=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false] key=Key[source=8, width=1920, height=1080, divisor=4, passes=2, radius=1.0, revision=0]
+panel cap=260 reason=NONE
+mode=REDUCED actual=Frame[progress=1.0, mode=REDUCED, quality=LOW_BLUR, closed=false]
+mode=OFF actual=Frame[progress=1.0, mode=OFF, quality=LOW_BLUR, closed=false]
+mode=FULL actual=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false]
+rapid-console options=0.0892562 shell=1.0 y=0.0
+rapid-console options=0.0892562 shell=1.0 y=0.0
+rapid-console options=0.09586777 shell=1.0 y=0.0
+image cap=260 reason=NONE

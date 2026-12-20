@@ -1,0 +1,17 @@
+[16:44:02] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.19.5
+[16:44:02] [main/INFO]: Mappings not present!
+[16:44:02] [main/WARN]: Mod resolution failed
+[16:44:02] [main/INFO]: Immediate reason: [HARD_DEP_NO_CANDIDATE humanverification 0.0.0-dev {depends atomlib @ [>=0.8.3]}, ROOT_FORCELOAD_SINGLE humanverification 0.0.0-dev]
+[16:44:02] [main/INFO]: Reason: [HARD_DEP humanverification 0.0.0-dev {depends atomlib @ [>=0.8.3]}]
+[16:44:02] [main/INFO]: Fix: add [add:atomlib 0.8.3 ([[0.8.3,∞)])], remove [], replace []
+[16:44:02] [main/ERROR]: Incompatible mods found!
+net.fabricmc.loader.impl.FormattedException: Some of your mods are incompatible with the game or each other!
+确定了一种可能的解决方法，这样做可能会解决你的问题：
+	 - 安装 atomlib，0.8.3 及以上版本。
+更多信息：
+	 - 模组 'Human Verification' (humanverification) 0.0.0-dev 需要 atomlib 的 0.8.3 及以上版本，但没有安装它！
+	at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:51)
+	at net.fabricmc.loader.impl.FabricLoaderImpl.load(FabricLoaderImpl.java:202)
+	at net.fabricmc.loader.impl.launch.knot.Knot.init(Knot.java:142)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:66)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)

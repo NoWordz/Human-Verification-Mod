@@ -5,6 +5,41 @@ import java.util.random.RandomGenerator;
 import org.junit.jupiter.api.Test;
 
 class ChallengeTest {
+    @Test void caveAndNumberSetsRequireEveryTargetAndNothingElse(){
+        var r=new java.util.Random(72);
+        var counts=new java.util.HashSet<Integer>();
+        boolean numbers=false;
+        for(int n=0;n<160;n++){
+            var q=new Puzzle(15,r,0);
+            int wrong=-1;
+            for(int i=0;i<9;i++){
+                int v=q.cells.get(i);
+                boolean ore=q.theme==Puzzle.Theme.CAVE;
+                boolean match=ore?q.rocks.get(v).base().endsWith("diamond_ore"):v%2==0;
+                if(match)q.select(i,0);else wrong=i;
+            }
+            if(q.theme==Puzzle.Theme.CAVE)counts.add(q.picks.size());
+            else {numbers=true;assertEquals(4,q.picks.size());}
+            assertTrue(q.correct());
+            q.select(wrong,0);assertFalse(q.correct());
+            q.select(wrong,0);assertTrue(q.correct());
+            q.select(q.picks.getFirst(),0);assertFalse(q.correct());
+            q.reset(1);assertTrue(q.picks.isEmpty());assertFalse(q.correct());assertEquals(q.initial,q.cells);
+        }
+        assertTrue(numbers);assertEquals(java.util.Set.of(2,3,4,5),counts);
+    }
+    @Test void copperAndMoonRequireAscendingStages(){
+        var r=new java.util.Random(45);
+        var themes=new java.util.HashSet<Puzzle.Theme>();
+        for(int n=0;n<40;n++){
+            var q=new Puzzle(27,r,0);themes.add(q.theme);
+            for(int v=3;v>=0;v--)q.select(q.cells.indexOf(v),0);
+            assertFalse(q.correct());q.reset(1);
+            for(int v=0;v<4;v++)q.select(q.cells.indexOf(v),1);
+            assertTrue(q.correct());
+        }
+        assertEquals(java.util.Set.of(Puzzle.Theme.CLASSIC,Puzzle.Theme.COPPER),themes);
+    }
     @Test void newVariantsKeepTheirExpectedAnswers() {
         var rng=RandomGenerator.getDefault();
         var words=new Challenge(Challenge.WORDS,rng);
@@ -38,7 +73,7 @@ class ChallengeTest {
 
     @Test void everySlotOfTheLiveDrawIsAccountedFor() {
         var draws=new Challenge.Draws();
-        int[] counts=new int[32];
+        int[] counts=new int[Challenge.COUNT];
         for(int i=0;i<20;i++){
             final int slot=i;
             counts[draws.draw(0,new java.util.Random(){
@@ -47,8 +82,8 @@ class ChallengeTest {
         }
         assertEquals(18,counts[0]);assertEquals(1,counts[13]);assertEquals(1,counts[14]);
         for(int service:new int[]{1,4,5}){
-            int[] pool=switch(service){case 1->new int[]{15,16,17,18,21,24,25,27,29,30};case 4->new int[]{19,20,26};default->new int[]{22,23,28,31};};
-            int[] actual=new int[32],expected=new int[32];
+            int[] pool=switch(service){case 1->new int[]{15,16,17,18,21,24,25,27,29,30,34,36,37};case 4->new int[]{19,20,26,35};default->new int[]{22,23,28,31,32,33};};
+            int[] actual=new int[Challenge.COUNT],expected=new int[Challenge.COUNT];
             for(int cycle=0;cycle<8;cycle++){
                 var seen=new java.util.HashSet<Integer>();
                 for(int j=0;j<pool.length;j++){

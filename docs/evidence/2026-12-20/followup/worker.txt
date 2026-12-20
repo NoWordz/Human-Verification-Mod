@@ -1,0 +1,30 @@
+bea3 JFR chunks 17:15:05 and 17:15:12 | Worker-Main-3 samples: 57
+6 net.minecraft.world.level.levelgen.synth.PerlinNoise.addToVolume(DensityBuffer, DensityVolume, double, double, float) line: 142
+4 net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.doFill(NoiseChunk, ChunkAccess) line: 445
+3 net.minecraft.world.level.levelgen.densityfunction.op.RangeChoiceFunction$Sampler.sampleVolume(SamplerContext, DensityBuffer, DensityVolume) line: 87
+3 net.minecraft.world.level.levelgen.synth.GradientNoise.permute(int) line: 56
+3 net.minecraft.world.level.levelgen.material.rule.SequenceRule.lambda$compile$0(RuleEvaluator[], int, int, int) line: 32
+3 net.minecraft.server.level.WorldGenRegion.isWithinWriteZone(int, int) line: 309
+2 net.minecraft.world.level.LevelReader.getNoiseBiome(int, int, int) line: 70
+2 net.minecraft.world.level.biome.Climate$RTree$SubTree.search(long[], Climate$RTree$Leaf, Climate$DistanceMetric) line: 132
+2 net.minecraft.world.level.levelgen.densityfunction.DensityBuffer.set(int, float) line: 19
+2 net.minecraft.util.Mth.binarySearch(int, int, IntPredicate) line: 632
+jdk.ExecutionSample {
+  startTime = 17:15:08.641 (2026-12-20)
+  sampledThread = "Worker-Main-3" (javaThreadId = 183)
+  state = "STATE_RUNNABLE"
+  stackTrace = [
+    net.minecraft.world.level.levelgen.densityfunction.DensityBuffer.set(int, float) line: 19
+    net.minecraft.world.level.levelgen.densityfunction.op.InterpolatedFunction$Sampler.fillCell(DensityBuffer, DensityVolume, DensityVolume, int, int, int, float, float, float, float, float, float, float, float) line: 190
+    net.minecraft.world.level.levelgen.densityfunction.op.InterpolatedFunction$Sampler.sampleWithBlockStep(SamplerContext, DensityBuffer, DensityVolume) line: 150
+    net.minecraft.world.level.levelgen.densityfunction.op.InterpolatedFunction$Sampler.sampleVolume(SamplerContext, DensityBuffer, DensityVolume) line: 82
+    net.minecraft.world.level.levelgen.densityfunction.op.UnaryFunction$SqueezeSampler.sampleVolume(SamplerContext, DensityBuffer, DensityVolume) line: 215
+    net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction$MinSampler.sampleVolume(SamplerContext, DensityBuffer, DensityVolume) line: 303
+    net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction$AddSampler.sampleVolume(SamplerContext, DensityBuffer, DensityVolume) line: 161
+    net.minecraft.world.level.levelgen.densityfunction.DensitySampler$Bound.sampleVolume(DensityBuffer, DensityVolume) line: 50
+    net.minecraft.world.level.levelgen.densityfunction.DensitySampler$Bound.sampleVolume(DensityVolume) line: 55
+    net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.doFill(NoiseChunk, ChunkAccess) line: 434
+    net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.lambda$buildTerrain$0(ChunkAccess, StructureManager, Blender, RandomState, NoiseSettings, BiomeManager, Set, WorldGenRegion) line: 399
+    java.util.concurrent.CompletableFuture$AsyncSupply.run() line: 1789
+  ]
+}

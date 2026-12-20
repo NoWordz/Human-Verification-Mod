@@ -1,0 +1,11 @@
+[18:37:19] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.20.1
+	- atomlib 0.10.0-hotfix
+	- fabric-api 0.166.2+26.3
+	- fabricloader 0.20.1
+	- humanverification 0.0.0-dev
+	- hv_instanceqa 1.0.0
+	- java 25
+	- minecraft 26.3
+[18:38:03] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[18:42:54] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[18:43:29] [Render thread/INFO]: Stopping!

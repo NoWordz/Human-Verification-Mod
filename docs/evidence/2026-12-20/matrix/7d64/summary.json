@@ -1,0 +1,26 @@
+{
+  "id": "7d643376a28f4707b5e809d78d02cf62",
+  "java": "C:\\Program Files\\Microsoft\\jdk-25.0.5.21-hotspot\\bin/java.exe",
+  "loader": "net.fabricmc:fabric-loader:0.20.1",
+  "candidateSha256": "C50BBD23303AEB49D1CB363AB7F0B850CF7F35456EC95D7A049E62B017A41D87",
+  "traceCrash": true,
+  "stackPreTouch": false,
+  "startedUtc": "2026-12-20T10:25:39.4922850+00:00",
+  "finishedUtc": "2026-12-20T10:28:42.5285490+00:00",
+  "complete": false,
+  "exitCode": 0,
+  "crashFiles": [],
+  "mods": [
+    "fabric-api-0.166.2+26.3.jar",
+    "AtomLib-Fabric-26.3-v0.10.0-hotfix.jar",
+    "Human Verification-Fabric-26.3-v0.0.0-dev.jar"
+  ],
+  "probeContents": "3dfcb916affba1cebe37b9cfd7443b1d1f19bc9890b93a677b403162a6e7cdbb",
+  "screenshots": 38,
+  "counts": {
+    "pass": 12,
+    "maze": 0,
+    "source": 0,
+    "official": 0
+  }
+}

@@ -9,7 +9,8 @@
     "Delete",
     "Game",
     "Craft",
-    "Render"
+    "Render",
+    "PreviewModelAccess"
   ],
   "injectors": {
     "defaultRequire": 1

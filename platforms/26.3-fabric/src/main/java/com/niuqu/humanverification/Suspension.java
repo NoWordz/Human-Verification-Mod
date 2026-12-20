@@ -54,16 +54,18 @@ final class Suspension {
             }else if(letter){
                 line("sender",92,14,grey,15);
                 line("suspended",136,25,rust,55);
-                line("dear",183,17,dark,90);
-                line("letter1",220,16,dark,120);line("letter2",246,16,dark,140);
-                line("letter3",284,16,dark,165);line("letter4",310,16,dark,185);
-                p.box(24,339,312,59,0xfff4eee5);
-                line("signature",356,15,dark,205);line("case",380,14,grey,225);
+                int signature=APPEAL.y()-HvTokens.LAYOUT_GAP-59;
+                String join=p.t("letter1").endsWith("。")?"":" ";
+                p.prose(26,163,308,signature-HvTokens.LAYOUT_GAP,16,(int)(255*reveal(100))<<24|(dark&0xffffff),false,
+                    p.t("dear"),p.t("letter1")+join+p.t("letter2"),p.t("letter3")+join+p.t("letter4"));
+                p.box(24,signature,312,59,0xfff4eee5);
+                line("signature",signature+17,15,dark,205);line("case",signature+41,14,grey,225);
                 action(12,APPEAL,p.t("appeal"),true);
             }else{
                 line("case",96,14,grey,10);line("review",136,23,dark,40);
-                line("timeline1",194,16,dark,70);line("timeline2",228,16,rust,105);
-                line("timeline3",262,16,dark,140);line("objection",309,16,grey,175);
+                p.prose(26,166,308,PROOF.y()-HvTokens.LAYOUT_GAP-34,16,(int)(255*reveal(70))<<24|(dark&0xffffff),false,
+                    p.t("timeline1"),p.t("timeline2"),p.t("timeline3"));
+                line("objection",PROOF.y()-24,16,grey,175);
                 action(13,BACK,p.t("readAgain"),false);action(14,PROOF,p.t("prove"),true);
             }
             action(15,CANCEL,p.t("cancel"),false);

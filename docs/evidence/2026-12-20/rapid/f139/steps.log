@@ -1,0 +1,77 @@
+1797760896174 create
+1797760923936 ready
+1797760924939 schedule
+1797760944967 world
+1797760945342 world-ready
+1797760946357 world
+1797760950389 world-end
+1797760950933 kawase-static-off-unguarded-open action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760952355 kawase-static-off-unguarded-warm action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760952563 kawase-static-off-unguarded action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760956572 kawase-static-off-unguarded-end action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760956591 kawase-static-off-unguarded-check action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760956893 kawase-static-off-unguarded-close action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760957126 kawase-static-off-unguarded-closed
+1797760957519 kawase-static-on-unguarded-open action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760958525 kawase-static-on-unguarded-warm action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760958740 kawase-static-on-unguarded action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760962755 kawase-static-on-unguarded-end action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760962774 kawase-static-on-unguarded-check action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760963137 kawase-static-on-unguarded-close action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760963372 kawase-static-on-unguarded-closed
+1797760963729 kawase-static-on-guard-open action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760964713 kawase-static-on-guard-warm action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760964925 kawase-static-on-guard action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760968930 kawase-static-on-guard-end action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760968948 kawase-static-on-guard-check action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760969398 kawase-static-on-guard-close action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760969626 kawase-static-on-guard-closed
+1797760969733 panel action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760970485 panel action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760974499 panel-end action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760974617 dashboard-before action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797760975090 appearance action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797760975352 switch-REDUCED action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797760975821 motion-REDUCED action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797760976312 switch-OFF action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797760976768 motion-OFF action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797760977131 switch-FULL action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797760977598 motion-FULL action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797760978075 tests action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797760978201 console-mid action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797760978689 tab action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797760979082 rapid-console-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797760979145 rapid-console-paint-before-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797760979222 rapid-console-2 action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797760979258 rapid-console-paint-before-4 action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797760979328 rapid-console-4 action=-1 tab=4 kind=-1 phase=0 legal=0 round=1/1
+1797760979344 rapid-console-paint-before-3 action=-1 tab=4 kind=-1 phase=0 legal=0 round=1/1
+1797760979423 rapid-console-3 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797760979437 rapid-console-early action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797760980060 rapid-console-settled action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797760980507 row-0 action=-1 tab=3 kind=0 phase=0 legal=0 round=1/1
+1797760980766 opened-0 action=-1 tab=3 kind=0 phase=0 legal=0 round=1/1
+1797760981075 capture-0 action=-1 tab=3 kind=0 phase=0 legal=0 round=1/1
+1797760982376 solve-0 action=-1 tab=3 kind=0 phase=3 legal=0 round=1/1
+1797760982610 pass-0 action=-1 tab=3 kind=0 phase=3 legal=0 round=1/1
+1797760983253 return-0 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797760983621 row-1 action=-1 tab=3 kind=1 phase=0 legal=0 round=1/3
+1797760983888 opened-1 action=-1 tab=3 kind=1 phase=0 legal=0 round=1/3
+1797760984449 image action=-1 tab=3 kind=1 phase=0 legal=0 round=1/3
+1797760988461 image-end action=-1 tab=3 kind=1 phase=0 legal=0 round=1/3
+1797760988765 capture-1 action=-1 tab=3 kind=1 phase=0 legal=0 round=1/3
+1797760989369 solve-1 action=-1 tab=3 kind=1 phase=3 legal=0 round=3/3
+1797760989602 pass-1 action=-1 tab=3 kind=1 phase=3 legal=0 round=3/3
+1797760990179 return-1 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797760990548 row-2 action=-1 tab=3 kind=2 phase=0 legal=0 round=1/1
+1797760990812 opened-2 action=-1 tab=3 kind=2 phase=0 legal=0 round=1/1
+1797760991116 capture-2 action=-1 tab=3 kind=2 phase=0 legal=0 round=1/1
+1797760993332 solve-2 action=-1 tab=3 kind=2 phase=3 legal=0 round=1/1
+1797760993566 pass-2 action=-1 tab=3 kind=2 phase=3 legal=0 round=1/1
+1797760994126 return-2 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797760994479 row-3 action=-1 tab=3 kind=3 phase=0 legal=0 round=1/2
+1797760994734 opened-3 action=-1 tab=3 kind=3 phase=0 legal=0 round=1/2
+1797760995037 capture-3 action=-1 tab=3 kind=3 phase=0 legal=0 round=1/2
+1797760995709 solve-3 action=-1 tab=3 kind=3 phase=3 legal=0 round=2/2
+1797760995940 pass-3 action=-1 tab=3 kind=3 phase=3 legal=0 round=2/2
+1797760996476 return-3 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1

@@ -1,0 +1,22 @@
+{
+  "id": "50efd566dd584e97bffa5c480562944d",
+  "start": "2026-12-20T10:49:12.2582390+00:00",
+  "java": "D:\\Android\\Studio\\jbr\\bin\\java.exe",
+  "jdk": [
+    "JAVA_VERSION=\"25.0.4.1\"",
+    "IMPLEMENTOR=\"JetBrains s.r.o.\"",
+    "JAVA_RUNTIME_VERSION=\"25.0.4.1+-16960414-b635.79\""
+  ],
+  "jvmSha256": "1fd1c44ab8aa1621c46fbbb11b836883fe2364a23b2687a4ecec478f9660aaf1",
+  "probe": "455ead100fa3c08389386e0e66ade241d3a824c951afd0215649ebcb39c8df4c",
+  "hashes": {
+    "AtomLib-Fabric-26.3-v0.10.0-hotfix.jar": "C23455FC7D833A54F71474A757155097CCA2BB2701E629506BC41DE6239FAE46",
+    "fabric-api-0.166.2+26.3.jar": "E8ACACC7836F39237C83C2A664B039647EE36F93822797ACC40CDA44666002EA",
+    "Human Verification-Fabric-26.3-v0.0.0-dev.jar": "C50BBD23303AEB49D1CB363AB7F0B850CF7F35456EC95D7A049E62B017A41D87",
+    "fabric-loader-0.20.1.jar": "D0C5A082E07410AAFF9DE7AB196AA6B4236002870F9BA3AD5C1260FCCE5110AD"
+  },
+  "complete": true,
+  "crashFiles": [],
+  "finishedUtc": "2026-12-20T10:51:33.3391714+00:00",
+  "exitCode": 0
+}

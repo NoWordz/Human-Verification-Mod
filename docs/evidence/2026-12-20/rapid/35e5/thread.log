@@ -1,0 +1,6 @@
+[2026-12-20T17:40:39.683+0800][32308] Thread "Unknown thread" started (tid: 35332, attributes: stacksize: default, flags: CREATE_SUSPENDED STACK_SIZE_PARAM_IS)
+[2026-12-20T17:40:39.684+0800][35332] Thread is alive (tid: 35332, stacksize: 1024k).
+[2026-12-20T17:40:39.684+0800][35332] Thread 35332 stack dimensions: 0x00000073e4b00000-0x00000073e4c00000 (1024k).
+[2026-12-20T17:40:39.684+0800][35332] Thread 35332 stack guard pages activated: 0x00000073e4b00000-0x00000073e4b04000.
+[2026-12-20T17:40:39.684+0800][35332] Thread "Unknown thread" started (tid: 10776, attributes: stacksize: default, flags: CREATE_SUSPENDED STACK_SIZE_PARAM_IS)
+[2026-12-20T17:40:39.711+0800][35332] Thread "Unknown thread" started (tid: 41320, attributes: stacksize: default, flags: CREATE_SUSPENDED STACK_SIZE_PARAM_IS)

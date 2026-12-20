@@ -17,6 +17,7 @@ public final class Probe {
     private VerificationScreen pointerOwner;
     private MouseButtonEvent pointer;
     private int draws;
+    private String shotPrefix="";
     public static void pointer(Object owner,org.spongepowered.asm.mixin.injection.invoke.arg.Args args){
         Probe q=active;
         if(done||q==null||owner!=q.pointerOwner)return;
@@ -58,10 +59,11 @@ public final class Probe {
         expect(14,0);check(field(field(panel(),"mail"),"page").toString().equals(page),page);
     }
     private void shot(String name){
+        String file=shotPrefix+name+".png";
         check(mc.options.renderDistance().get()==32&&(mc.level==null||mc.options.getEffectiveRenderDistance()==32),"view distance: "+name);
         writing=true;
         Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(),image->{
-            try(image){image.writeToFile(dir.resolve(name+".png"));}
+            try(image){image.writeToFile(dir.resolve(file));}
             catch(Exception e){failure=e;}finally{writing=false;}
         });
     }
@@ -82,15 +84,30 @@ public final class Probe {
     private void rapid(boolean trustPage){
         String name=trustPage?"rapid-trust":"rapid-console";
         for(int tab:new int[]{1,2,4,3}){
+            // Start the interruption clock after the route has actually painted.
+            if(tab!=1)step(name+"-paint-before-"+tab,0,()->{
+                var p=panel();
+                log(name+" first="+field(p.page,"optionsAt")+" paint="+p.ui.time+" quality="+p.visual.quality());
+                // Check the displaced edge before a long frame can consume the entire rise.
+                if(!trustPage&&tab==2&&p.visual.quality()!=HvShell.Quality.MERGED){
+                    int y=p.page.hitY(400,93);
+                    check(y>=65&&y<92,"animated first row edge: "+y);
+                }
+            });
             step(name+"-"+tab,tab==1?350:60,()->{
                 if(tab!=1){
                     var page=panel().page;
-                    check(page.options>0&&page.options<1,"option stagger not interrupted: "+name);
+                    log(name+" before="+tab+" guard="+panel().draft.performanceGuard+" frame="+page.frame
+                        +" firstPaint="+field(page,"optionsAt")+" paint="+panel().ui.time+" options="+page.options
+                        +" opacity="+page.optionOpacity(0)+","+page.optionOpacity(7));
                     check(page.frame.progress()==1&&page.frame.dy()==0&&page.frame.alpha()==1,"shell restarted");
-                    check(page.optionOpacity(0)>page.optionOpacity(7),"no stagger");
-                    if(!trustPage&&tab==2){
-                        int y=page.hitY(400,93);
-                        check(y>=65&&y<92,"animated first row edge: "+y);
+                    check(page.frame.mode()==HvShell.Mode.FULL,"unexpected motion mode");
+                    if(page.frame.quality()==HvShell.Quality.MERGED){
+                        check(page.options==1&&page.optionOpacity(0)==1&&page.optionOpacity(7)==1,"merged rows not visible");
+                        check(page.hitY(400,93)==93,"merged row displaced");
+                    }else{
+                        check(page.options>0&&page.options<1,"option stagger not interrupted: "+name);
+                        check(page.optionOpacity(0)>page.optionOpacity(7),"no stagger");
                     }
                     log(name+" options="+page.options+" shell="+page.frame.progress()+" y="+page.frame.dy());
                 }
@@ -98,9 +115,18 @@ public final class Probe {
                 if(trustPage)trust(tab);else check(panel().tab==tab,name);
             });
         }
-        step(name+"-early",12,()->shot(name+"-early"));
-        step(name+"-settled",600,()->{
+        long[] firstPaint=new long[1];
+        step(name+"-early",12,()->{
+            firstPaint[0]=(long)field(panel().page,"optionsAt");
+            shot(name+"-early");
+        });
+        // A runTick tail may still expose a frame painted before the deadline.
+        until(name+"-settled",0,()->{
+            if(System.nanoTime()-since>2_000_000_000L)throw new IllegalStateException(name+" paint stalled");
+            return panel().ui.time-firstPaint[0]>=HvTokens.MOTION_OPTION_DURATION;
+        },()->{
             if(trustPage)trust(3);else check(panel().tab==3,name);
+            log(name+" settled paintMs="+(panel().ui.time-firstPaint[0])+" options="+panel().page.options);
             check(panel().page.frame.progress()==1&&panel().page.options==1,name+" not settled");shot(name+"-settled");
         });
     }
@@ -256,18 +282,30 @@ public final class Probe {
         return p.phase==3;
     }
     private void practice(int kind){
+        practice(kind,kind==15?Puzzle.Theme.CAVE:kind==27?Puzzle.Theme.COPPER:Puzzle.Theme.CLASSIC);
+    }
+    private void practice(int kind,Puzzle.Theme theme){
         int b=TrustBook.brand(kind);
         click(261+126*b,70);
         check(panel().brand==b,"brand");
-        int slot=java.util.Arrays.binarySearch(Panel.PRACTICE[b],kind);
-        check(slot>=0,"missing practice "+kind);click(310+252*(slot%2),112+37*(slot/2));
+        int slot=-1;
+        for(int i=0;i<Panel.PRACTICE[b].length;i++){
+            var entry=Panel.PRACTICE[b][i];
+            if(entry.kind()==kind&&entry.theme()==theme){slot=i;break;}
+        }
+        check(slot>=0,"missing practice "+kind);
+        var hit=panel().practiceCell(slot);
+        check(hit.y()+hit.h()<=450,"practice overlaps footer "+kind);
+        click(hit.x()+hit.w()/2,hit.y()+hit.h()/2);
     }
     private void tile(int i){var g=panel().game;click(g.x(i),g.y(i));}
     private void puzzle(int k){
         var g=panel().game;var q=g.q;var c=q.cells;
         switch(k){
-            case 15,30 -> {for(int j=0;j<9;j++)if(c.get(j)%(k==15?2:3)==0)tile(j);}
-            case 16,25,19,31 -> q.path.forEach(this::tile);
+            case 15 -> {for(int j=0;j<9;j++)if(q.theme==Puzzle.Theme.CAVE?q.rocks.get(c.get(j)).base().endsWith("diamond_ore"):c.get(j)%2==0)tile(j);}
+            case 30 -> {for(int j=q.picks.size();j<3;j++)tile(q.path.get(j));}
+            case 25 -> q.path.forEach(i->tile(c.indexOf(q.wall.get(i))));
+            case 16,19,31 -> q.path.forEach(this::tile);
             case 17 -> {
                 for(int row=2;row>=0;row--){
                     long time=VerificationScreen.now();
@@ -276,7 +314,7 @@ public final class Probe {
             }
             case 18 -> tile(q.goal);
             case 26 -> tile(c.indexOf(q.a+q.b));
-            case 29 -> tile(c.indexOf(q.a));
+            case 29 -> tile(c.indexOf(q.goal));
             case 20 -> {for(int j=0;j<q.goal;j++)tile(1);}
             case 21 -> {for(int j=0;j<9;j++)if(java.util.Collections.frequency(c,c.get(j))==2)tile(j);}
             case 22 -> {
@@ -287,6 +325,15 @@ public final class Probe {
             case 23 -> {for(int j=0;j<4;j++)if(c.get(j)!=j){tile(j);tile(c.indexOf(j));}}
             case 24,28 -> {for(int j=0;j<3;j++){tile(c.indexOf(j));tile(c.lastIndexOf(j));}}
             case 27 -> {for(int j=0;j<4;j++)tile(c.indexOf(j));}
+            case 32 -> {
+                var start=event(49,280);screen().mouseClicked(start,false);
+                screen().mouseDragged(event(49,188),0,-92);
+                screen().mouseDragged(event(311,188),262,0);
+                screen().mouseReleased(event(311,280));
+            }
+            case 33 -> click(180,390);
+            case 34 -> tile(c.indexOf(1));
+            case 35,36,37 -> tile(c.indexOf(q.goal));
         }
         click(288,460);expect(k,3);
     }
@@ -296,6 +343,8 @@ public final class Probe {
         step("row-"+i,350,()->{
             expect(-1,0);check(panel().tab==3,"tab");if(i==4)VerificationScreen.p.low[3]=2;practice(i);
             expect(i,i==6?1:0);perf.scene="open-"+i;
+            if((i==15||i==27)&&Files.exists(dir.resolve("meme-pages")))
+                check(panel().game.q.theme==(i==15?Puzzle.Theme.CAVE:Puzzle.Theme.COPPER),"missing MC theme "+i);
             if(i>=7&&i<=12)check(panel().round==1&&panel().total==1,"single round "+i);
         });
         step("opened-"+i,250,()->perf.scene=null);
@@ -317,8 +366,36 @@ public final class Probe {
             step("proof",450,()->{mail("APPEAL");click(262,365);expect(14,3);});
         }else if(i>=15){
             if(i==18)step("theft",4000,()->shot("stolen"));
-            if(i==29)step("listen",50,()->click(95,125));
-            step("solve-"+i,i==25||i==29?2600:100,()->puzzle(i));
+            if(i==29){
+                step("listen",50,()->{
+                    var played=new java.util.ArrayList<String>();
+                    net.minecraft.client.sounds.SoundEventListener listener=(sound,event,distance)->played.add(sound.getIdentifier().getPath());
+                    var sounds=mc.getSoundManager();sounds.addListener(listener);
+                    try{click(95,125);}finally{sounds.removeListener(listener);}
+                    String[] ids={"entity.creeper.primed","entity.zombie.ambient","entity.villager.ambient","block.bell.use","item.bucket.empty","block.piston.extend","item.flintandsteel.use","entity.sheep.shear","block.chest.open"};
+                    String expected=ids[panel().game.q.goal];log("audio="+played+" expected="+expected);
+                    check(played.contains(expected),"missing playback: "+expected);
+                });
+                step("sound-clue",450,()->{click(250,125);check(panel().game.q.hint,"sound clue");});
+                step("sound-text",350,()->shot("sound-text"));
+            }
+            if(i==25)step("after-blast",3800,()->shot("after-blast"));
+            if(i==30){
+                step("first-offer",150,()->tile(panel().game.q.path.getFirst()));
+                step("raised-price",450,()->{check(panel().game.q.picks.size()==1,"trade");shot("raised-price");});
+            }
+            if(i==33){
+                int[] timeout=new int[1];
+                step("jump",150,()->{
+                    timeout[0]=VerificationScreen.p.settings[5];
+                    VerificationScreen.p.settings[5]=1;
+                    click(180,390);
+                });
+                until("fall-zone",0,()->{
+                    var m=panel().game.q.gesture;
+                    check(!m.miss,"missed landing");return m.inZone(VerificationScreen.now());
+                },()->{puzzle(33);VerificationScreen.p.settings[5]=timeout[0];});
+            }else step("solve-"+i,i==25||i==29?2600:100,()->puzzle(i));
         }else if(i>=7)solve(i);
         else until("solve-"+i,0,()->playLegacy(i),()->expect(i,3));
         {
@@ -450,15 +527,235 @@ public final class Probe {
     private void finish(){
         step("finish",500,()->{Files.writeString(dir.resolve("motion.csv"),motion);perf.save(dir);perf=null;Files.writeString(dir.resolve("complete.txt"),"Probe sequence finished");done=true;mc.stop();});
     }
+    private int previewSignature(EntityPreview preview)throws Exception{
+        Object image=field(preview,"image");
+        try(var data=(AutoCloseable)image.getClass().getMethod("encodeToData").invoke(image)){
+            byte[] png=(byte[])data.getClass().getMethod("getBytes").invoke(data);
+            if(panel().pigs!=null)Files.write(dir.resolve(preview==panel().pigs.normal?"normal.png":"swapped.png"),png);
+            if(preview==panel().enderman)Files.write(dir.resolve("enderman.png"),png);
+            var bitmap=javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(png));
+            check((bitmap.getRGB(0,0)>>>24)==0,"opaque preview background");
+            int[] pixels=bitmap.getRGB(0,0,256,256,null,0,256);
+            check(Arrays.stream(pixels).anyMatch(v->(v>>>24)!=0),"empty preview");
+            return Arrays.hashCode(pixels);
+        }
+    }
     private Probe(Minecraft m,Path path)throws Exception{
         mc=m;dir=path;
+        if(Files.exists(dir.resolve("practice-pages"))){
+            until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                perf=new Timings(false);
+                mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
+            });
+            step("practice",750,()->click(80,212));
+            step("entries",850,()->{check(panel().tab==3,"practice tab");shot("practice");});
+            for(int id:new int[]{15,27})for(var theme:new Puzzle.Theme[]{id==15?Puzzle.Theme.CAVE:Puzzle.Theme.COPPER,Puzzle.Theme.CLASSIC}){
+                String name=id+"-"+theme;
+                step("open-"+name,600,()->{practice(id,theme);expect(id,0);});
+                step("shot-"+name,750,()->{check(panel().game.q.theme==theme,name);shot(name);});
+                step("solve-"+name,150,()->{puzzle(id);expect(id,3);});
+                until("return-"+name,0,()->panel().kind==-1,()->expect(-1,0));
+            }
+            for(int id:new int[]{16,25,29,30})row(id);
+            step("bedrock",500,()->click(387,70));
+            step("bedrock-menu",800,()->{check(panel().brand==1,"brand");shot("bedrock");});
+            for(var theme:new Puzzle.Theme[]{Puzzle.Theme.CLASSIC,Puzzle.Theme.WATERLOGGED,Puzzle.Theme.VERTICAL}){
+                String name="35-"+theme;
+                step("open-"+name,600,()->{practice(35,theme);expect(35,0);});
+                step("shot-"+name,750,()->{check(panel().game.q.theme==theme,name);shot(name);});
+                step("wrong-"+name,150,()->{
+                    var q=panel().game.q;tile(q.cells.indexOf(theme==Puzzle.Theme.WATERLOGGED?6:(q.goal+1)%9));
+                    check(!q.correct(),"wrong copper accepted");
+                });
+                step("solve-"+name,180,()->puzzle(35));
+                until("return-"+name,0,()->panel().kind==-1,()->expect(-1,0));
+            }
+            step("finish-practice",600,()->{Files.writeString(dir.resolve("complete.txt"),"Practice pages");done=true;mc.stop();});
+            return;
+        }
+        if(Files.exists(dir.resolve("gaze-page"))){
+            until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                check(mc.level==null,"world loaded");perf=new Timings(false);
+                mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
+            });
+            step("practice",750,()->click(80,212));
+            step("open-gaze",750,()->{practice(32);expect(32,0);});
+            until("gaze",750,()->panel().enderman.ready(),()->{
+                var gaze=panel().game.q.gesture;
+                log("eye="+gaze.eyeX+","+gaze.eyeY+" preview="+previewSignature(panel().enderman));shot("gaze");
+            });
+            step("direct",150,()->{
+                screen().mouseClicked(event(49,280),false);screen().mouseReleased(event(311,280));
+                check(panel().game.q.gesture.miss&&!panel().game.q.correct(),"crossed the eyes");
+            });
+            step("avoid",350,()->puzzle(32));
+            until("return",0,()->panel().kind==-1,()->check(panel().enderman==null,"preview not released"));
+            finish();return;
+        }
+        if(Files.exists(dir.resolve("pig-page"))){
+            until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                check(mc.level==null,"world loaded");perf=new Timings(false);
+                mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
+            });
+            step("dashboard",750,()->{
+                check(((Map<?,?>)field(panel(),"previews")).isEmpty(),"test previews on dashboard");shot("dashboard");
+            });
+            step("practice",100,()->click(80,212));
+            step("open-pigs",750,()->{practice(37);expect(37,0);});
+            until("pigs",750,()->panel().pigs.ready(),()->{
+                var pigs=panel().pigs;
+                check(previewSignature(pigs.normal)!=previewSignature(pigs.swapped),"identical silhouettes");
+                check(((Map<?,?>)field(panel(),"previews")).isEmpty(),"test previews on puzzle");
+                var q=panel().game.q;log("odd tile="+q.cells.indexOf(q.goal));shot("pigs");
+            });
+            step("wrong-pig",150,()->{
+                var q=panel().game.q;tile(q.cells.indexOf((q.goal+1)%9));check(!q.correct(),"normal pig accepted");
+                click(65,457);check(q.picks.isEmpty(),"reset");puzzle(37);
+            });
+            until("return",0,()->panel().kind==-1,()->check(panel().pigs==null,"preview not released"));
+            finish();return;
+        }
+        if(Files.exists(dir.resolve("entity-pages"))){
+            var previews=new ArrayList<EntityPreview>();
+            var discarded=new ArrayList<EntityPreview>();
+            var signatures=new ArrayList<Integer>();
+            until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                check(mc.level==null,"requires world-free preview");
+                perf=new Timings(false);
+                mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
+            });
+            step("previews",800,()->{
+                var skin=net.minecraft.client.renderer.entity.ArmorStandRenderer.DEFAULT_SKIN_LOCATION;
+                var layer=new EntityPreview.Layer("right_arm",net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucentEmissive(skin),0xff00ffff);
+                var change=new EntityPreview.Transform("right_arm",0,0,0,0,0,1.1f,1.7f,1.3f,1.7f);
+                for(int i=0;i<4;i++){
+                    var view=new EntityPreview.View(()->{
+                        var state=new net.minecraft.client.renderer.entity.state.ArmorStandRenderState();
+                        state.entityType=net.minecraft.world.entity.EntityTypes.ARMOR_STAND;
+                        state.lightCoords=0xf000f0;state.showArms=true;state.boundingBoxHeight=1.975f;
+                        return state;
+                    },98,1,0.38f,0.08f,i==1||i==2?List.of(change):List.of(),i==2?List.of(layer):List.of());
+                    var hit=new Hit(202+125*i,314,124,124);
+                    if(i==0){
+                        var bad=new EntityPreview.Transform("missing_part",0,0,0,0,0,0,1,1,1);
+                        var invalid=new EntityPreview.View(view.state(),98,1,0,0,List.of(bad),List.of());
+                        try(var test=new EntityPreview(invalid,256)){
+                            try{test.prepare();throw new AssertionError("missing part accepted");}
+                            catch(net.minecraft.ReportedException expected){
+                                if(!(expected.getCause() instanceof NoSuchElementException missing)
+                                        ||!missing.getMessage().contains("missing_part"))throw expected;
+                                log("invalid path rejected: "+missing.getMessage());
+                            }
+                        }
+                        var old=panel().preview(hit,view,256);old.prepare();discarded.add(old);
+                    }
+                    var current=panel().preview(hit,view,256);previews.add(current);
+                    if(i==1){current.prepare();current.invalidate();}
+                }
+            });
+            until("snapshot",100,()->previews.stream().allMatch(EntityPreview::ready),()->{
+                for(var preview:previews)signatures.add(previewSignature(preview));
+                check(signatures.get(0).equals(signatures.get(3))&&new HashSet<>(signatures).size()==3,"preview differences "+signatures);
+                check(field(discarded.getFirst(),"pixels")==null,"closed callback published pixels");
+                log("preview hashes "+signatures);shot("entities");
+            });
+            step("refresh",400,()->previews.forEach(EntityPreview::invalidate));
+            until("refreshed",100,()->previews.stream().allMatch(EntityPreview::ready),()->{
+                for(int i=0;i<4;i++)check(previewSignature(previews.get(i))==signatures.get(i),"refresh mismatch "+i);
+                shot("refreshed");
+            });
+            step("close",400,()->{panel().clearPreviews();check(previews.stream().noneMatch(EntityPreview::ready),"preview survived clear");});
+            step("cleared",400,()->shot("cleared"));
+            finish();return;
+        }
+        if(Files.exists(dir.resolve("rapid-pages"))){
+            until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                perf=new Timings(false);
+                var console=new VerificationScreen(mc.gui.screen(),-1,-1,null);
+                console.panel.draft.performanceGuard=false;
+                mc.gui.setScreen(console);
+            });
+            step("tests",700,()->click(80,212));
+            rapid(false);
+            trustPages();
+            step("enable-guard",100,()->{
+                check(panel().visual.quality()==HvShell.Quality.FULL,"full quality not exercised");
+                panel().draft.performanceGuard=true;
+            });
+            step("sample-overruns",100,()->{
+                var p=panel();
+                check(p.draft.performanceGuard,"guard off");
+                for(int i=0;i<3*HvTokens.PERFORMANCE_WINDOWS*HvTokens.PERFORMANCE_WINDOW;i++)p.shell.sample(3,1.5);
+                shotPrefix="guard-";
+            });
+            step("merged",300,()->check(panel().visual.quality()==HvShell.Quality.MERGED,"not merged"));
+            trustPages();
+            rapid(false);
+            finish();return;
+        }
+        if(Files.exists(dir.resolve("scale-pages"))){
+            until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                perf=new Timings(false);
+                mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
+            });
+            for(int scale:new int[]{1,2,3,4,0}){
+                String name="scale-"+scale;
+                step(name,400,()->{
+                    mc.options.guiScale().set(scale);
+                    mc.resizeGui();
+                });
+                step(name+"-console",850,()->{
+                    var w=mc.getWindow();
+                    log(name+" actual="+w.getGuiScale()+" screen="+screen().width+"x"+screen().height+" pixels="+w.getWidth()+"x"+w.getHeight());
+                    check(screen().width==w.getGuiScaledWidth()&&screen().height==w.getGuiScaledHeight(),name);
+                    click(80,86);check(panel().tab==0,"first tab");
+                });
+                step(name+"-capture",800,()->shot(name));
+                step(name+"-tests",100,()->{shotPrefix=name+"-";click(80,212);});
+                row(5);
+                step(name+"-done",0,()->shotPrefix="");
+            }
+            finish();return;
+        }
         if(Files.exists(dir.resolve("meme-pages"))){
             until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
                 perf=new Timings(false);
                 mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
             });
-            step("tests",700,()->click(80,212));
-            for(int i:new int[]{17,18,19,23,31})row(i);
+            for(int tab:new int[]{0,1,2,4,5,6,3}){
+                step("console-open-"+tab,350,()->click(80,86+42*tab));
+                if(tab==2||tab==4||tab==3)step("footer-edge-"+tab,35,()->{
+                    for(int x:new int[]{410,620})check(panel().page.hitY(x,453)==453,"footer intercepted: "+tab);
+                });
+                step("console-shot-"+tab,720,()->{
+                    check(panel().tab==tab,"console tab "+tab);shot(tab==3?"practice":"console-"+tab);
+                });
+                if(tab==2){
+                    step("service-last-tab",100,()->{click(651,96);check(panel().actionIndex==9,"last service tab");});
+                    step("service-last-row",740,()->{click(620,429);check(panel().editingNumber(),"last field");});
+                    step("service-edit",220,()->{shot("edit-last");panel().finishNumber(false);});
+                }
+            }
+            step("layout-trust",100,()->{click(90,458);trust(0);});
+            for(int tab:new int[]{0,1,2,3,4,6}){
+                step("trust-open-"+tab,350,()->{click(90,91+46*tab);trust(tab);});
+                step("trust-view-"+tab,700,()->shot("trust-"+tab));
+            }
+            step("layout-files",650,()->{click(90,321);trust(5);});
+            step("layout-candidate",700,()->{click(450,316);check((int)field(panel().trust,"detail")==5,"candidate");});
+            step("layout-caption",750,()->shot("candidate"));
+            step("layout-back",100,()->click(90,463));
+            step("layout-exit",700,()->{click(90,463);trust(-1);});
+            step("layout-check",700,()->{practice(0);expect(0,0);});
+            for(int i:new int[]{1,2}){
+                step("layout-link-"+i,650,()->{click(i==1?256:322,278);check(panel().legal==i,"legal");});
+                step("layout-legal-"+i,650,()->shot("legal-"+i));
+                step("layout-close-"+i,100,()->screen().onClose());
+            }
+            step("layout-return",650,()->{screen().onClose();expect(-1,0);});
+            for(int i:new int[]{15,27})row(i);
+            for(int i=32;i<Challenge.COUNT;i++)row(i);
+            for(int i:new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,23,31})row(i);
             step("finish-pages",600,()->{
                 Files.writeString(dir.resolve("complete.txt"),"Meme pages only");done=true;mc.stop();
             });
@@ -501,7 +798,7 @@ public final class Probe {
             step("console-mid",110,()->shot("console-mid"));
             step("tab",400,()->{check(panel().tab==3,"test tab");shot("tests");});
             rapid(false);
-            for(int i=0;i<32;i++)row(i);
+            for(int i=0;i<Challenge.COUNT;i++)row(i);
             mazes();
             trustPages();
             sources();

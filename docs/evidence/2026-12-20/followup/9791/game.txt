@@ -1,0 +1,24 @@
+[17:19:58] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.20.1
+	- atomlib 0.10.0-hotfix
+	- fabric-api 0.166.2+26.3
+	- humanverification 0.0.0-dev
+[17:20:31] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=80,86 got=80,86 scale=1.6240602 tab=0 trust=false
+[17:20:32] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=80,212 got=80,212 scale=1.6240602 tab=0 trust=false
+[17:20:33] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=1.6240602 tab=3 trust=false
+[17:20:33] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=1.6240602 tab=3 trust=false
+[17:20:36] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=80,86 got=80,86 scale=0.8120301 tab=3 trust=false
+[17:20:37] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=80,212 got=80,212 scale=0.8120301 tab=0 trust=false
+[17:20:37] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.8120301 tab=3 trust=false
+[17:20:37] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.8120301 tab=3 trust=false
+[17:20:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=80,86 got=80,86 scale=0.5413534 tab=3 trust=false
+[17:20:41] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=80,212 got=80,212 scale=0.5413534 tab=0 trust=false
+[17:20:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.5413534 tab=3 trust=false
+[17:20:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.5413534 tab=3 trust=false
+[17:20:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=80,86 got=80,86 scale=0.40601504 tab=3 trust=false
+[17:20:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=80,212 got=80,212 scale=0.40601504 tab=0 trust=false
+[17:20:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[17:20:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[17:20:49] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=80,86 got=80,86 scale=0.40601504 tab=3 trust=false
+[17:20:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=80,212 got=80,212 scale=0.40601504 tab=0 trust=false
+[17:20:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[17:20:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false

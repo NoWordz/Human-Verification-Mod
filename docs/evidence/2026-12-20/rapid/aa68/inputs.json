@@ -1,0 +1,8 @@
+{
+  "id": "aa68b94470234238b85ed5044621506d",
+  "traceCrash": true,
+  "rapidPages": false,
+  "candidateSha256": "C50BBD23303AEB49D1CB363AB7F0B850CF7F35456EC95D7A049E62B017A41D87",
+  "loader": "net.fabricmc:fabric-loader:0.20.1",
+  "mods": 20
+}

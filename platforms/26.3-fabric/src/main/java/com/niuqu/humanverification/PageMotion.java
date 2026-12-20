@@ -110,7 +110,9 @@ final class PageMotion {
         p.c.saveLayerAlpha(Rect.makeXYWH(x-4,y-4,w+8,h+22),Math.round(255*opacity));
         float dy=MOTION_LIFT*(1-u)+MOTION_OPTION_RISE*(1-reveal);
         if(p.kind<0){
+            if(group==HvShell.Group.CONTENT||option)dy=ConsoleLayout.listOffset(dy);
             int offset=Math.round(dy);
+            p.ui.y-=offset;
             shifts.add(new Shift(new Hit(x,y,w,h),offset));
         }
         float scale=.97f+.03f*reveal;

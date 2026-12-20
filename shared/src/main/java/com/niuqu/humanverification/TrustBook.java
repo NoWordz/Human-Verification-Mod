@@ -63,11 +63,12 @@ final class TrustBook {
     static TrustBook load(Path file,long[] history)throws IOException {
         if(Files.notExists(file,LinkOption.NOFOLLOW_LINKS))return new TrustBook(history);
         try(var in=new DataInputStream(new BufferedInputStream(Files.newInputStream(file)))){
-            int version=in.readInt();if(version<1||version>3)throw new IOException("Unsupported trust version");
+            int version=in.readInt();if(version<1||version>4)throw new IOException("Unsupported trust version");
             long[] old=new long[7];
             for(int i=0;i<7;i++)old[i]=in.readLong();
             var book=new TrustBook(old);
-            for(int k=0;k<(version==1?15:COUNT);k++)book.rows[k]=new Stats(in.readLong(),in.readLong(),in.readLong(),in.readLong(),in.readLong(),in.readLong());
+            int entries=switch(version){case 1->15;case 2,3->32;default->38;};
+            for(int k=0;k<entries;k++)book.rows[k]=new Stats(in.readLong(),in.readLong(),in.readLong(),in.readLong(),in.readLong(),in.readLong());
             if(version>=3)book.achievements=in.readInt();
             if(book.achievements<0||book.achievements>=1<<5)throw new IOException("Invalid achievement flags");
             book.sum(-1);
@@ -87,7 +88,7 @@ final class TrustBook {
         Path tmp=Files.createTempFile(file.getParent(),"hv-trust-",".tmp");
         try{
             try(var out=new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(tmp)))){
-                out.writeInt(3);
+                out.writeInt(4);
                 for(long n:legacy)out.writeLong(n);
                 for(var s:rows){
                     out.writeLong(s.seen);out.writeLong(s.passed);out.writeLong(s.clean);

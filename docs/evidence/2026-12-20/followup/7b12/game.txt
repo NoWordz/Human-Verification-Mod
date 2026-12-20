@@ -1,0 +1,7 @@
+[17:19:23] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.20.1
+	- atomlib 0.10.0-hotfix
+	- fabric-api 0.166.2+26.3
+	- humanverification 0.0.0-dev
+[17:19:32] [Worker-Main-10/INFO]: Found unifont_pua-17.0.01.hex, loading
+[17:19:32] [Worker-Main-21/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[17:19:32] [Worker-Main-16/INFO]: Found unifont_jp_patch-17.0.01.hex, loading

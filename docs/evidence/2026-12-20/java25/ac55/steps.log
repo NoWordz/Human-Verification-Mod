@@ -1,0 +1,50 @@
+1797763648739 create
+1797763659370 ready
+1797763659521 schedule
+1797763679555 world
+1797763679731 world-ready
+1797763680739 world
+1797763684742 world-end
+1797763685198 kawase-static-off-unguarded-open action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763686181 kawase-static-off-unguarded-warm action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763686383 kawase-static-off-unguarded action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763690385 kawase-static-off-unguarded-end action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763690390 kawase-static-off-unguarded-check action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763690524 kawase-static-off-unguarded-close action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763690747 kawase-static-off-unguarded-closed
+1797763691100 kawase-static-on-unguarded-open action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763692057 kawase-static-on-unguarded-warm action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763692259 kawase-static-on-unguarded action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763696263 kawase-static-on-unguarded-end action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763696314 kawase-static-on-unguarded-check action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763696557 kawase-static-on-unguarded-close action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763696790 kawase-static-on-unguarded-closed
+1797763697154 kawase-static-on-guard-open action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763698173 kawase-static-on-guard-warm action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763698460 kawase-static-on-guard action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763702461 kawase-static-on-guard-end action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763702466 kawase-static-on-guard-check action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763702691 kawase-static-on-guard-close action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763702932 kawase-static-on-guard-closed
+1797763703091 panel action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763703852 panel action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763707855 panel-end action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763707957 dashboard-before action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763708359 close-console action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763717821 save
+1797763718824 title
+1797763719176 kawase-dynamic-off-unguarded-open action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763720142 kawase-dynamic-off-unguarded-warm action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763720359 kawase-dynamic-off-unguarded action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763724369 kawase-dynamic-off-unguarded-end action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763724386 kawase-dynamic-off-unguarded-check action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763724583 kawase-dynamic-off-unguarded-close action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763724817 kawase-dynamic-off-unguarded-closed
+1797763725169 kawase-dynamic-on-unguarded-open action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763726137 kawase-dynamic-on-unguarded-warm action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763726354 kawase-dynamic-on-unguarded action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763730358 kawase-dynamic-on-unguarded-end action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763730376 kawase-dynamic-on-unguarded-check action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763730523 kawase-dynamic-on-unguarded-close action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797763730774 kawase-dynamic-on-unguarded-closed
+1797763731301 finish

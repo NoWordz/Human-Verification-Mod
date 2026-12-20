@@ -1,0 +1,26 @@
+world screen=null overlay=null distance=32
+world cap=260 reason=NONE
+kawase-static-off-unguarded guard=false blur=0 visual=Frame[progress=0.885, mode=FULL, quality=FULL, closed=false] key=null
+kawase-static-off-unguarded cap=260 reason=NONE
+kawase-static-off-unguarded-end guard=false blur=0 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=null
+kawase-static-on-unguarded guard=false blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=8, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=0]
+kawase-static-on-unguarded cap=260 reason=NONE
+kawase-static-on-unguarded-end guard=false blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=8, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=0]
+kawase-static-on-guard guard=true blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=8, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=0]
+kawase-static-on-guard cap=60 reason=NONE
+kawase-static-on-guard-end guard=true blur=2 visual=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false] key=Key[source=8, width=1920, height=1080, divisor=4, passes=2, radius=1.0, revision=0]
+panel cap=60 reason=NONE
+mode=REDUCED actual=Frame[progress=1.0, mode=REDUCED, quality=LOW_BLUR, closed=false]
+mode=OFF actual=Frame[progress=1.0, mode=OFF, quality=LOW_BLUR, closed=false]
+mode=FULL actual=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false]
+rapid-console first=13915828 paint=13915828 quality=LOW_BLUR
+rapid-console before=2 guard=true frame=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false] firstPaint=13915828 paint=13915945 options=0.19338843 opacity=0.6684748,0.0
+rapid-console options=0.19338843 shell=1.0 y=0.0
+rapid-console first=13915969 paint=13915969 quality=LOW_BLUR
+rapid-console before=4 guard=true frame=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false] firstPaint=13915969 paint=13916054 options=0.14049587 opacity=0.5321406,0.0
+rapid-console options=0.14049587 shell=1.0 y=0.0
+rapid-console first=13916072 paint=13916072 quality=LOW_BLUR
+rapid-console before=3 guard=true frame=Frame[progress=1.0, mode=FULL, quality=LOW_BLUR, closed=false] firstPaint=13916072 paint=13916136 options=0.105785124 opacity=0.4249435,0.0
+rapid-console options=0.105785124 shell=1.0 y=0.0
+rapid-console settled paintMs=616 options=1.0
+image cap=60 reason=NONE

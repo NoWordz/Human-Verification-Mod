@@ -82,6 +82,10 @@ final class SceneDeck {
         return previous[group]=best;
     }
     static Scene scene(int id){return id<FIRST_REAL?catalog.get(id-10):field.get(id-FIRST_REAL);}
+    static int capture(String file){
+        for(int i=0;i<catalog.size();i++)if(catalog.get(i).file().equals(file))return i+10;
+        throw new IllegalArgumentException("Missing capture: "+file);
+    }
     static boolean matches(int id,int target){return scene(id).has(target);}
     int single(Random rng){return single(rng,false);}
     int single(Random rng,boolean real){return single(rng,real,false);}

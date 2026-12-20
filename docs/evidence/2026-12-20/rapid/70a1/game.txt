@@ -1,0 +1,9 @@
+[17:59:41] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.20.1
+	- atomlib 0.10.0-hotfix
+	- fabric-api 0.166.2+26.3
+	- humanverification 0.0.0-dev
+[18:00:45] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[18:01:26] [Render thread/WARN]: Time from main menu to in-game was 42.23989 seconds
+[18:06:17] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[18:06:18] [Render thread/WARN]: Time from main menu to in-game was 1.5630653 seconds
+[18:06:52] [Render thread/INFO]: Stopping!

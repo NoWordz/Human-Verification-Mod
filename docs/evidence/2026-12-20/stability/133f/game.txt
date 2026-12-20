@@ -1,0 +1,8 @@
+[16:56:03] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.20.1
+	- atomlib 0.10.0-hotfix
+	- fabric-api 0.166.2+26.3
+	- humanverification 0.0.0-dev
+	- modernui 3.13.0.16
+[16:57:19] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[16:58:09] [Render thread/WARN]: Time from main menu to in-game was 50.533813 seconds
+[16:58:09] [Render thread/WARN]: Total time to load game and open world was 49.533813 seconds

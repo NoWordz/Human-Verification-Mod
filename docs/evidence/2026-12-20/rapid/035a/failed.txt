@@ -1,0 +1,1 @@
+Step[label=world-ready, delay=0, ready=com.niuqu.humanverification.Probe$$Lambda/0x000000002c7d9598@57084420, action=com.niuqu.humanverification.Probe$$Lambda/0x000000002cf69000@42423299] java.lang.IllegalStateException: world: net.minecraft.client.gui.screens.PauseScreen@50dae123

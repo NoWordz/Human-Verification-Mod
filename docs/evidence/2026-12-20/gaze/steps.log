@@ -1,0 +1,8 @@
+1797774641411 menu action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797774642169 practice action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797774642925 open-gaze action=-1 tab=3 kind=32 phase=0 legal=0 round=1/1
+1797774643738 gaze action=-1 tab=3 kind=32 phase=0 legal=0 round=1/1
+1797774643960 direct action=-1 tab=3 kind=32 phase=0 legal=0 round=1/1
+1797774644313 avoid action=-1 tab=3 kind=32 phase=3 legal=0 round=1/1
+1797774645116 return action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797774645622 finish action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1

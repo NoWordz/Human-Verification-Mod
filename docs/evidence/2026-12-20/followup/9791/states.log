@@ -1,0 +1,5 @@
+scale-1 actual=1 screen=1920x1080 pixels=1920x1080
+scale-2 actual=2 screen=960x540 pixels=1920x1080
+scale-3 actual=3 screen=640x360 pixels=1920x1080
+scale-4 actual=4 screen=480x270 pixels=1920x1080
+scale-0 actual=4 screen=480x270 pixels=1920x1080

@@ -1,0 +1,1 @@
+Step[label=rapid-trust-2, delay=60, ready=com.niuqu.humanverification.Probe$$Lambda/0x00000000894eb6c8@2af586a2, action=com.niuqu.humanverification.Probe$$Lambda/0x00000000894eb8f0@3d18d656] java.lang.IllegalStateException: option stagger not interrupted: rapid-trust

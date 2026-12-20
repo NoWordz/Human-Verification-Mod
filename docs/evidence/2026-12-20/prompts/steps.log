@@ -1,0 +1,136 @@
+1797768074753 menu action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797768075466 tests action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768076272 expanded-practice action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768076448 theme-seed-15 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768076803 row-15 action=-1 tab=3 kind=15 phase=0 legal=0 round=1/1
+1797768077069 opened-15 action=-1 tab=3 kind=15 phase=0 legal=0 round=1/1
+1797768077371 capture-15 action=-1 tab=3 kind=15 phase=0 legal=0 round=1/1
+1797768077552 solve-15 action=-1 tab=3 kind=15 phase=3 legal=0 round=1/1
+1797768077785 pass-15 action=-1 tab=3 kind=15 phase=3 legal=0 round=1/1
+1797768078324 return-15 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768078342 theme-seed-27 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768078693 row-27 action=-1 tab=3 kind=27 phase=0 legal=0 round=1/1
+1797768078945 opened-27 action=-1 tab=3 kind=27 phase=0 legal=0 round=1/1
+1797768079247 capture-27 action=-1 tab=3 kind=27 phase=0 legal=0 round=1/1
+1797768079418 solve-27 action=-1 tab=3 kind=27 phase=3 legal=0 round=1/1
+1797768079651 pass-27 action=-1 tab=3 kind=27 phase=3 legal=0 round=1/1
+1797768080223 return-27 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768080576 row-32 action=-1 tab=3 kind=32 phase=0 legal=0 round=1/1
+1797768080843 opened-32 action=-1 tab=3 kind=32 phase=0 legal=0 round=1/1
+1797768081144 capture-32 action=-1 tab=3 kind=32 phase=0 legal=0 round=1/1
+1797768081341 solve-32 action=-1 tab=3 kind=32 phase=3 legal=0 round=1/1
+1797768081574 pass-32 action=-1 tab=3 kind=32 phase=3 legal=0 round=1/1
+1797768082130 return-32 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768082484 row-33 action=-1 tab=3 kind=33 phase=0 legal=0 round=1/1
+1797768082751 opened-33 action=-1 tab=3 kind=33 phase=0 legal=0 round=1/1
+1797768083055 capture-33 action=-1 tab=3 kind=33 phase=0 legal=0 round=1/1
+1797768083237 jump action=-1 tab=3 kind=33 phase=0 legal=0 round=1/1
+1797768085049 fall-zone action=-1 tab=3 kind=33 phase=3 legal=0 round=1/1
+1797768085284 pass-33 action=-1 tab=3 kind=33 phase=3 legal=0 round=1/1
+1797768085835 return-33 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768086188 row-34 action=-1 tab=3 kind=34 phase=0 legal=0 round=1/1
+1797768086453 opened-34 action=-1 tab=3 kind=34 phase=0 legal=0 round=1/1
+1797768086756 capture-34 action=-1 tab=3 kind=34 phase=0 legal=0 round=1/1
+1797768086917 solve-34 action=-1 tab=3 kind=34 phase=3 legal=0 round=1/1
+1797768087150 pass-34 action=-1 tab=3 kind=34 phase=3 legal=0 round=1/1
+1797768087729 return-34 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768088096 row-35 action=-1 tab=3 kind=35 phase=0 legal=0 round=1/1
+1797768088364 opened-35 action=-1 tab=3 kind=35 phase=0 legal=0 round=1/1
+1797768088666 capture-35 action=-1 tab=3 kind=35 phase=0 legal=0 round=1/1
+1797768088830 solve-35 action=-1 tab=3 kind=35 phase=3 legal=0 round=1/1
+1797768089063 pass-35 action=-1 tab=3 kind=35 phase=3 legal=0 round=1/1
+1797768089624 return-35 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768089976 row-36 action=-1 tab=3 kind=36 phase=0 legal=0 round=1/1
+1797768090242 opened-36 action=-1 tab=3 kind=36 phase=0 legal=0 round=1/1
+1797768090544 capture-36 action=-1 tab=3 kind=36 phase=0 legal=0 round=1/1
+1797768090736 solve-36 action=-1 tab=3 kind=36 phase=3 legal=0 round=1/1
+1797768090972 pass-36 action=-1 tab=3 kind=36 phase=3 legal=0 round=1/1
+1797768091525 return-36 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768091876 row-37 action=-1 tab=3 kind=37 phase=0 legal=0 round=1/1
+1797768092143 opened-37 action=-1 tab=3 kind=37 phase=0 legal=0 round=1/1
+1797768092446 capture-37 action=-1 tab=3 kind=37 phase=0 legal=0 round=1/1
+1797768092608 solve-37 action=-1 tab=3 kind=37 phase=3 legal=0 round=1/1
+1797768092842 pass-37 action=-1 tab=3 kind=37 phase=3 legal=0 round=1/1
+1797768093386 return-37 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768093738 row-11 action=-1 tab=3 kind=11 phase=0 legal=0 round=1/1
+1797768094005 opened-11 action=-1 tab=3 kind=11 phase=0 legal=0 round=1/1
+1797768094305 capture-11 action=-1 tab=3 kind=11 phase=0 legal=0 round=1/1
+1797768094466 pickup action=-1 tab=3 kind=11 phase=0 legal=0 round=1/1
+1797768094649 drop action=-1 tab=3 kind=11 phase=0 legal=0 round=1/1
+1797768095003 submit-11 action=-1 tab=3 kind=11 phase=3 legal=0 round=1/1
+1797768095238 pass-11 action=-1 tab=3 kind=11 phase=3 legal=0 round=1/1
+1797768095782 return-11 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768096136 row-12 action=-1 tab=3 kind=12 phase=0 legal=0 round=1/1
+1797768096403 opened-12 action=-1 tab=3 kind=12 phase=0 legal=0 round=1/1
+1797768096704 capture-12 action=-1 tab=3 kind=12 phase=0 legal=0 round=1/1
+1797768096868 pickup action=-1 tab=3 kind=12 phase=0 legal=0 round=1/1
+1797768097054 drop action=-1 tab=3 kind=12 phase=0 legal=0 round=1/1
+1797768097405 submit-12 action=-1 tab=3 kind=12 phase=3 legal=0 round=1/1
+1797768097640 pass-12 action=-1 tab=3 kind=12 phase=3 legal=0 round=1/1
+1797768098174 return-12 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768098527 row-13 action=-1 tab=3 kind=13 phase=0 legal=0 round=1/1
+1797768098778 opened-13 action=-1 tab=3 kind=13 phase=0 legal=0 round=1/1
+1797768099081 capture-13 action=-1 tab=3 kind=13 phase=0 legal=0 round=1/1
+1797768099257 main action=-1 tab=3 kind=13 phase=0 legal=0 round=1/1
+1797768099610 applicant action=-1 tab=3 kind=13 phase=0 legal=0 round=1/1
+1797768099976 counter action=-1 tab=3 kind=13 phase=3 legal=0 round=1/1
+1797768100210 pass-13 action=-1 tab=3 kind=13 phase=3 legal=0 round=1/1
+1797768100773 return-13 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768101126 no-open action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=CHECK
+1797768101478 no-check action=-1 tab=3 kind=14 phase=1 legal=0 round=1/1 mail=CHECK
+1797768102283 no-question action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=QUESTION
+1797768102465 mail-no action=-1 tab=3 kind=14 phase=3 legal=0 round=1/1 mail=QUESTION
+1797768102682 mail-no-pass action=-1 tab=3 kind=14 phase=3 legal=0 round=1/1 mail=QUESTION
+1797768103232 mail-no-return action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768103585 cancel-open action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=CHECK
+1797768103937 cancel-check action=-1 tab=3 kind=14 phase=1 legal=0 round=1/1 mail=CHECK
+1797768104741 cancel-question action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=QUESTION
+1797768104917 cancel-letter action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=LETTER
+1797768105571 mail-cancel action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768105922 cancel-return action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768106282 row-14 action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=CHECK
+1797768106549 opened-14 action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=CHECK
+1797768106851 capture-14 action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=CHECK
+1797768107040 check action=-1 tab=3 kind=14 phase=1 legal=0 round=1/1 mail=CHECK
+1797768107743 yes action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=LETTER
+1797768108448 letter action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=LETTER
+1797768108622 appeal action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=APPEAL
+1797768109072 appeal-shot action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=APPEAL
+1797768109238 reread action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=LETTER
+1797768109941 reread-shot action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=LETTER
+1797768110111 appeal-again action=-1 tab=3 kind=14 phase=0 legal=0 round=1/1 mail=APPEAL
+1797768110564 proof action=-1 tab=3 kind=14 phase=3 legal=0 round=1/1 mail=APPEAL
+1797768110799 pass-14 action=-1 tab=3 kind=14 phase=3 legal=0 round=1/1 mail=APPEAL
+1797768111335 return-14 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768111688 row-17 action=-1 tab=3 kind=17 phase=0 legal=0 round=1/1
+1797768111956 opened-17 action=-1 tab=3 kind=17 phase=0 legal=0 round=1/1
+1797768112273 capture-17 action=-1 tab=3 kind=17 phase=0 legal=0 round=1/1
+1797768112440 solve-17 action=-1 tab=3 kind=17 phase=3 legal=0 round=1/1
+1797768112673 pass-17 action=-1 tab=3 kind=17 phase=3 legal=0 round=1/1
+1797768113221 return-17 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768113572 row-18 action=-1 tab=3 kind=18 phase=0 legal=0 round=1/1
+1797768113824 opened-18 action=-1 tab=3 kind=18 phase=0 legal=0 round=1/1
+1797768114141 capture-18 action=-1 tab=3 kind=18 phase=0 legal=0 round=1/1
+1797768118147 theft action=-1 tab=3 kind=18 phase=0 legal=0 round=1/1
+1797768118307 solve-18 action=-1 tab=3 kind=18 phase=3 legal=0 round=1/1
+1797768118540 pass-18 action=-1 tab=3 kind=18 phase=3 legal=0 round=1/1
+1797768119073 return-18 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768119424 row-19 action=-1 tab=3 kind=19 phase=0 legal=0 round=1/1
+1797768119675 opened-19 action=-1 tab=3 kind=19 phase=0 legal=0 round=1/1
+1797768119980 capture-19 action=-1 tab=3 kind=19 phase=0 legal=0 round=1/1
+1797768120155 solve-19 action=-1 tab=3 kind=19 phase=3 legal=0 round=1/1
+1797768120388 pass-19 action=-1 tab=3 kind=19 phase=3 legal=0 round=1/1
+1797768120922 return-19 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768121274 row-23 action=-1 tab=3 kind=23 phase=0 legal=0 round=1/1
+1797768121540 opened-23 action=-1 tab=3 kind=23 phase=0 legal=0 round=1/1
+1797768121858 capture-23 action=-1 tab=3 kind=23 phase=0 legal=0 round=1/1
+1797768122020 solve-23 action=-1 tab=3 kind=23 phase=3 legal=0 round=1/1
+1797768122255 pass-23 action=-1 tab=3 kind=23 phase=3 legal=0 round=1/1
+1797768122832 return-23 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768123200 row-31 action=-1 tab=3 kind=31 phase=0 legal=0 round=1/1
+1797768123467 opened-31 action=-1 tab=3 kind=31 phase=0 legal=0 round=1/1
+1797768123768 capture-31 action=-1 tab=3 kind=31 phase=0 legal=0 round=1/1
+1797768123928 solve-31 action=-1 tab=3 kind=31 phase=3 legal=0 round=1/1
+1797768124162 pass-31 action=-1 tab=3 kind=31 phase=3 legal=0 round=1/1
+1797768124721 return-31 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797768125327 finish-pages action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1

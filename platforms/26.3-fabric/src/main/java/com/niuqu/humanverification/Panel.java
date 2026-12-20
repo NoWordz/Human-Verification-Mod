@@ -10,6 +10,22 @@ import static com.niuqu.humanverification.Challenge.*;
 final class Panel {
  final VerificationScreen host;
  final VariantPanel variant;
+ private final Map<Hit,EntityPreview> previews=new LinkedHashMap<>();
+ EntityPreview preview(Hit bounds,EntityPreview.View view,int resolution){
+    if(bounds.w()<=0||bounds.h()<=0||bounds.x()<0||bounds.y()<0||bounds.right()>panelWidth()||bounds.bottom()>500)
+        throw new IllegalArgumentException("Preview outside card: "+bounds);
+    var next=new EntityPreview(view,resolution);
+    var old=previews.put(bounds,next);
+    if(old!=null)old.close();
+    return next;
+ }
+ PigPreview pigs;
+ EntityPreview enderman;
+ void clearPreviews(){
+    previews.values().forEach(EntityPreview::close);previews.clear();
+    if(pigs!=null){pigs.close();pigs=null;}
+    if(enderman!=null){enderman.close();enderman=null;}
+ }
  Panel(VerificationScreen host){this.host=host;variant=new VariantPanel(this);}
  static final String[] files={null,null,"chelsea.png","coffee.png","rocket.jpg","clock_motion.png","grass.png","gravel.png","brick.png","hubble_deep_field.jpg"};
  final Map<Integer,Image> photos=new HashMap<>();
@@ -64,13 +80,22 @@ final class Panel {
     }
     throw new IllegalStateException("No readable rotation items");
  }
- void start(int k){retire();kind=k;rendered=false;if(k>0&&k<=5||k==LIGHTS||k==23)real=rng.nextInt(100)<p.realPercent;round=1;total=switch(host.action<0?k:Challenge.service(k)){case 1,3,4,5->p.rounds(Challenge.service(k)-1,rng);default->1;};reset();}
+ private Practice choice;
+ void start(int k){start(k,null);}
+ private void start(int k,Practice practice){
+    retire();choice=practice;kind=k;rendered=false;
+    if(k>0&&k<=5||k==LIGHTS||k==23)real=rng.nextInt(100)<p.realPercent;
+    round=1;total=switch(host.action<0?k:Challenge.service(k)){case 1,3,4,5->p.rounds(Challenge.service(k)-1,rng);default->1;};reset();
+ }
  PuzzlePanel game;
  void reset(){
+    clearPreviews();
+    if(kind==37)pigs=new PigPreview();
+    if(kind==32)enderman=MemeCard.endermanPreview();
     ui.clear();Arrays.fill(arrivals,0);turned=now()-150;
     fade=-1;selected=required=optional=shift=phase=0;bad=dragging=manual=false;
     last=now();remaining=p.rounds(1,rng);rotation=1+rng.nextInt(11);hole=120+rng.nextInt(139);holeY=105+rng.nextInt(171);if(kind==4)chooseItem();if(kind==5)photo=deck().single(rng,real);
-    variant.reset();mail.reset();game=kind>=15?new PuzzlePanel(this):null;
+    variant.reset();mail.reset();game=kind>=15?new PuzzlePanel(this,choice):null;
     if(kind==3){
         var split=deck().split(rng,real);photo=split.id();target=split.target();required=split.mask();optional=split.optional();
     }
@@ -95,7 +120,7 @@ final class Panel {
  void waitFor(int ms){phase=1;due=now()+ms;}
  void update(){
     if(kind<0||legal!=0)return;if(fade>=0&&now()-fadeAt>=300){replace(fade);arrivals[fade]=now();fade=-1;}
-    if(phase==0&&p.settings[5]>0&&now()-Math.max(last,game==null?0:game.q.until)>=p.settings[5]*1000L){reset();return;}
+    if(phase==0&&p.settings[5]>0&&now()-(game==null?last:game.q.idleSince(last))>=p.settings[5]*1000L){reset();return;}
     if(phase==0||now()<due)return;
     if(phase==3){if(host.action<0)start(-1);else host.finish();return;}
     if(phase==2){reset();return;}
@@ -181,7 +206,7 @@ final class Panel {
     float hover=ui.interaction(i,ui.inside(0,y,NAV,h));
     if(active)box(0,y,NAV,h,HvTokens.TAB_ACTIVE);
     box(0,y,NAV,h,(int)(hover*52)<<24|0xffffff);
-    text(title,NAV/2f,y+h/2f,NAV-22,17,white,true);
+    caption(title,0,y,NAV,h,17,white,true);
     page.end();
  }
  void listRow(int i,int x,int y,int w,int h){
@@ -191,6 +216,9 @@ final class Panel {
  void button(int id,int x,int y,int w,int h,String title,boolean primaryAction){
     page.begin(y>=430?HvShell.Group.FOOTER:HvShell.Group.CONTROLS,x/120+y/80,x,y,w,h);
     try{buttonBody(id,x,y,w,h,title,primaryAction);}finally{page.end();}
+ }
+ void button(int id,Hit hit,String title,boolean primaryAction){
+    button(id,hit.x(),hit.y(),hit.w(),hit.h(),title,primaryAction);
  }
  void buttonBody(int id,int x,int y,int w,int h,String title,boolean primaryAction){
     float active=ui.interaction(id,phase==0&&fade<0&&ui.inside(x,y,w,h));
@@ -204,7 +232,7 @@ final class Panel {
     }else{
         box(x,y,w,h,HvTokens.BUTTON_HOVER);box(x,y,w,h,(int)(active*54)<<24|0x2475cf);
     }
-    text(title,x+w*.5f,y+h*.5f,w-16,h>40?20:17,primaryAction?white:dark,true);
+    if(!title.isEmpty())caption(title,x,y,w,h,kind<0?16:h>40?20:17,primaryAction?white:dark,true);
  }
  // Use the same glyph runs for ink bounds and painting, including system fallback.
  record TextKey(String value,float size,boolean system) {}
@@ -231,11 +259,50 @@ final class Panel {
     }
     return new Layout(runs.toArray(Run[]::new),left,right,(top+bottom)/2);
  }
- void text(String s,float x,float cy,float width,float size,int color,boolean center){
-    if(s.isEmpty())return;
+ private Layout layout(String s,float size){
     var key=new TextKey(s,size,kind<0?draft.systemFont:p.systemFont);
     var layout=layouts.get(key);
     if(layout==null){if(layouts.size()>=512)layouts.clear();layout=measure(key);layouts.put(key,layout);}
+    return layout;
+ }
+ private record Region(List<String> copy,int w,int h,int size,int gap,int leading,boolean system){}
+ private final Map<Region,TextFlow.Block> blocks=new HashMap<>();
+ void prose(int x,int top,int width,int bottom,int size,int color,boolean center,String... copy){
+    flow(x,top,width,bottom,size,color,center,HvTokens.TYPE_LINE,copy);
+ }
+ void flow(int x,int top,int width,int bottom,int size,int color,boolean center,int leading,String... copy){
+    region(x,top,width,bottom,size,color,center,center,leading,copy);
+ }
+ void caption(String label,int x,int y,int w,int h,int size,int color,boolean center){
+    int inset=HvTokens.LAYOUT_CONTROL_INSET;
+    region(x+inset,y+1,w-2*inset,y+h-1,size,color,center,true,HvTokens.TYPE_COMPACT_LINE,label);
+ }
+ void taskTitle(String text){
+    region(24,47,312,95-HvTokens.LAYOUT_GAP,19,dark,false,true,HvTokens.TYPE_COMPACT_LINE,text);
+ }
+ void gridTitle(String prompt,String target){
+    box(12,10,336,84,blue);
+    region(26,13,308,39,17,white,false,true,HvTokens.TYPE_COMPACT_LINE,prompt);
+    region(26,39+HvTokens.LAYOUT_CONTROL_GAP,308,91,23,white,false,true,HvTokens.TYPE_COMPACT_LINE,target);
+ }
+ void region(int x,int top,int width,int bottom,int size,int color,boolean center,boolean middle,int leading,String... copy){
+    int gap=HvTokens.LAYOUT_GAP;
+    var key=new Region(List.of(copy),width,bottom-top,size,gap,leading,kind<0?draft.systemFont:p.systemFont);
+    var block=blocks.get(key);
+    if(block==null){
+        block=TextFlow.fit(key.copy,width,key.h,size,gap,leading,(s,pt)->{
+            if(s.isEmpty())return 0;
+            var l=layout(s,pt);return l.right-l.left;
+        });
+        if(blocks.size()>=128)blocks.clear();
+        blocks.put(key,block);
+    }
+    float origin=middle?top+(bottom-top-block.height())/2:top;
+    for(var line:block.lines())text(line.text(),center?x+width/2f:x,origin+line.center(),width,block.size(),color,center);
+ }
+ void text(String s,float x,float cy,float width,float size,int color,boolean center){
+    if(s.isEmpty())return;
+    var layout=layout(s,size);
     float fit=Math.min(1,width/Math.max(1,layout.right-layout.left));
     if(!page.inside && page.frame.progress()<1 && visual.full()){
         var group=cy<60?HvShell.Group.TITLE:cy>=430?HvShell.Group.FOOTER:
@@ -262,6 +329,17 @@ final class Panel {
     shell.protect(look.performanceGuard);
     ui.enabled=visual.mode()!=HvShell.Mode.OFF;
     long began=System.nanoTime();
+    if(legal==0)for(var preview:previews.values())preview.prepare();
+    if(enderman!=null){
+        boolean ready=enderman.ready();
+        enderman.prepare();
+        if(!ready||!enderman.ready())last=ui.time;
+    }
+    if(pigs!=null){
+        boolean ready=pigs.ready();
+        pigs.prepare();
+        if(!ready||!pigs.ready())last=ui.time;
+    }
     if(look.settings[7]>0)blur.draw(visual,host.world!=null&&host.isPauseScreen()?0:HvKawase.DYNAMIC,look.settings[7]);
     MinecraftRenderBridge.get().drawFrame((canvas,frame)->{
        c=canvas;c.save();try{
@@ -298,6 +376,10 @@ final class Panel {
     if(hot>0)line(hit.x()+27-24*hot,287,hit.x()+27+24*hot,287,1,blue);
  }
  void paint(){
+    paintCard();
+    if(legal==0&&phase==0)for(var entry:previews.entrySet())entry.getValue().draw(this,entry.getKey());
+ }
+ private void paintCard(){
     boolean small=legal==0&&(smallCard());
     int top=small?205:kind==TROLL?166:0,h=small?90:kind==TROLL?174:500;
     c.drawRect(Rect.makeXYWH(0,top+4,panelWidth(),h),ambient);
@@ -308,14 +390,17 @@ final class Panel {
     if(legal!=0){
         // Legal pages use one document hierarchy: title, metadata, then body.
         text(t("legal"+legal+"0"),16,42,328,20,dark,false);
-        for(int i=1;i<5;i++)text(t("legal"+legal+i),16,88+(i-1)*62,328,15,dark,false);
+        prose(16,70,328,430-HvTokens.LAYOUT_GAP,16,dark,false,
+            t("legal"+legal+1),t("legal"+legal+2),t("legal"+legal+3),t("legal"+legal+4));
         button(18,14,430,86,48,"",false);arrow(30,454,-9,blue);text("Esc",50,454,80,17,blue,false);return;
     }
     if(small){
         if(phase==1){double a=ui.enabled?ui.time*.009:0;for(int i=0;i<10;i++,a+=.5)c.drawCircle(36+(float)Math.cos(a)*14,250+(float)Math.sin(a)*14,3,ink.setColor(blue).setAlpha(45+20*i));}
         else if(phase==3)check(36,250,14*ui.tween(112,true,170),0xff189556);
         else{float hot=ui.interaction(0,phase==0&&Hit.CHECK.has(ui.x,ui.y));box(20,234,32,32,0xffbfc3c7);box(20,234,32,32,(int)(hot*255)<<24|0x1268d4);box(23,237,26,26,white);}
-        text(t(phase==3?"success":phase==1?"checking":kind==0?"robot":"human"),66,250,169,18,dark,false);
+        int start=Hit.CHECK.right()+HvTokens.LAYOUT_GAP;
+        region(start,222,Hit.PRIVACY.x()-start-HvTokens.LAYOUT_GAP,278,18,dark,false,true,HvTokens.TYPE_COMPACT_LINE,
+            t(phase==3?"success":phase==1?"checking":kind==0?"robot":"human"));
         PanelArt.icon(this,kind==MAIL?6:kind,299,227,32);
         text(PanelArt.brand(kind==MAIL?6:kind),299,254,112,14,grey,true);
         link(Hit.PRIVACY,1);link(Hit.TERMS,2);
@@ -326,7 +411,7 @@ final class Panel {
     else if(game!=null)game.draw();
     else if(kind>=WORDS)variant.draw();
     else if(kind<=3||kind==LIGHTS){
-        box(12,10,336,84,blue);text(t(kind==2?"replace":"select"),26,31,308,17,white,false);text(t(target==-1?"signals":kind==3&&(target==40||target==41)?"split"+target:"target"+target),26,66,308,29,white,false);
+        gridTitle(t(kind==2?"replace":"select"),t(target==-1?"signals":kind==3&&(target==40||target==41)?"split"+target:"target"+target));
         int n=kind==3?4:3,d=324/n;
         if(n==4)c.drawImageRect(img(photo),Rect.makeXYWH(18,101,324,324));
         for(int i=0;i<n*n;i++){
@@ -353,32 +438,37 @@ final class Panel {
         text(PanelArt.brand(kind),56,460.5f,169,16,grey,false);
     }else if(kind==4){
         PanelArt.icon(this,kind,39,30,30);
-        text(PanelArt.brand(kind),62,30,274,19,0xff49399c,false);text(t("upright"),24,66,312,21,dark,false);
+        text(PanelArt.brand(kind),64,30,272,19,0xff49399c,false);taskTitle(t("upright"));
         carousel();
         for(int i=0;i<2;i++){
-            float hot=ui.interaction(i,phase==0&&(i==0?Hit.LEFT:Hit.RIGHT).has(ui.x,ui.y));
-            box(22+170*i,351,146,65,0xffedf2fe);box(22+170*i,351,146,65,(int)(hot*86)<<24|0x2878df);
-            arrow(95+170*i+(i==0?-3:3)*hot,383,i==0?-12:12,dark);
+            Hit r=i==0?Hit.LEFT:Hit.RIGHT;
+            float hot=ui.interaction(i,phase==0&&r.has(ui.x,ui.y));
+            box(r.x(),r.y(),r.w(),r.h(),0xffedf2fe);box(r.x(),r.y(),r.w(),r.h(),(int)(hot*86)<<24|0x2878df);
+            arrow(r.x()+r.w()/2f+(i==0?-3:3)*hot,r.midY(),i==0?-12:12,dark);
         }
         text(round+" / "+total,26,460.5f,180,18,dark,false);
     }else{
         PanelArt.icon(this,kind,39,30,30);
-        text(PanelArt.brand(kind),62,30,274,20,0xff007d75,false);text(t("drag"),24,66,312,20,dark,false);
+        text(PanelArt.brand(kind),64,30,272,19,0xff007d75,false);taskTitle(t("drag"));
         c.drawImageRect(img(photo),Rect.makeXYWH(24,95,312,234));
         int y=holeY;box(24+hole,y,44,44,0xaa000000);
         c.drawRect(Rect.makeXYWH(24+shift,y+3,44,44),contact);box(23+shift,y-1,46,46,white);
         c.save();c.clipRect(Rect.makeXYWH(24+shift,y,44,44));c.drawImageRect(img(photo),Rect.makeXYWH(24+shift-hole,95,312,234));c.restore();
         box(24,350,312,54,0xffe9eff6);box(24,350,shift,54,0xffb9defc);button(0,24+shift,350,54,54,"",true);if(dragging)box(24+shift,350,54,54,0x33002f69);arrow(51+shift,377,11,white);
     }
-    if(kind!=5&&kind!=TROLL&&kind!=MAIL)button(20,238,437,104,47,t((kind<=3||kind==LIGHTS)&&selected==0?"skip":"verify"),true);
+    if(kind!=5&&kind!=TROLL&&kind!=MAIL)button(20,Hit.SEND,t((kind<=3||kind==LIGHTS)&&selected==0?"skip":"verify"),true);
     if(phase>=2){
         float enter=ui.enabled?PanelMotion.ease(ui.time-due+750,175):1;
         float offset=phase==3?0:(float)Math.sin(enter*10)*8*(1-enter);
         box(0,250-33*enter,360,66*enter,phase==3?0xff178553:0xffbb352a);
-        if(enter>.4f)text(t(phase==3?(kind==TROLL?"counterWin":kind==MAIL&&mail.appealed()?"restored":"success"):"retry"),180+offset,250,330,21,white,true);
+        if(enter>.4f){
+            c.save();c.translate(offset,0);c.clipRect(Rect.makeXYWH(0,250-33*enter,360,66*enter));
+            region(15,220,330,280,20,white,true,true,HvTokens.TYPE_COMPACT_LINE,t(phase==3?(kind==TROLL?"counterWin":kind==MAIL&&mail.appealed()?"restored":"success"):"retry"));
+            c.restore();
+        }
     }
  }
- void close(){page.close();retire();blur.close();variant.close();if(sprite!=null){sprite.close();sprite=null;}layouts.clear();photos.values().forEach(Image::close);photos.clear();if(font!=null){font.close();font=null;if(os!=null){os.close();os=null;}if(system!=null)system.close();ink.close();ambient.close();contact.close();primary.close();fonts.close();runtime.close();}}
+ void close(){page.close();clearPreviews();retire();blur.close();variant.close();if(sprite!=null){sprite.close();sprite=null;}layouts.clear();blocks.clear();photos.values().forEach(Image::close);photos.clear();if(font!=null){font.close();font=null;if(os!=null){os.close();os=null;}if(system!=null)system.close();ink.close();ambient.close();contact.close();primary.close();fonts.close();runtime.close();}}
  int tab,actionIndex,span,legal;long readAt;String status="";
  Policy draft=LocalData.copy(p);
  boolean back(){
@@ -386,7 +476,7 @@ final class Panel {
    if(legal!=0){long elapsed=now()-readAt;last+=elapsed;due+=elapsed;legal=0;return true;}
    if(host.action<0&&kind>=0){start(-1);return true;}return false;
  }
- static final int NAV=184,LEFT=200,RIGHT=704,MINUS=548,FIELD=586,PLUS=666;
+ static final int NAV=184,LEFT=ConsoleLayout.LEFT,RIGHT=ConsoleLayout.RIGHT,MINUS=548,FIELD=586,PLUS=666;
  static final int REAL_PERCENT_ROW=12; // tab 2, immediately after extra weights
  private record Numeric(int[] values,int index,int min,int max,Policy source){
     Numeric(int[] values,int index,int min,int max){this(values,index,min,max,null);}
@@ -425,68 +515,63 @@ final class Panel {
     if(commit&&!digits.isEmpty())editor.set(Integer.parseInt(digits));
     editor=null;editRow=-1;
  }
- static final int TAB_TOP=57,TAB_PITCH=29,TAB_WIDTH=101,WEIGHTS_TOP=119;
- int actionTabAt(int x,int y){
-    if(x<LEFT||x>=RIGHT||y<TAB_TOP||y>=TAB_TOP+2*TAB_PITCH)return -1;
-    int dx=x-LEFT,dy=y-TAB_TOP;
-    if(dx%TAB_WIDTH>=TAB_WIDTH-3||dy%TAB_PITCH>=TAB_PITCH-3)return -1;
-    return dy/TAB_PITCH*5+dx/TAB_WIDTH;
- }
  int brand;
- static final int[][] PRACTICE=new int[4][];
+ static final Practice[][] PRACTICE=new Practice[TrustBook.BRANDS.length][];
  static {
-    for(int i=0;i<4;i++){
-        int b=i;
-        PRACTICE[i]=java.util.stream.IntStream.range(0,Challenge.COUNT).filter(k->TrustBook.brand(k)==b).toArray();
-    }
+    for(int i=0;i<PRACTICE.length;i++)PRACTICE[i]=Practice.entries(i).toArray(Practice[]::new);
  }
- static Hit practiceCell(int slot){return new Hit(LEFT+252*(slot%2),95+37*(slot/2),248,34);}
+ Hit practiceCell(int slot){
+    return ConsoleLayout.practice(slot,PRACTICE[brand].length);
+ }
  void practice(){
     actionTabs();
-    int[] kinds=PRACTICE[brand];
+    Practice[] kinds=PRACTICE[brand];
     for(int i=0;i<kinds.length;i++){
         Hit r=practiceCell(i);
-        // Hit testing stays in the settled layout. page.begin may temporarily
-        // remap ui.y for the animated draw layer, so calculate the feedback first.
-        float hot=ui.interaction(8+i,r.has(ui.x,ui.y));
         listRow(i,r.x(),r.y(),r.w(),r.h());
+        // Reserve 23 for Restore; practice tabs start at 38.
+        float hot=ui.interaction(i<15?8+i:9+i,r.has(ui.x,ui.y));
         box(r.x(),r.y(),r.w(),r.h(),(int)(hot*55)<<24|0x2473df);
-        PanelArt.icon(this,TrustBook.BRANDS[brand],r.x()+18,r.y()+17,21);
-        text(t("service"+kinds[i]),r.x()+38,r.y()+17,174,16,dark,false);
-        arrow(r.x()+225+hot*4,r.y()+17,8,blue);
+        PanelArt.icon(this,TrustBook.BRANDS[brand],r.x()+18,r.y()+r.h()/2,21);
+        int start=r.x()+29+HvTokens.LAYOUT_GAP,arrowX=r.right()-23;
+        region(start,r.y(),arrowX-8-HvTokens.LAYOUT_GAP-start,r.bottom(),16,dark,false,true,HvTokens.TYPE_COMPACT_LINE,t(kinds[i].label()));
+        arrow(arrowX+hot*4,r.midY(),8,blue);
         page.end();
     }
  }
  void actionTabs(){
     for(int i=0;i<(tab==3?4:10);i++){
-        int x=LEFT+i%5*TAB_WIDTH,y=TAB_TOP+i/5*TAB_PITCH,w=TAB_WIDTH-3,h=TAB_PITCH-3;
-        if(tab==3){x=LEFT+126*i;w=123;}
+        Hit bounds=ConsoleLayout.tab(tab==3,i);
+        int x=bounds.x(),y=bounds.y(),w=bounds.w(),h=bounds.h();
         page.begin(HvShell.Group.NAV,i,x,y,w,h);
-        float hot=ui.interaction((tab==3?30:24)+i,ui.inside(x,y,w,h));
+        float hot=ui.interaction((tab==3?38:24)+i,ui.inside(x,y,w,h));
         boolean selectedTab=(tab==3?brand:actionIndex)==i;
         box(x,y,w,h,selectedTab?0xff1864cf:0xffe3ecf9);
         box(x,y,w,h,(int)(hot*86)<<24|0x398cff);
-        text(tab==3?PanelArt.brand(TrustBook.BRANDS[i]):t("action"+i),x+w/2f,y+h/2f,w-8,15,selectedTab?white:0xff173864,true);page.end();
+        caption(tab==3?PanelArt.brand(TrustBook.BRANDS[i]):t("action"+i),x,y,w,h,15,selectedTab?white:0xff173864,true);page.end();
     }
  }
  void config(int x,int y){
    status="";
    if(uiTrust.has(x,y)){ui.clear();trust.open();return;}
-   if(x<NAV){if(y>=65&&y<359){tab=(y-65)/42;ui.clear();}return;}
-   if(y>=450){if(!Hit.SAVE.has(x,y)&&!Hit.RESTORE.has(x,y))return;if(x<540)draft=new Policy();else{long cd=p.cooldown,guard=p.protection;Policy prev=LocalData.copy(p);p.apply(LocalData.copy(draft));if(data.save())status="saved";else{p.apply(prev);p.cooldown=cd;p.protection=guard;status="error";}}return;}
+   if(x<NAV){for(int i=0;i<7;i++)if(ConsoleLayout.navigation(i).has(x,y)){tab=i;ui.clear();break;}return;}
+   if(y>=ConsoleLayout.BOTTOM){if(Hit.RESTORE.has(x,y))draft=new Policy();else if(Hit.SAVE.has(x,y)){long cd=p.cooldown,guard=p.protection;Policy prev=LocalData.copy(p);p.apply(LocalData.copy(draft));if(data.save())status="saved";else{p.apply(prev);p.cooldown=cd;p.protection=guard;status="error";}}return;}
    if(x<LEFT||x>=RIGHT)return;
-   if(tab==2&&y<WEIGHTS_TOP){
-       int hit=actionTabAt(x,y);
+   if(tab==2&&y<ConsoleLayout.WEIGHTS_TOP){
+       int hit=ConsoleLayout.tabAt(false,x,y);
        if(hit>=0)actionIndex=hit;
        return;
    }
    if(tab==3){
-       if(y>=TAB_TOP&&y<TAB_TOP+TAB_PITCH-3&&(x-LEFT)%126<123){brand=(x-LEFT)/126;return;}
-       for(int i=0;i<PRACTICE[brand].length;i++)if(practiceCell(i).has(x,y)){start(PRACTICE[brand][i]);break;}
+       int hit=ConsoleLayout.tabAt(true,x,y);
+       if(hit>=0){brand=hit;return;}
+       for(int i=0;i<PRACTICE[brand].length;i++)if(practiceCell(i).has(x,y)){
+           Practice entry=PRACTICE[brand][i];start(entry.kind(),entry);break;
+       }
        return;
    }
-   if(y<65||y>=443)return;
-   int i=tab==2?1+(y-WEIGHTS_TOP)/27:(y-65)/27,d=x<(FIELD+PLUS)/2?-1:1;
+   int i=ConsoleLayout.rowAt(tab==2,y),d=x<(FIELD+PLUS)/2?-1:1;
+   if(i<0)return;
    if(tab==0&&i==0)span=(span+1)%3;
 
    if(tab==6&&i<5){
@@ -507,27 +592,27 @@ final class Panel {
    }
  }
  void row(int i,String name,String value,boolean edit){
-   int y=tab==2?WEIGHTS_TOP+(i-1)*27:65+i*27;
-   listRow(i,LEFT,y,RIGHT-LEFT,27);
-   try{rowBody(i,name,value,edit);}finally{page.end();}
+   Hit bounds=ConsoleLayout.row(tab==2,i);
+   listRow(i,bounds.x(),bounds.y(),bounds.w(),bounds.h());
+   try{rowBody(i,name,value,edit,bounds);}finally{page.end();}
  }
- void rowBody(int i,String name,String value,boolean edit){
-   int pitch=tab==3?25:27,y=tab==2?WEIGHTS_TOP+(i-1)*27:65+i*pitch,cy=y+pitch/2;
+ void rowBody(int i,String name,String value,boolean edit,Hit bounds){
+   int pitch=bounds.h(),y=bounds.y(),cy=bounds.midY();
    boolean action=value.equals("→")||tab==5&&i>=3&&i<=5;
    boolean toggle=tab==2&&i>0&&i<=7;
-   int service=tab==3?(i==MAIL?6:Challenge.service(i)):toggle?i-1:tab==2&&i>=9&&i<REAL_PERCENT_ROW?i-8:-1;
+   int service=toggle?i-1:tab==2&&i>=9&&i<REAL_PERCENT_ROW?i-8:-1;
    float hot=ui.interaction(8+i,ui.inside(LEFT,y,RIGHT-LEFT,pitch)&&(action||toggle&&ui.x<MINUS));
 
    box(LEFT,y,RIGHT-LEFT,pitch,(int)(hot*55)<<24|0x2473df);
-   int tx=LEFT+12,end=MINUS-10;
+   int tx=LEFT+12,end=MINUS-HvTokens.LAYOUT_GAP;
    if(toggle){
        boolean on=draft.enabled[i-1]!=0;
        box(tx,cy-8,16,16,on?blue:0xff647894);
        if(on)check(tx+8,cy,5,white);else box(tx+2,cy-6,12,12,white);
-       tx+=26;
+       tx+=16+HvTokens.LAYOUT_GAP;
    }
    if(service>=0){
-       PanelArt.icon(this,service,tx+10,cy,21);tx+=29;
+       PanelArt.icon(this,service,tx+10,cy,21);tx+=21+HvTokens.LAYOUT_GAP;
        name=PanelArt.brand(service)+"  ·  "+name;
    }
    if(tab==1&&i<10){
@@ -535,9 +620,9 @@ final class Panel {
        for(int j=0;j<7;j++)weight+=draft.weights[i][j]*draft.enabled[j];
        if(weight==0){end=442;text(t("none"),494,cy,86,14,0xff854300,true);}
    }
-   text(name,tx,cy,end-tx,16,0xff10233f,false);
+   region(tx,y,end-tx,bounds.bottom(),16,0xff10233f,false,true,HvTokens.TYPE_COMPACT_LINE,name);
    if(action&&value.equals("→")){arrow(680+hot*4,cy,9,blue);return;}
-   if(!edit){text(value,626,cy,146,16,0xff124f9c,true);return;}
+   if(!edit){caption(value,MINUS,y,RIGHT-MINUS,pitch,16,0xff124f9c,true);return;}
    int sign=ui.x<FIELD?567:685;
    if(ui.inside(MINUS,y,RIGHT-MINUS,pitch)&&(ui.x<FIELD||ui.x>=PLUS))c.drawCircle(sign,cy,12,ink.setColor(0x352878df));
    line(561,cy,573,cy,2,blue);line(679,cy,691,cy,2,blue);line(685,cy-6,685,cy+6,2,blue);
@@ -555,13 +640,13 @@ final class Panel {
  void dashboard(){
     box(0,0,NAV,500,0xff15243d);
     PanelArt.icon(this,-1,26,32,31);
-    text(t("title"),50,32,NAV-58,19,white,false);
+    caption(t("title"),44,5,NAV-44,54,18,white,false);
     page.begin(HvShell.Group.TITLE,0,LEFT,18,480,32);
     text(t("tab"+tab),LEFT,33,480,24,dark,false);
     page.end();
     for(int i=0;i<7;i++){
-        int y=65+i*42;
-        nav(i,y,42,tab==i,t("tab"+i));
+        Hit rect=ConsoleLayout.navigation(i);
+        nav(i,rect.y(),rect.h(),tab==i,t("tab"+i));
     }
     switch(tab){
        case 0->{data.midnight();long[] s=span==0?data.session:span==1?data.today:data.history;
@@ -576,8 +661,8 @@ final class Panel {
        case 5->{for(int i=6;i<9;i++)option(i-6,t("set"+i),draft.settings[i]);row(3,t("set9"),t("motion"+draft.settings[9]),false);row(5,t("protect"),t(draft.performanceGuard?"on":"off"),false);row(4,t("font"),draft.systemFont?t("system"):"Noto Sans SC",false);}
        case 6->{for(int i=0;i<5;i++)row(i,t("preset"+i),"→",false);}
     }
-    button(37,14,437,156,43,t("trust"),true);
-    button(23,396,453,144,39,t("reset"),false);
-    button(36,552,453,152,39,t(status.isEmpty()?"save":status),true);
+    button(37,uiTrust,t("trust"),true);
+    button(23,Hit.RESTORE,t("reset"),false);
+    button(36,Hit.SAVE,t(status.isEmpty()?"save":status),true);
  }
 }

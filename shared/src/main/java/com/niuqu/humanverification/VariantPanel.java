@@ -92,10 +92,8 @@ final class VariantPanel {
         p.button(21,18,437,88,47,p.t("resetPuzzle"),false);
     }
     private void sequence(){
-        p.box(12,10,336,84,blue);
-        p.text(p.t(q.kind==WORDS?"ordered":"twoDigits"),26,31,308,17,white,false);
         String prompt=label(0)+" → "+label(1)+(q.kind==WORDS?" → "+label(2):"");
-        p.text(prompt,26,66,308,29,white,false);
+        p.gridTitle(p.t(q.kind==WORDS?"ordered":"twoDigits"),prompt);
         p.box(18,101,324,324,0xfff2f6fb);
         for(int i=0;i<6;i++){
             int id=q.tiles.get(i),index=q.order.indexOf(id);
@@ -118,6 +116,11 @@ final class VariantPanel {
                 return Image.makeDeferredFromEncodedBytes(stream.readAllBytes());
             }catch(IOException e){throw new UncheckedIOException(key,e);}
         });
+    }
+    void rune(int letter,int x,int y,int size){
+        var font=texture("font/ascii_sga");
+        float w=font.getWidth()/16f,h=font.getHeight()/16f;
+        p.c.drawImageRect(font,Rect.makeXYWH(letter%16*w,letter/16*h,w,h),Rect.makeXYWH(x-size/2f,y-size/2f,size,size));
     }
     void image(String path,float x,float y,float size){
         p.c.drawImageRect(texture(path),Rect.makeXYWH(x-size/2,y-size/2,size,size));
@@ -153,7 +156,7 @@ final class VariantPanel {
     private void dragBoard(){
         PanelArt.icon(p,5,39,30,30);
         p.text(PanelArt.brand(5),62,30,274,20,0xff007d75,false);
-        p.text(p.t("task"+q.kind),24,66,312,20,dark,false);
+        p.taskTitle(p.t("task"+q.kind));
         p.box(24,95,312,218,0xfff2f6fb);
         float progress=ui.enabled?PanelMotion.ease(ui.time-changed,280):1;
         for(int i=0;i<targets();i++){
@@ -182,7 +185,7 @@ final class VariantPanel {
             }
         }
         String key=q.placed<0?"move"+q.kind:q.kind==COPPER?"wax"+q.placed:"placed"+q.kind;
-        p.text(p.t(key),180,300,294,16,grey,true);
+        p.region(33,287,294,313,16,grey,true,true,HvTokens.TYPE_COMPACT_LINE,p.t(key));
         p.box(24,326,312,92,0xffe9eff6);
         if(q.placed<0||q.kind==COPPER){
             float hot=ui.interaction(4,SOURCE.hot(ui)||armed||grabbed);
@@ -198,8 +201,8 @@ final class VariantPanel {
         p.text(PanelArt.brand(0),292,242,112,14,grey,true);
         checkbox(HUMAN,0,!q.counter,false);
         checkbox(BOT,1,true,q.counter);
-        p.text(p.t(q.attempts==0?"human":"again"),66,219,162,18,dark,false);
-        p.text(p.t("applicant"),50,264,182,14,grey,false);
+        p.region(62,193,166,245,18,dark,false,true,HvTokens.TYPE_COMPACT_LINE,p.t(q.attempts==0?"human":"again"));
+        p.region(50,248,182,282,14,grey,false,true,HvTokens.TYPE_COMPACT_LINE,p.t("applicant"));
         float pulse=ui.enabled?1-PanelMotion.ease(ui.time-changed,320):0;
         p.text(q.attempts+" / "+(q.attempts+2),292,267,98,15+pulse*3,grey,true);
         p.button(19,18,291,82,38,p.t("cancel"),false);

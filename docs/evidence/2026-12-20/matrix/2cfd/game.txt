@@ -1,0 +1,28 @@
+[18:11:05] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.20.1
+	- atomchat 1.2.3
+	- atomchatvoice 0.3.0
+	- atomlib 0.10.0-hotfix
+	- entityculling 1.12.1
+	- fabric-api 0.166.2+26.3
+	- fabricloader 0.20.1
+	- female_gender_mod 5.0.0
+	- ferritecore 9.0.0
+	- fgmplus 1.7.0-26.3-test.2
+	- humanverification 0.0.0-dev
+	- hv_instanceqa 1.0.0
+	- imblocker 7.3.3
+	- immediatelyfast 1.17.1+26.3
+	- iris 1.11.7+mc26.3
+	- java 25
+	- minecraft 26.3
+	- modernfix 5.27.21-build.2
+	- modernui 3.13.0.16
+	- modmenu 21.0.1
+	- placeholder-api 3.2.0+26.3
+	- sodium 0.9.3-beta.1+mc26.3
+	- sodium-extra 0.9.4+mc26.3
+	- xaerominimap 26.6.2
+	- xaeroworldmap 1.47.2
+[18:11:57] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[18:16:51] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[18:17:27] [Render thread/INFO]: Stopping!

@@ -1,0 +1,5 @@
+
+     bool AlwaysPreTouchStacks                     = true                                   {diagnostic} {environment}
+     intx CompilerThreadStackSize                  = 0                                      {pd product} {default}
+     intx ThreadStackSize                          = 0                                      {pd product} {default}
+     intx VMThreadStackSize                        = 0                                      {pd product} {default}

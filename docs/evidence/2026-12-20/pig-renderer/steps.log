@@ -1,0 +1,8 @@
+1797773057568 menu action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797773058337 dashboard action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797773058526 practice action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797773059299 open-pigs action=-1 tab=3 kind=37 phase=0 legal=0 round=1/1
+1797773060135 pigs action=-1 tab=3 kind=37 phase=0 legal=0 round=1/1
+1797773060319 wrong-pig action=-1 tab=3 kind=37 phase=3 legal=0 round=1/1
+1797773061103 return action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797773061623 finish action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1

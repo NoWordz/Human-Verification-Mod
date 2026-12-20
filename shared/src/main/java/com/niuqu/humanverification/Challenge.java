@@ -6,8 +6,8 @@ import java.util.random.RandomGenerator;
 /** Variants are not new indices into the seven legacy configuration arrays. */
 final class Challenge {
     static final int LIGHTS=7, WORDS=8, NUMBERS=9, COOKIE=10, COPPER=11, CAT=12, TROLL=13, MAIL=14;
-    static final int COUNT=32;
-    static final int[][] NEW={{},{15,16,17,18,21,24,25,27,29,30},{},{},{19,20,26},{22,23,28,31},{}};
+    static final int COUNT=38;
+    static final int[][] NEW={{},{15,16,17,18,21,24,25,27,29,30,34,36,37},{},{},{19,20,26,35},{22,23,28,31,32,33},{}};
     static int service(int kind) {
         for(int i=1;i<=5;i++)for(int k:NEW[i])if(k==kind)return i;
         return switch(kind) {

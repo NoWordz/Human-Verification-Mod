@@ -1,0 +1,22 @@
+{
+  "id": "ac5525cc1cab49fb849f191e13210353",
+  "start": "2026-12-20T10:46:31.2442528+00:00",
+  "java": "C:\\Program Files\\Microsoft\\jdk-25.0.5.21-hotspot\\bin\\java.exe",
+  "jdk": [
+    "IMPLEMENTOR=\"Microsoft\"",
+    "JAVA_RUNTIME_VERSION=\"25.0.5.0.2+1-LTS\"",
+    "JAVA_VERSION=\"25.0.5.0.2\""
+  ],
+  "jvmSha256": "59a0a8319b3398143cb4195110f41a2b6fbcbebeb58e217a604b9cf7d30de929",
+  "probe": "455ead100fa3c08389386e0e66ade241d3a824c951afd0215649ebcb39c8df4c",
+  "hashes": {
+    "AtomLib-Fabric-26.3-v0.10.0-hotfix.jar": "C23455FC7D833A54F71474A757155097CCA2BB2701E629506BC41DE6239FAE46",
+    "fabric-api-0.166.2+26.3.jar": "E8ACACC7836F39237C83C2A664B039647EE36F93822797ACC40CDA44666002EA",
+    "Human Verification-Fabric-26.3-v0.0.0-dev.jar": "C50BBD23303AEB49D1CB363AB7F0B850CF7F35456EC95D7A049E62B017A41D87",
+    "fabric-loader-0.20.1.jar": "D0C5A082E07410AAFF9DE7AB196AA6B4236002870F9BA3AD5C1260FCCE5110AD"
+  },
+  "exitCode": 0,
+  "finishedUtc": "2026-12-20T10:48:52.0877022+00:00",
+  "crashFiles": [],
+  "complete": true
+}

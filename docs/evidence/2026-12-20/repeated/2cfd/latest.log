@@ -1,0 +1,1975 @@
+[18:11:05] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.20.1
+[18:11:05] [main/INFO]: Mappings not present!
+[18:11:05] [main/INFO]: Loading 90 mods:
+	- atomchat 1.2.3
+	- atomchatvoice 0.3.0
+	- atomlib 0.10.0-hotfix
+	   |-- io_github_humbleui_skija-shared 0.143.18
+	   |-- io_github_humbleui_types 0.2.0
+	   |-- org_lwjgl_lwjgl-yoga 3.4.3
+	   |-- org_lwjgl_lwjgl-yoga_natives-windows 3.4.3
+	   \-- org_lwjgl_lwjgl-yoga_natives-windows-arm64 3.4.3
+	- entityculling 1.12.1
+	   |-- transition 1.0.28
+	   \-- trender 1.0.17
+	- fabric-api 0.166.2+26.3
+	   |-- fabric-advancement-api-v1 1.0.1+38c7a2d55d
+	   |-- fabric-api-base 2.0.6+fcdff87f5d
+	   |-- fabric-api-lookup-api-v1 2.0.24+3434d6d95d
+	   |-- fabric-biome-api-v1 20.2.0+423307765d
+	   |-- fabric-block-api-v1 3.1.0+0ae6f9115d
+	   |-- fabric-block-getter-api-v2 2.0.9+3434d6d95d
+	   |-- fabric-command-api-v2 3.1.2+fcdff87f5d
+	   |-- fabric-content-registries-v0 15.0.7+74ed1ea55d
+	   |-- fabric-convention-tags-v2 4.10.5+187b64905d
+	   |-- fabric-crash-report-info-v1 1.0.7+fcdff87f5d
+	   |-- fabric-creative-tab-api-v1 5.0.22+fcdff87f5d
+	   |-- fabric-data-attachment-api-v1 2.2.35+af2d4d095d
+	   |-- fabric-data-generation-api-v1 27.4.3+187b64905d
+	   |-- fabric-debug-api-v1 1.0.5+5af7744b5d
+	   |-- fabric-dimensions-v1 5.1.20+5af7744b5d
+	   |-- fabric-entity-events-v1 6.0.4+3434d6d95d
+	   |-- fabric-events-interaction-v0 5.3.10+b9b88df45d
+	   |-- fabric-game-rule-api-v1 4.0.10+3434d6d95d
+	   |-- fabric-item-api-v1 14.8.1+8f511c9f5d
+	   |-- fabric-key-mapping-api-v1 2.0.8+3434d6d95d
+	   |-- fabric-lifecycle-events-v1 4.1.9+ffef5f675d
+	   |-- fabric-loot-api-v3 4.0.9+4068fd645d
+	   |-- fabric-menu-api-v1 2.0.31+ed66f0a35d
+	   |-- fabric-message-api-v1 7.1.0+3e5b46335d
+	   |-- fabric-model-loading-api-v1 8.1.1+54bb04825d
+	   |-- fabric-networking-api-v1 6.4.1+c58129785d
+	   |-- fabric-object-builder-api-v1 24.1.13+e2f63d3e5d
+	   |-- fabric-particles-v1 5.0.28+3434d6d95d
+	   |-- fabric-permission-api-v1 1.0.8+fcdff87f5d
+	   |-- fabric-recipe-api-v1 10.0.12+b9b88df45d
+	   |-- fabric-registry-sync-v0 8.0.5+1ca9f6365d
+	   |-- fabric-renderer-api-v1 17.0.19+79385d0b5d
+	   |-- fabric-renderer-indigo 9.1.27+b9d63e335d
+	   |-- fabric-rendering-fluids-v1 6.0.6+3434d6d95d
+	   |-- fabric-rendering-v1 27.3.1+28694c565d
+	   |-- fabric-resource-conditions-api-v1 6.2.1+fd3b1d565d
+	   |-- fabric-resource-loader-v0 3.3.27+4fc5413f5d
+	   |-- fabric-resource-loader-v1 3.1.0+5af7744b5d
+	   |-- fabric-screen-api-v1 5.2.4+48607d035d
+	   |-- fabric-serialization-api-v1 2.0.8+bb0d41e65d
+	   |-- fabric-sound-api-v1 2.0.7+3434d6d95d
+	   |-- fabric-tag-api-v1 2.1.11+fcdff87f5d
+	   |-- fabric-transfer-api-v1 8.0.27+c8357e785d
+	   \-- fabric-transitive-access-wideners-v1 8.1.17+e2f63d3e5d
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- female_gender_mod 5.0.0
+	- ferritecore 9.0.0
+	- fgmplus 1.7.0-26.3-test.2
+	- humanverification 0.0.0-dev
+	- hv_instanceqa 1.0.0
+	- imblocker 7.3.3
+	- immediatelyfast 1.17.1+26.3
+	- iris 1.11.7+mc26.3
+	   |-- io_github_douira_glsl-transformer 3.0.0-pre3
+	   |-- org_anarres_jcpp 1.4.14
+	   \-- org_antlr_antlr4-runtime 4.13.1
+	- java 25
+	- minecraft 26.3
+	- modernfix 5.27.21-build.2
+	- modernui 3.13.0.16
+	   |-- dev_icyllis_arc3d-compiler 2026.2.0
+	   |-- mixinextras 0.5.5
+	   |-- org_commonmark_commonmark 0.25.0
+	   |-- org_lwjgl_lwjgl-glfw 3.4.3
+	   |-- org_lwjgl_lwjgl-tinyfd 3.4.3
+	   |-- org_lwjgl_lwjgl-tinyfd_natives-linux 3.4.3
+	   |-- org_lwjgl_lwjgl-tinyfd_natives-macos 3.4.3
+	   |-- org_lwjgl_lwjgl-tinyfd_natives-macos-arm64 3.4.3
+	   |-- org_lwjgl_lwjgl-tinyfd_natives-windows 3.4.3
+	   \-- org_lwjgl_lwjgl-tinyfd_natives-windows-arm64 3.4.3
+	- modmenu 21.0.1
+	- placeholder-api 3.2.0+26.3
+	- sodium 0.9.3-beta.1+mc26.3
+	- sodium-extra 0.9.4+mc26.3
+	   \-- me_flashyreese_mods_greenlight-api 0.1.0+mc26.3
+	- xaerominimap 26.6.2
+	   \-- xaerolib 1.8.5
+	- xaeroworldmap 1.47.2
+	   \-- xaerolib 1.8.5
+[18:11:06] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/D:/Myworld/.minecraft/libraries/net/fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[18:11:07] [main/WARN]: Reference map 'entityculling.refmap.mixins.json' for entityculling.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:11:08] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.json could not be read. If this is a development environment you can ignore this message
+[18:11:08] [main/WARN]: Reference map 'iris-fabric.refmap.json' for mixins.iris.fabric.json could not be read. If this is a development environment you can ignore this message
+[18:11:08] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.vertexformat.json could not be read. If this is a development environment you can ignore this message
+[18:11:08] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.bettermipmaps.json could not be read. If this is a development environment you can ignore this message
+[18:11:08] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.compat.sodium.json could not be read. If this is a development environment you can ignore this message
+[18:11:08] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.fixes.maxfpscrash.json could not be read. If this is a development environment you can ignore this message
+[18:11:08] [main/INFO]: Loaded configuration file for ModernFix 5.27.21-build.2: 67 options available, 0 override(s) found
+[18:11:08] [main/INFO]: Applying Nashorn fix
+[18:11:08] [main/INFO]: Configuring Minecraft's max.bg.threads option with 21 threads
+[18:11:08] [main/WARN]: Reference map 'modernfix.refmap.json' for modernfix-fabric.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:11:08] [main/WARN]: Reference map 'modernfix.refmap.json' for modernfix-common.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:11:08] [main/INFO]: Iris API installed...
+[18:11:08] [main/INFO]: Loaded configuration file for Sodium: 37 options available, 1 override(s) found
+[18:11:08] [main/INFO]: Loaded configuration file for Sodium Extra: 26 options available, 0 override(s) found
+[18:11:08] [main/WARN]: Reference map 'xaerolib.refmap.json' for xaerolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:11:08] [main/WARN]: Reference map 'xaeroworldmap.refmap.json' for xaeroworldmap.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:11:08] [main/WARN]: Force-disabling mixin 'features.render.world.sky.LevelRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children
+[18:11:08] [main/INFO]: Searching for graphics cards...
+[18:11:09] [main/INFO]: Found graphics adapter: AdapterInfo{vendor=INTEL, description='Intel(R) RaptorLake-S Mobile Graphics Controller', adapterType=0x00002323, openglIcdFilePath='C:\WINDOWS\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_7881794bfc901942\igxelpicd64.dll', openglIcdVersion=32.0.101.7088}
+[18:11:09] [main/INFO]: Found graphics adapter: AdapterInfo{vendor=NVIDIA, description='NVIDIA GeForce RTX 5060 Laptop GPU', adapterType=0x0000231B, openglIcdFilePath='C:\WINDOWS\System32\DriverStore\FileRepository\nvlti.inf_amd64_bfa81f62470581d3\nvoglv64.dll', openglIcdVersion=32.0.16.1742}
+[18:11:09] [main/WARN]: Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NVIDIA_THREADED_OPTIMIZATIONS_BROKEN]
+[18:11:09] [main/WARN]: This is not necessarily an issue, but it may result in certain features or optimizations being disabled. You can sometimes fix these issues by upgrading your graphics driver.
+[18:11:09] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[18:11:10] [Datafixer Bootstrap #0/INFO]: 307 Datafixer optimizations took 325 milliseconds
+[18:11:10] [main/INFO]: ModernFix reached bootstrap stage (6.225 s after launch)
+[18:11:14] [main/INFO]: Vanilla bootstrap took 3307 milliseconds
+[18:11:14] [main/INFO]: Completely ignored arguments: []
+[18:11:14] [Render thread/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[18:11:14] [Render thread/INFO]: Setting user: HVLocalQA
+[18:11:14] [Render thread/INFO]: [AtomChat][avatar] AtomChat avatar companion registered (server side)
+[18:11:14] [Render thread/INFO]: [AtomChat][network] AtomChat poke companion registered (server side)
+[18:11:14] [Render thread/INFO]: [AtomChat][test] AtomChat test command registered (server side)
+[18:11:14] [Render thread/INFO]: [AtomChat][media] AtomChat media companion registered (server side)
+[18:11:14] [Render thread/INFO]: [AtomChat][pack] AtomChat pack distribution registered (server side)
+[18:11:14] [Render thread/INFO]: [AtomChat][config] AtomChat config screen registered (server side)
+[18:11:14] [Render thread/INFO]: [AtomChat][startup] AtomChat initialized
+[18:11:14] [Render thread/WARN]: Signature is missing
+[18:11:14] [Render thread/INFO]: Modern UI common config loaded/reloaded
+[18:11:14] [Render thread/INFO]: Initialized Modern UI
+[18:11:15] [Render thread/INFO]: [AtomChat][startup] AWT toolkit: claimed
+[18:11:15] [Render thread/INFO]: [AtomChat][network] AtomChat poke companion registered (client side)
+[18:11:15] [Render thread/INFO]: [AtomChat][test] AtomChat test companion registered (client side)
+[18:11:15] [Render thread/INFO]: [AtomChat][startup] AtomChat client initialized
+[18:11:15] [Render thread/INFO]: [Indigo] Different rendering plugin detected; not applying Indigo.
+[18:11:15] [Render thread/WARN]: [IMBlocker] Class net.mehvahdjukaar.supplementaries.client.screens.TextHolderEditScreen not found, ignored.
+[18:11:15] [Render thread/WARN]: [IMBlocker] Class com.simibubi.create.content.equipment.clipboard.ClipboardScreen not found, ignored.
+[18:11:15] [Render thread/INFO]: [IMBlocker] bakelist screenWhitelist result []
+[18:11:15] [Render thread/WARN]: [IMBlocker] Class journeymap.client.ui.fullscreen.Fullscreen not found, ignored.
+[18:11:15] [Render thread/INFO]: [IMBlocker] bakelist charSimulationScreens result []
+[18:11:15] [Render thread/INFO]: Created MuiFabricApi
+[18:11:15] [Render thread/INFO]: Modern UI client config loaded/reloaded
+[18:11:15] [Render thread/INFO]: Modern UI text config loaded/reloaded
+[18:11:15] [Render thread/INFO]: Created TextLayoutEngine
+[18:11:15] [Render thread/INFO]: Initialized Modern UI text engine
+[18:11:15] [Render thread/INFO]: Initialized Modern UI client
+[18:11:15] [Render thread/INFO]: Checking mod updates...
+[18:11:15] [Render thread/INFO]: [STDOUT]: [TRender] Initializing Client...
+[18:11:15] [Render thread/INFO]: Registering common data for channel xaerolib:main!
+[18:11:15] [Render thread/INFO]: Registering client data for channel xaerolib:main!
+[18:11:15] [Render thread/INFO]: Loading primary common config for channel xaerolib:main!
+[18:11:15] [Render thread/INFO]: Loading server config profiles for channel xaerolib:main!
+[18:11:15] [Render thread/INFO]: Loading primary client config for channel xaerolib:main!
+[18:11:15] [Render thread/INFO]: Loading client config profiles for channel xaerolib:main!
+[18:11:15] [Render thread/INFO]: Loading XaeroLib common 1/2!
+[18:11:15] [Render thread/INFO]: Loading XaeroLib client 1/3!
+[18:11:17] [Download-2/ERROR]: Failed to fetch user properties
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at knot//com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:70)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:168)
+	at knot//net.minecraft.client.Minecraft.lambda$new$1(Minecraft.java:451)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:170)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:147)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.getWithEtag(MinecraftClient.java:81)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:65)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:118)
+	... 5 more
+[18:11:18] [Render thread/WARN]: io exception while checking patreon: Read timed out
+[18:11:18] [Render thread/INFO]: Xaero's Minimap: World Map found!
+[18:11:18] [Render thread/INFO]: No Optifine!
+[18:11:18] [Render thread/INFO]: Xaero's Minimap: No Vivecraft!
+[18:11:18] [Render thread/INFO]: Xaero's Minimap: Iris found!
+[18:11:18] [Render thread/INFO]: Registering common data for channel xaerominimap:main!
+[18:11:18] [Render thread/INFO]: Registering client data for channel xaerominimap:main!
+[18:11:18] [Render thread/INFO]: Loading primary common config for channel xaerominimap:main!
+[18:11:18] [Render thread/INFO]: Loading server config profiles for channel xaerominimap:main!
+[18:11:18] [Render thread/INFO]: Loading primary client config for channel xaerominimap:main!
+[18:11:18] [Render thread/INFO]: Loading client config profiles for channel xaerominimap:main!
+[18:11:18] [Render thread/INFO]: Loading Xaero's Minimap - Stage 1/3
+[18:11:18] [Render thread/INFO]: Registering common data for channel xaeroworldmap:main!
+[18:11:18] [Render thread/INFO]: Registering client data for channel xaeroworldmap:main!
+[18:11:18] [Render thread/INFO]: Loading primary common config for channel xaeroworldmap:main!
+[18:11:18] [Render thread/INFO]: Loading server config profiles for channel xaeroworldmap:main!
+[18:11:18] [Render thread/INFO]: Loading primary client config for channel xaeroworldmap:main!
+[18:11:18] [Render thread/INFO]: Loading client config profiles for channel xaeroworldmap:main!
+[18:11:18] [Render thread/INFO]: Loading Xaero's World Map - Stage 1/3
+[18:11:18] [Render thread/INFO]: Setting exclusive fullscreen to false by default, as the user is using Japanese/Chinese/Korean and likely needs IME support.
+[18:11:18] [Render thread/INFO]: Backend library: LWJGL version 3.4.3-snapshot
+[18:11:18] [Render thread/INFO]: SDL [SYSTEM]: App name: Minecraft
+[18:11:18] [Render thread/INFO]: SDL [SYSTEM]: App version: 26.3
+[18:11:18] [Render thread/INFO]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[18:11:18] [Render thread/INFO]: SDL [SYSTEM]: SDL revision: SDL-3.4.14-62f10da
+[18:11:19] [Render thread/INFO]: Modifying process environment to apply workarounds for the NVIDIA graphics driver...
+[18:11:19] [Render thread/INFO]: Modifying process environment to apply workarounds for the NVIDIA graphics driver...
+[18:11:19] [Render thread/INFO]: Arc3D OpenGL depth clip range: 0..1
+[18:11:19] [Render thread/INFO]: Use NV_conservative_raster
+[18:11:19] [Render thread/INFO]: Use NV_blend_equation_advanced_coherent
+[18:11:19] [Render thread/INFO]: OpenGL vendor: NVIDIA Corporation
+[18:11:19] [Render thread/INFO]: OpenGL renderer: NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+[18:11:19] [Render thread/INFO]: OpenGL version: 3.3.0 NVIDIA 617.42
+[18:11:19] [Render thread/INFO]: OpenGL caps:
+AnisotropySupport: true
+GpuTracingSupport: false
+ConservativeRasterSupport: true
+TextureBarrierSupport: true
+DepthClipNegativeOneToOne: false
+BlendEquationSupport: ADVANCED_COHERENT
+ClampToBorderSupport: true
+MaxRenderTargetSize: 32768
+MaxPreferredRenderTargetSize: 32768
+MaxVertexAttributes: 16
+MaxVertexBindings: 8
+MaxTextureSize: 32768
+MaxPushConstantsSize: 0
+MaxColorAttachments: 8
+MinUniformBufferOffsetAlignment: 256
+MinStorageBufferOffsetAlignment: 16
+ShaderCaps:
+	TargetAPI: OPENGL_3_3
+	GLSLVersion: GLSL_330
+	SPIRVVersion: null
+	FMASupport: true
+	DualSourceBlendingSupport: true
+	PreferFlatInterpolation: true
+	VertexIDSupport: true
+	InfinitySupport: true
+	NonConstantArrayIndexSupport: true
+	BitManipulationSupport: true
+	NoPerspectiveInterpolationSupport: true
+	ReducedShaderMode: false
+	TextureQueryLod: false
+	UniformBindingSupport: true
+	VaryingLocationSupport: true
+	UseBlockMemberOffset: false
+	UsePrecisionModifiers: false
+	RequiresLocalOutputColorForFBFetch: false
+	MustObfuscateUniformColor: false
+	MustWriteToFragColor: false
+	ColorSpaceMathNeedsFloat: false
+	AvoidDfDxForGradientsWhenPossible: false
+	SecondaryOutputExtension: null
+	AdvBlendEqInteraction: 1
+	MaxFragmentSamplers: 32
+Vendor: NVIDIA
+Driver: NVIDIA
+MaxFragmentUniformVectors: 1024
+MaxTextureMaxAnisotropy: 16.0
+SupportsProtected: false
+SkipErrorChecks: true
+MaxLabelLength: 256
+DebugSupport: true
+BufferStorageSupport: true
+DrawElementsBaseVertexSupport: true
+BaseInstanceSupport: true
+DSASupport: true
+InvalidateBufferType: 2
+InvalidateFramebufferSupport: true
+ShaderBinarySupport: true
+UseStagingBuffers: false
+MustHaveFragmentShader: false
+VertexAttribBindingSupport: true
+CopyImageSupport: true
+SPIRVSupport: false
+ViewCompatibilityClassSupport: true
+TexStorageSupport: true
+ProgramBinarySupport: true
+ProgramBinaryFormats: [36385]
+GLSLVersion: 330
+ColorTypeToFormat:
+	UNKNOWN=>Unsupported
+	R_8=>R8
+	RG_88=>RG8
+	RGBA_8888=>RGBA8
+	R_16=>R16
+	RG_1616=>RG16
+	RGBA_16161616=>RBGA16
+	R_F16=>R16F
+	RG_F16=>RG16F
+	RGBA_F16=>RGBA16F
+	R_F32=>Unsupported
+	RG_F32=>Unsupported
+	RGBA_F32=>Unsupported
+	ALPHA_8=>R8
+	ALPHA_16=>R16
+	ALPHA_F16=>R16F
+	GRAY_8=>R8
+	GRAY_16=>R16
+	GRAY_ALPHA_88=>RG8
+	GRAY_ALPHA_1616=>RG16
+	BGRA_8888=>BGRA8
+	BGR_565=>B5_G6_R5
+	BGRA_5551=>BGR5_A1
+	RGBA_1010102=>RGB10_A2
+	BGRA_1010102=>BGR10_A2
+	RGBE_9995=>Unsupported
+	RGB_888=>RGB8
+	RGB_161616=>RGB16
+	RGBX_8888=>RGBA8
+CompressionTypeToBackendFormat: [null, {mBackend=OpenGL, mFormat=ETC2}, {mBackend=OpenGL, mFormat=RGB8_BC1}, {mBackend=OpenGL, mFormat=RGBA8_BC1}]
+
+[18:11:19] [Render thread/INFO]: UI manager initialized
+[18:11:19] [Render thread/INFO]: UI renderer initialized
+[18:11:19] [Render thread/INFO]: Debug functionality is disabled.
+[18:11:19] [Render thread/INFO]: ARB_direct_state_access detected, enabling DSA.
+[18:11:19] [Render thread/INFO]: Shaders are disabled because no valid shaderpack is selected
+[18:11:19] [Render thread/INFO]: Initializing ImmediatelyFast 1.17.1+26.3 on NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2 (NVIDIA Corporation) with OpenGL 3.3.0 NVIDIA 617.42
+[18:11:19] [Render thread/INFO]: Using graphics backend OpenGL, using drivers: 3.3.0 NVIDIA 617.42
+[18:11:19] [Render thread/INFO]: Using graphics device: NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2 (NVIDIA Corporation)
+[18:11:19] [Render thread/INFO]: Using graphics device extensions: GL_ARB_multi_draw_indirect, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+[18:11:19] [Render thread/INFO]: Modifying process environment to apply workarounds for the NVIDIA graphics driver...
+[18:11:19] [Render thread/INFO]: Created window using SDL video driver: windows
+[18:11:20] [Render thread/INFO]: Hardware information:
+[18:11:20] [Render thread/INFO]: CPU: 24x Intel(R) Core(TM) i7-14650HX
+[18:11:20] [Render thread/INFO]: GPU: NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2 (Supports OpenGL 3.3.0 NVIDIA 617.42)
+[18:11:20] [Render thread/INFO]: OS: Windows 11 (10.0)
+[18:11:20] [Download-3/INFO]: Update available for 'imblocker@7.3.3', (-> 7.3.4)
+[18:11:20] [UI thread/INFO]: UI thread initialized in 873ms
+[18:11:20] [Download-3/INFO]: Update available for 'sodium@0.9.3-beta.1+mc26.3', (-> mc26.3-0.9.4-fabric)
+[18:11:20] [Download-3/INFO]: Update available for 'iris@1.11.7+mc26.3', (-> 1.12.3+26.3-fabric)
+[18:11:20] [Download-3/INFO]: Update available for 'entityculling@1.12.1', (-> 1.12.3)
+[18:11:20] [Download-3/INFO]: Update available for 'fabric-api@0.166.2+26.3', (-> 0.170.0+26.3)
+[18:11:20] [Download-3/INFO]: Update available for 'female_gender_mod@5.0.0', (-> 5.1.1+mc26.3-fabric)
+[18:11:20] [Download-3/INFO]: Update available for 'xaerominimap@26.6.2', (-> fabric-26.3-26.6.3)
+[18:11:20] [Download-3/INFO]: Update available for 'sodium-extra@0.9.4+mc26.3', (-> mc26.3-0.9.7+fabric)
+[18:11:20] [Download-3/INFO]: Update available for 'immediatelyfast@1.17.1+26.3', (-> 1.17.2+26.3-fabric)
+[18:11:20] [Download-3/INFO]: Update available for 'xaeroworldmap@1.47.2', (-> fabric-26.3-1.47.3)
+[18:11:20] [Download-3/INFO]: Update available for 'modmenu@21.0.1', (-> 21.0.3)
+[18:11:20] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, atomchat, atomchatvoice, atomlib, entityculling, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, female_gender_mod, fgmplus, humanverification, imblocker, immediatelyfast, iris, modernfix, modernui, modmenu, placeholder-api, sodium, sodium-extra, trender, xaerolib, xaerominimap, xaeroworldmap, fgmplus_hurt_sounds
+[18:11:20] [Worker-ResourceReload-20/INFO]: Scanned emoji shortcodes: 6923
+[18:11:20] [Worker-ResourceReload-16/INFO]: Scanned emoji map size: 3581
+[18:11:20] [Download-2/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[18:11:20] [Download-2/ERROR]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:625)
+	at knot//com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:204)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[18:11:21] [Render thread/INFO]: [AtomChat][render] rendering comparison mode LAYERS
+[18:11:21] [ForkJoinPool.commonPool-worker-2/INFO]: Redirect registered font 'Inter Frozen Medium' to 'modernui:inter-frozen-medium'
+[18:11:21] [ForkJoinPool.commonPool-worker-2/INFO]: Registered font 'Inter Frozen Medium', location 'modernui:font/inter-frozen-medium-italic.otf' in pack: 'modernui'
+[18:11:21] [ForkJoinPool.commonPool-worker-4/INFO]: Redirect registered font 'JetBrains Mono Medium' to 'modernui:jetbrains-mono-medium'
+[18:11:21] [ForkJoinPool.commonPool-worker-4/INFO]: Registered font 'JetBrains Mono Medium', location 'modernui:font/jetbrains-mono-medium.ttf' in pack: 'modernui'
+[18:11:21] [ForkJoinPool.commonPool-worker-5/INFO]: Redirect registered font 'mui-i18n-compat' to 'modernui:mui-i18n-compat'
+[18:11:21] [ForkJoinPool.commonPool-worker-5/INFO]: Registered font 'mui-i18n-compat', location 'modernui:font/muii18ncompat/muii18ncompat.ttf' in pack: 'modernui'
+[18:11:21] [ForkJoinPool.commonPool-worker-3/INFO]: Registered font 'Inter Frozen Medium', location 'modernui:font/inter-frozen-medium.otf' in pack: 'modernui'
+[18:11:21] [ForkJoinPool.commonPool-worker-6/WARN]: Failed to lookup in registered fonts, original font: java.awt.Font[family=思源黑体 CN Medium,name=思源黑体 CN Medium,style=plain,size=1], full name: 思源黑体 CN Medium
+[18:11:21] [ForkJoinPool.commonPool-worker-6/INFO]: Redirect registered font 'Source Han Sans CN Medium' to 'modernui:source-han-sans-cn-medium'
+[18:11:21] [ForkJoinPool.commonPool-worker-6/INFO]: Registered font 'Source Han Sans CN Medium', location 'modernui:font/source-han-sans-cn-medium.otf' in pack: 'modernui'
+[18:11:21] [Render thread/INFO]: Thread[#3,Render thread,5,main]
+[18:11:21] [Render thread/INFO]: OpenGL Vendor: NVIDIA Corporation
+[18:11:21] [Render thread/INFO]: OpenGL Renderer: NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+[18:11:21] [Render thread/INFO]: OpenGL Version: 3.3.0 NVIDIA 617.42
+[18:11:21] [Render thread/INFO]: Modifying OpenGL context to apply workarounds for the NVIDIA graphics driver...
+[18:11:21] [Render thread/INFO]: Enabling GL_DEBUG_OUTPUT_SYNCHRONOUS to force the NVIDIA driver to disable threaded command submission
+[18:11:21] [Worker-ResourceReload-15/INFO]: Font 'Noto Sans' failed to load or invalid
+[18:11:21] [Render thread/INFO]: Loading Xaero's World Map - Stage 2/3
+[18:11:21] [Worker-ResourceReload-15/INFO]: Font 'San Francisco' failed to load or invalid
+[18:11:21] [Worker-ResourceReload-15/INFO]: Font 'Open Sans' failed to load or invalid
+[18:11:21] [Worker-ResourceReload-15/INFO]: Font 'STHeiti' failed to load or invalid
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded typeface: FontCollection{mFamilies=[Inter Frozen Medium, Source Han Sans CN Medium, Segoe UI Variable, Segoe UI, SimHei, Segoe UI Symbol, mui-i18n-compat], mExclusiveEastAsianBits=null}
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font 'minecraft:alt' in pack: 'vanilla'
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font bundle: 'minecraft:font/alt.json', font set: [minecraft:include/space,minecraft:font/ascii_sga.png]
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font 'minecraft:default' in pack: 'vanilla'
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font bundle: 'minecraft:font/default.json', font set: [minecraft:include/space,minecraft:include/default]
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font 'minecraft:illageralt' in pack: 'vanilla'
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font bundle: 'minecraft:font/illageralt.json', font set: [minecraft:include/space,minecraft:font/asciillager.png]
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font 'minecraft:include/default' in pack: 'vanilla'
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font bundle: 'minecraft:font/include/default.json', font set: [minecraft:font/nonlatin_european.png,minecraft:font/accented.png,minecraft:font/ascii.png]
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font 'minecraft:include/space' in pack: 'vanilla'
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font bundle: 'minecraft:font/include/space.json', font set: [minecraft:include/space / minecraft:space]
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font 'minecraft:include/unifont_pua' in pack: 'vanilla'
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded raw font bundle: 'minecraft:font/include/unifont_pua.json', font set: [modernui:internal-default]
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded font: 'minecraft:include/space', font set: [minecraft:include/space / minecraft:space]
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded font: 'minecraft:include/default', font set: [minecraft:font/nonlatin_european.png,minecraft:font/accented.png,minecraft:font/ascii.png]
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded font: 'minecraft:default', font set: [minecraft:include/space / minecraft:space,minecraft:font/nonlatin_european.png,minecraft:font/accented.png,minecraft:font/ascii.png]
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded font: 'minecraft:illageralt', font set: [minecraft:include/space / minecraft:space,minecraft:font/asciillager.png]
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded font: 'minecraft:include/unifont_pua', font set: [Inter Frozen Medium,Source Han Sans CN Medium,Segoe UI Variable,Segoe UI,SimHei,Segoe UI Symbol,mui-i18n-compat]
+[18:11:21] [Worker-ResourceReload-15/INFO]: Loaded font: 'minecraft:alt', font set: [minecraft:include/space / minecraft:space,minecraft:font/ascii_sga.png]
+[18:11:22] [ForkJoinPool.commonPool-worker-1/WARN]: [Iris Update Check] This version doesn't have an update index, skipping.
+[18:11:23] [Render thread/ERROR]: io exception while checking versions: Read timed out
+[18:11:23] [Render thread/INFO]: Registered player tracker system: map_synced
+[18:11:23] [Render thread/INFO]: Xaero's WorldMap Mod: Xaero's minimap found!
+[18:11:23] [Render thread/INFO]: Registered player tracker system: minimap_synced
+[18:11:23] [Render thread/INFO]: No Optifine!
+[18:11:23] [Render thread/INFO]: Xaero's World Map: No Vivecraft!
+[18:11:23] [Render thread/INFO]: Xaero's World Map: Iris found!
+[18:11:23] [Render thread/INFO]: Loading Xaero's World Map - Stage 3/3
+[18:11:23] [Render thread/INFO]: New world map region cache hash code: 1931798203
+[18:11:23] [Render thread/INFO]: Loading Xaero's Minimap - Stage 2/3
+[18:11:25] [Render thread/WARN]: io exception while checking versions: Online mod data expired! Date: Sun Dec 20 17:35:27 CST 2026
+[18:11:25] [Render thread/INFO]: Registered player tracker system: minimap_synced
+[18:11:25] [Render thread/INFO]: Loading Xaero's Minimap - Stage 3/3
+[18:11:25] [Render thread/INFO]: [AtomChat][startup] AtomChat build 1.2.3 | Fabric 0.19.3 / minecraft 26.3 | AtomChat-Fabric-26.3-v1.2.3.jar | sha256:a78916c678f3 | git 6fc25f6
+[18:11:25] [Render thread/INFO]: Loading XaeroLib common 2/2!
+[18:11:25] [Render thread/INFO]: Loading XaeroLib client 2/3!
+[18:11:25] [Render thread/INFO]: Loading XaeroLib client 3/3!
+[18:11:42] [Render thread/INFO]: OpenAL initialized on device OpenAL Soft on 耳机 (ZG1)
+[18:11:42] [Render thread/INFO]: Sound engine started
+[18:11:42] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[18:11:42] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[18:11:42] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[18:11:42] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[18:11:42] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[18:11:42] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[18:11:42] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[18:11:42] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[18:11:42] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[18:11:42] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[18:11:42] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[18:11:42] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[18:11:42] [Render thread/INFO]: Font 'Noto Sans' failed to load or invalid
+[18:11:42] [Render thread/INFO]: Font 'San Francisco' failed to load or invalid
+[18:11:42] [Render thread/INFO]: Font 'Open Sans' failed to load or invalid
+[18:11:42] [Render thread/INFO]: Font 'STHeiti' failed to load or invalid
+[18:11:42] [Render thread/INFO]: Reloaded typeface: FontCollection{mFamilies=[Google Noto Color Emoji, Inter Frozen Medium, Source Han Sans CN Medium, Segoe UI Variable, Segoe UI, SimHei, Segoe UI Symbol, mui-i18n-compat], mExclusiveEastAsianBits=null}
+[18:11:42] [Render thread/INFO]: Reloaded glyph manager
+[18:11:42] [Render thread/INFO]: Reloaded text layout engine, res level: 2 to 4, locale: zh_CN, layout RTL: false
+[18:11:44] [Render thread/INFO]: Creating pipeline for dimension minecraft:overworld
+[18:11:44] [Render thread/INFO]: Reloaded glyph manager
+[18:11:44] [Render thread/INFO]: Reloaded text layout engine, res level: 4 to 4, locale: zh_CN, layout RTL: false
+[18:11:44] [Download-2/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[18:11:44] [Download-2/ERROR]: Couldn't connect to realms
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:625)
+	at knot//com.mojang.realmsclient.client.RealmsClient.clientCompatible(RealmsClient.java:354)
+	at knot//com.mojang.realmsclient.RealmsAvailability.lambda$check$0(RealmsAvailability.java:48)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[18:11:46] [Render thread/INFO]: Found new data pack fabric-convention-tags-v2, loading it automatically
+[18:11:46] [Render thread/INFO]: Found new data pack fgmplus_hurt_sounds, loading it automatically
+[18:11:56] [Worker-ResourceReload-18/INFO]: Loaded 1866 advancements
+[18:11:56] [Render thread/WARN]: Initial datapack load took 10.26 s
+[18:11:56] [Render thread/INFO]: Applied 0 biome modifications to 0 of 67 new biomes in 1.445 ms
+[18:11:57] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[18:11:57] [Server thread/INFO]: Generating keypair
+[18:12:02] [Server thread/INFO]: Selecting global world spawn...
+[18:12:11] [Server thread/INFO]: Loading 0 persistent chunks...
+[18:12:11] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:12:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:12:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:12:12] [Netty Local IO #1/INFO]: Received exact protocol version match from server (version 2)
+[18:12:12] [Netty Local IO #2/INFO]: Received hello response from client with protocol version 2
+[18:12:12] [Server thread/INFO]: Loading 47 chunks for player spawn...
+[18:12:12] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:12] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:12] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:12] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:13] [Server thread/INFO]: 准备生成区域中：16%
+[18:12:14] [Server thread/INFO]: 准备生成区域中：27%
+[18:12:14] [Server thread/INFO]: 准备生成区域中：29%
+[18:12:15] [Server thread/INFO]: 准备生成区域中：29%
+[18:12:15] [Server thread/INFO]: 准备生成区域中：38%
+[18:12:16] [Server thread/INFO]: 准备生成区域中：57%
+[18:12:16] [Server thread/INFO]: 准备生成区域中：57%
+[18:12:17] [Server thread/INFO]: Time elapsed: 14489 ms
+[18:12:17] [Server thread/INFO]: HVLocalQA[local:E:ed9323a9] logged in with entity id 27 at (1.5, 87.0, -9.5)
+[18:12:18] [Server thread/INFO]: System chat: HVLocalQA加入了游戏
+[18:12:18] [Render thread/INFO]: Minimap required item set to nothing.
+[18:12:18] [Render thread/INFO]: New Xaero hud session initialized!
+[18:12:18] [Render thread/INFO]: Fullscreen map required item set to nothing.
+[18:12:18] [Render thread/INFO]: New world map session initialized!
+[18:12:18] [Server thread/INFO]: Changing view distance to 32, from 10
+[18:12:18] [Server thread/INFO]: Changing simulation distance to 6, from 0
+[18:12:19] [Render thread/INFO]: Started 10 worker threads
+[18:12:20] [Server thread/INFO]: [AtomChat][pack] Server pack 482cb008 built: 0 file(s), 0 KB, 0 phrase(s), name 'HVLocalQA - HVQA-2cfd5b14c42b4f55b5cb5f88f70b040', icon none
+[18:12:20] [Render thread/INFO]: Minimap updated server level id: 941179853 for world ResourceKey[minecraft:dimension / minecraft:overworld]
+[18:12:20] [Render thread/INFO]: Loaded 2 advancements
+[18:12:22] [Render thread/INFO]: [AtomChat][resource] Loaded bundled font /com/atom/lib/fonts/bundled-default.otf
+[18:12:22] [Render thread/INFO]: Stopping worker threads
+[18:12:22] [Render thread/INFO]: Started 10 worker threads
+[18:12:22] [Render thread/WARN]: Requested post effect does not exist: minecraft:end_of_frame
+[18:12:23] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[18:12:23] [Render thread/WARN]: Time from main menu to in-game was 26.75809 seconds
+[18:12:23] [Render thread/WARN]: Total time to load game and open world was 25.75809 seconds
+[18:12:23] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[18:12:23] [Server thread/INFO]: [AtomChat][pack] Player HVLocalQA verified the server pack 482cb008 (metadata)
+[18:12:24] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[18:12:31] [Render thread/WARN]: Game took 86.528 seconds to start
+[18:12:31] [AtomChat-FontPrewarm/INFO]: [AtomChat][resource] Loaded bundled bold font /com/atom/lib/fonts/bundled-default-bold.otf
+[18:12:31] [Render thread/INFO]: Reloading radar icon resources...
+[18:12:32] [Render thread/INFO]: Reloaded radar icon resources!
+[18:12:34] [Render thread/INFO]: Resized a dynamic immediate buffer to 1024!
+[18:12:34] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[18:12:37] [Render thread/INFO]: Resized a dynamic immediate buffer to 2048!
+[18:12:40] [Render thread/INFO]: Resized a dynamic immediate buffer to 160!
+[18:12:40] [Render thread/INFO]: Resized a dynamic immediate buffer to 320!
+[18:12:41] [Render thread/INFO]: Resized a dynamic immediate buffer to 640!
+[18:12:42] [Render thread/INFO]: Resized a dynamic immediate buffer to 1280!
+[18:12:42] [Render thread/INFO]: Resized a dynamic immediate buffer to 160!
+[18:12:43] [Render thread/INFO]: Resized a dynamic immediate buffer to 320!
+[18:12:43] [Render thread/INFO]: Resized a dynamic immediate buffer to 2560!
+[18:12:44] [Render thread/INFO]: Resized a dynamic immediate buffer to 640!
+[18:12:45] [Render thread/INFO]: Resized a dynamic immediate buffer to 1280!
+[18:13:03] [Server thread/INFO]: Saving and pausing game...
+[18:13:03] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:13:03] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:13:03] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:13:08] [Render thread/INFO]: Resized a dynamic immediate buffer to 2560!
+[18:13:09] [Server thread/INFO]: Saving and pausing game...
+[18:13:09] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:13:10] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:13:10] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:13:15] [Server thread/INFO]: Saving and pausing game...
+[18:13:15] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:13:15] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:13:15] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:13:21] [Server thread/INFO]: Saving and pausing game...
+[18:13:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:13:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:13:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:13:25] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,296 got=90,296 scale=0.40601504 tab=0 trust=false
+[18:13:25] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=5 trust=false
+[18:13:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=400,159 got=400,159 scale=0.40601504 tab=5 trust=false
+[18:13:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=5 trust=false
+[18:13:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=400,159 got=400,159 scale=0.40601504 tab=5 trust=false
+[18:13:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=5 trust=false
+[18:13:27] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=400,159 got=400,159 scale=0.40601504 tab=5 trust=false
+[18:13:27] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=5 trust=false
+[18:13:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=80,212 got=80,212 scale=0.40601504 tab=5 trust=false
+[18:13:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,128 got=90,128 scale=0.40601504 tab=3 trust=false
+[18:13:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=1 trust=false
+[18:13:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,170 got=90,170 scale=0.40601504 tab=1 trust=false
+[18:13:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=2 trust=false
+[18:13:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,254 got=90,254 scale=0.40601504 tab=2 trust=false
+[18:13:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=4 trust=false
+[18:13:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,212 got=90,212 scale=0.40601504 tab=4 trust=false
+[18:13:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:30] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:13:30] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:30] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:13:30] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:31] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=36,250 got=36,250 scale=0.40601504 tab=3 trust=false
+[18:13:31] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:33] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:13:33] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:33] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:13:33] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,371 got=180,371 scale=0.40601504 tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=72,371 got=72,371 scale=0.40601504 tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,371 got=288,371 scale=0.40601504 tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,263 got=180,263 scale=0.40601504 tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:13:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:39] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:13:39] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:39] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:13:39] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,263 got=180,263 scale=0.40601504 tab=3 trust=false
+[18:13:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,263 got=180,263 scale=0.40601504 tab=3 trust=false
+[18:13:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:41] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,263 got=180,263 scale=0.40601504 tab=3 trust=false
+[18:13:41] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:41] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,263 got=180,263 scale=0.40601504 tab=3 trust=false
+[18:13:41] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:41] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,263 got=180,263 scale=0.40601504 tab=3 trust=false
+[18:13:41] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:13:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:43] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:13:43] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:43] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:13:43] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=139,303 got=139,303 scale=0.40601504 tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=220,303 got=220,303 scale=0.40601504 tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=139,384 got=139,384 scale=0.40601504 tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=220,384 got=220,384 scale=0.40601504 tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=139,303 got=139,303 scale=0.40601504 tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=220,303 got=220,303 scale=0.40601504 tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=58,384 got=58,384 scale=0.40601504 tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=139,384 got=139,384 scale=0.40601504 tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=220,384 got=220,384 scale=0.40601504 tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:13:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:13:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=92,384 got=92,384 scale=0.40601504 tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:13:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:47] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:13:47] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:47] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:13:47] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:49] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=639,70 got=639,70 scale=0.40601504 tab=3 trust=false
+[18:13:49] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:49] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:13:49] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=36,250 got=36,250 scale=0.40601504 tab=3 trust=false
+[18:13:50] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:52] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:13:52] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:52] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,186 got=310,186 scale=0.40601504 tab=3 trust=false
+[18:13:52] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:53] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,371 got=288,371 scale=0.40601504 tab=3 trust=false
+[18:13:53] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:54] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:13:54] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:55] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:13:55] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:55] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,186 got=562,186 scale=0.40601504 tab=3 trust=false
+[18:13:55] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:56] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,185 got=180,185 scale=0.40601504 tab=3 trust=false
+[18:13:56] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:56] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=72,185 got=72,185 scale=0.40601504 tab=3 trust=false
+[18:13:56] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:56] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,333 got=288,333 scale=0.40601504 tab=3 trust=false
+[18:13:56] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:56] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:13:56] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:57] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:13:57] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:57] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,223 got=310,223 scale=0.40601504 tab=3 trust=false
+[18:13:57] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:58] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,185 got=180,185 scale=0.40601504 tab=3 trust=false
+[18:13:58] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:58] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=72,185 got=72,185 scale=0.40601504 tab=3 trust=false
+[18:13:58] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:13:59] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:13:59] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:00] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:14:00] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:00] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:14:00] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:14:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:14:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:14:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:03] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:14:03] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:14:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:14:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:06] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=290,460 got=290,460 scale=0.40601504 tab=3 trust=false
+[18:14:06] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:14:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:14:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:08] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=36,219 got=36,219 scale=0.40601504 tab=3 trust=false
+[18:14:08] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:08] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=30,264 got=30,264 scale=0.40601504 tab=3 trust=false
+[18:14:08] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:08] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=215,310 got=215,310 scale=0.40601504 tab=3 trust=false
+[18:14:08] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:10] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=639,70 got=639,70 scale=0.40601504 tab=3 trust=false
+[18:14:10] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:10] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:14:10] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:10] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=36,250 got=36,250 scale=0.40601504 tab=3 trust=false
+[18:14:10] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=260,373 got=260,373 scale=0.40601504 tab=3 trust=false
+[18:14:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=639,70 got=639,70 scale=0.40601504 tab=3 trust=false
+[18:14:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:14:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=36,250 got=36,250 scale=0.40601504 tab=3 trust=false
+[18:14:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:13] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=100,373 got=100,373 scale=0.40601504 tab=3 trust=false
+[18:14:13] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=88,450 got=88,450 scale=0.40601504 tab=3 trust=false
+[18:14:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:15] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=639,70 got=639,70 scale=0.40601504 tab=3 trust=false
+[18:14:15] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:15] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:14:15] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=36,250 got=36,250 scale=0.40601504 tab=3 trust=false
+[18:14:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=100,373 got=100,373 scale=0.40601504 tab=3 trust=false
+[18:14:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:17] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=265,450 got=265,450 scale=0.40601504 tab=3 trust=false
+[18:14:17] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:18] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,365 got=90,365 scale=0.40601504 tab=3 trust=false
+[18:14:18] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=265,450 got=265,450 scale=0.40601504 tab=3 trust=false
+[18:14:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=262,365 got=262,365 scale=0.40601504 tab=3 trust=false
+[18:14:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:20] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:14:20] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:20] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,260 got=310,260 scale=0.40601504 tab=3 trust=false
+[18:14:20] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,211 got=287,211 scale=0.40601504 tab=3 trust=false
+[18:14:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,296 got=73,296 scale=0.40601504 tab=3 trust=false
+[18:14:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,296 got=180,296 scale=0.40601504 tab=3 trust=false
+[18:14:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,381 got=73,381 scale=0.40601504 tab=3 trust=false
+[18:14:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:14:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,260 got=562,260 scale=0.40601504 tab=3 trust=false
+[18:14:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:23] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,211 got=73,211 scale=0.40601504 tab=3 trust=false
+[18:14:23] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:23] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,381 got=287,381 scale=0.40601504 tab=3 trust=false
+[18:14:23] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:23] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,211 got=287,211 scale=0.40601504 tab=3 trust=false
+[18:14:23] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:23] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:23] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:14:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,297 got=310,297 scale=0.40601504 tab=3 trust=false
+[18:14:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:25] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,381 got=73,381 scale=0.40601504 tab=3 trust=false
+[18:14:25] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:25] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,296 got=287,296 scale=0.40601504 tab=3 trust=false
+[18:14:25] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:25] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,211 got=287,211 scale=0.40601504 tab=3 trust=false
+[18:14:25] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:25] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:25] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:14:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,297 got=562,297 scale=0.40601504 tab=3 trust=false
+[18:14:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:31] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,296 got=180,296 scale=0.40601504 tab=3 trust=false
+[18:14:31] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:31] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:31] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:32] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:14:32] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:32] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:14:32] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,211 got=73,211 scale=0.40601504 tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,296 got=73,296 scale=0.40601504 tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,296 got=180,296 scale=0.40601504 tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,296 got=287,296 scale=0.40601504 tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,381 got=287,381 scale=0.40601504 tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:33] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:34] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:14:34] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:34] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:14:34] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:35] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=265,386 got=265,386 scale=0.40601504 tab=3 trust=false
+[18:14:35] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:35] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=265,386 got=265,386 scale=0.40601504 tab=3 trust=false
+[18:14:35] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:35] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=265,386 got=265,386 scale=0.40601504 tab=3 trust=false
+[18:14:35] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:35] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:35] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:36] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:14:36] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:36] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,334 got=310,334 scale=0.40601504 tab=3 trust=false
+[18:14:36] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:37] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,211 got=287,211 scale=0.40601504 tab=3 trust=false
+[18:14:37] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:37] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,381 got=287,381 scale=0.40601504 tab=3 trust=false
+[18:14:37] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:37] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:37] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:14:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,186 got=310,186 scale=0.40601504 tab=3 trust=false
+[18:14:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,186 got=562,186 scale=0.40601504 tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=117,232 got=117,232 scale=0.40601504 tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,358 got=243,358 scale=0.40601504 tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=117,358 got=117,358 scale=0.40601504 tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,358 got=243,358 scale=0.40601504 tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:41] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:14:41] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:41] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,334 got=562,334 scale=0.40601504 tab=3 trust=false
+[18:14:41] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,175 got=287,175 scale=0.40601504 tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,355 got=180,355 scale=0.40601504 tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,175 got=180,175 scale=0.40601504 tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,355 got=287,355 scale=0.40601504 tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,175 got=73,175 scale=0.40601504 tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,355 got=73,355 scale=0.40601504 tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:43] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:14:43] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:43] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,371 got=310,371 scale=0.40601504 tab=3 trust=false
+[18:14:43] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:47] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,211 got=73,211 scale=0.40601504 tab=3 trust=false
+[18:14:47] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:47] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,381 got=73,381 scale=0.40601504 tab=3 trust=false
+[18:14:47] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:47] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,296 got=73,296 scale=0.40601504 tab=3 trust=false
+[18:14:47] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:47] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:47] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:48] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:14:48] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:48] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:14:48] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:48] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,296 got=180,296 scale=0.40601504 tab=3 trust=false
+[18:14:48] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:48] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:48] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,371 got=562,371 scale=0.40601504 tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=117,358 got=117,358 scale=0.40601504 tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,232 got=243,232 scale=0.40601504 tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,358 got=243,358 scale=0.40601504 tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=117,232 got=117,232 scale=0.40601504 tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:50] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:51] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:14:51] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:51] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,223 got=310,223 scale=0.40601504 tab=3 trust=false
+[18:14:51] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,175 got=73,175 scale=0.40601504 tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,355 got=180,355 scale=0.40601504 tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,175 got=180,175 scale=0.40601504 tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=73,355 got=73,355 scale=0.40601504 tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,175 got=287,175 scale=0.40601504 tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,355 got=287,355 scale=0.40601504 tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:52] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:53] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:14:53] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:53] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,408 got=310,408 scale=0.40601504 tab=3 trust=false
+[18:14:53] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:54] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=95,125 got=95,125 scale=0.40601504 tab=3 trust=false
+[18:14:54] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:57] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,296 got=180,296 scale=0.40601504 tab=3 trust=false
+[18:14:57] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:57] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:57] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:58] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:14:58] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:58] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,408 got=562,408 scale=0.40601504 tab=3 trust=false
+[18:14:58] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:59] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,211 got=180,211 scale=0.40601504 tab=3 trust=false
+[18:14:59] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:59] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=180,381 got=180,381 scale=0.40601504 tab=3 trust=false
+[18:14:59] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:59] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=287,381 got=287,381 scale=0.40601504 tab=3 trust=false
+[18:14:59] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:14:59] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:14:59] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:00] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:00] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:00] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:00] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,199 got=51,199 scale=0.40601504 tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,263 got=115,263 scale=0.40601504 tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,327 got=115,327 scale=0.40601504 tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,327 got=179,327 scale=0.40601504 tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,327 got=307,327 scale=0.40601504 tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,263 got=115,263 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,263 got=179,263 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,263 got=243,263 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,199 got=243,199 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,263 got=243,263 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,327 got=307,327 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:03] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:03] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:03] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:03] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,199 got=51,199 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,263 got=51,263 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,199 got=51,199 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,263 got=179,263 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,263 got=243,263 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,327 got=307,327 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,199 got=51,199 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,263 got=179,263 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,263 got=243,263 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,391 got=243,391 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,391 got=179,391 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,391 got=243,391 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:06] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:06] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,199 got=51,199 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,263 got=51,263 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,263 got=115,263 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,327 got=115,327 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,327 got=179,327 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,263 got=243,263 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,327 got=307,327 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,199 got=51,199 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,135 got=179,135 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,199 got=243,199 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,199 got=307,199 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,263 got=307,263 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,327 got=307,327 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:10] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:10] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:10] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:10] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,263 got=179,263 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,327 got=179,327 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,327 got=115,327 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,327 got=179,327 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,391 got=179,391 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,391 got=243,391 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,135 got=179,135 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,135 got=243,135 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,135 got=179,135 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,263 got=179,263 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,327 got=179,327 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,391 got=179,391 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,391 got=243,391 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:13] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:13] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,199 got=243,199 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,135 got=243,135 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,199 got=243,199 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,263 got=243,263 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,263 got=307,263 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,327 got=307,327 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:15] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:15] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,135 got=179,135 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,263 got=115,263 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,263 got=179,263 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,327 got=179,327 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,391 got=243,391 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:18] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:18] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,199 got=51,199 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,263 got=179,263 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,327 got=179,327 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,327 got=307,327 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,263 got=307,263 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,327 got=307,327 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:20] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:20] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:20] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:20] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,135 got=179,135 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,199 got=243,199 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,263 got=243,263 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,327 got=179,327 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,327 got=307,327 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:21] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,135 got=179,135 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,263 got=115,263 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,327 got=115,327 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,327 got=179,327 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,391 got=243,391 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:22] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:23] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:23] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,263 got=115,263 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,327 got=115,327 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,263 got=115,263 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,263 got=179,263 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,263 got=243,263 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,263 got=307,263 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,327 got=307,327 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:24] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:25] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:25] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,135 got=179,135 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,263 got=179,263 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,327 got=179,327 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,391 got=179,391 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,391 got=115,391 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,391 got=179,391 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,391 got=243,391 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:26] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:27] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:27] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:27] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:27] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,199 got=51,199 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,199 got=243,199 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,199 got=179,199 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,263 got=179,263 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,327 got=179,327 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,391 got=179,391 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,391 got=243,391 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:28] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,223 got=562,223 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=51,135 got=51,135 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,135 got=115,135 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,199 got=115,199 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=115,263 got=115,263 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=179,263 got=179,263 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,263 got=243,263 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,199 got=243,199 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,263 got=243,263 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=243,327 got=243,327 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,327 got=307,327 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=307,391 got=307,391 scale=0.40601504 tab=3 trust=false
+[18:15:29] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:30] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=288,460 got=288,460 scale=0.40601504 tab=3 trust=false
+[18:15:30] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:31] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,458 got=90,458 scale=0.40601504 tab=3 trust=false
+[18:15:31] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:31] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,137 got=90,137 scale=0.40601504 tab=3 trust=true
+[18:15:31] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:31] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,183 got=90,183 scale=0.40601504 tab=3 trust=true
+[18:15:31] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:32] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,275 got=90,275 scale=0.40601504 tab=3 trust=true
+[18:15:32] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:32] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,229 got=90,229 scale=0.40601504 tab=3 trust=true
+[18:15:32] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:32] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,137 got=90,137 scale=0.40601504 tab=3 trust=true
+[18:15:32] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:33] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,91 got=90,91 scale=0.40601504 tab=3 trust=true
+[18:15:33] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:34] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,183 got=90,183 scale=0.40601504 tab=3 trust=true
+[18:15:34] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:34] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,229 got=90,229 scale=0.40601504 tab=3 trust=true
+[18:15:34] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:35] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,275 got=90,275 scale=0.40601504 tab=3 trust=true
+[18:15:35] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:36] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,321 got=90,321 scale=0.40601504 tab=3 trust=true
+[18:15:36] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:36] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,367 got=90,367 scale=0.40601504 tab=3 trust=true
+[18:15:36] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=true
+[18:15:37] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,463 got=90,463 scale=0.40601504 tab=3 trust=true
+[18:15:37] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:15:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:38] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:15:38] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:39] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:39] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:39] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:15:39] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:15:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:40] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:15:40] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:41] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:41] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:41] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:15:41] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:15:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:42] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:15:42] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:43] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:43] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:43] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:15:43] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:15:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:44] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:15:44] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:15:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:15:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:15:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:47] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:47] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:47] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:15:47] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:48] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:48] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:48] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:15:48] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:49] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:49] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:49] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:15:49] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:49] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:49] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:49] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:15:49] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:50] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:50] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:15:50] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:51] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:51] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:51] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:15:51] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:51] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:51] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:51] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:15:51] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:52] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:52] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:52] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:15:52] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:53] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:53] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:53] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:15:53] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:53] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:53] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:53] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:15:53] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:54] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:54] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:54] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:15:54] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:55] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:55] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:55] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:15:55] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:55] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:55] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:55] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:15:55] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:56] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:56] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:56] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:15:56] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:57] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:57] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:57] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:15:57] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:57] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:15:57] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:57] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:15:57] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:58] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:15:58] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:58] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:15:58] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:59] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:15:59] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:59] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:15:59] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:59] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:15:59] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:15:59] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:15:59] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:00] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:16:00] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:00] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:00] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:16:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:16:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:01] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:01] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:16:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:02] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:02] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:03] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:16:03] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:03] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:03] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:03] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:16:03] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:03] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:03] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:16:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:04] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:04] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:05] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:05] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:06] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:06] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:06] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:06] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:07] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:07] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:08] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:08] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:08] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:08] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:09] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:09] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:10] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:10] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:10] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:10] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:16:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:11] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:16:11] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:16:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:12] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:16:12] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:13] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:16:13] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:13] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:16:13] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:16:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:14] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:14] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:15] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:15] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:15] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:15] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:16:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:16] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,112 got=562,112 scale=0.40601504 tab=3 trust=false
+[18:16:16] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:17] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:16:17] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:17] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,149 got=310,149 scale=0.40601504 tab=3 trust=false
+[18:16:17] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:18] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=261,70 got=261,70 scale=0.40601504 tab=3 trust=false
+[18:16:18] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:18] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=562,149 got=562,149 scale=0.40601504 tab=3 trust=false
+[18:16:18] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=387,70 got=387,70 scale=0.40601504 tab=3 trust=false
+[18:16:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:19] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:19] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:20] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=513,70 got=513,70 scale=0.40601504 tab=3 trust=false
+[18:16:20] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:20] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=310,112 got=310,112 scale=0.40601504 tab=3 trust=false
+[18:16:20] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=3 trust=false
+[18:16:21] [Render thread/INFO]: Xaero hud session finalized.
+[18:16:21] [Render thread/INFO]: Finalizing world map session...
+[18:16:21] [Thread-2/INFO]: World map force-cleaned!
+[18:16:21] [Server thread/INFO]: HVLocalQA lost connection: 连接中断
+[18:16:21] [Server thread/INFO]: System chat: HVLocalQA退出了游戏
+[18:16:21] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[18:16:21] [Render thread/INFO]: World map session finalized.
+[18:16:22] [Server thread/INFO]: Stopping server
+[18:16:22] [Server thread/INFO]: Saving players
+[18:16:22] [Server thread/INFO]: Saving worlds
+[18:16:23] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:16:28] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:16:28] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:16:28] [Render thread/INFO]: Stopping worker threads
+[18:16:45] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=256,278 got=256,278 scale=0.40601504 tab=0 trust=false
+[18:16:45] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=0 trust=false
+[18:16:46] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=322,278 got=322,278 scale=0.40601504 tab=0 trust=false
+[18:16:46] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=0 trust=false
+[18:16:47] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=36,250 got=36,250 scale=0.40601504 tab=0 trust=false
+[18:16:47] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=0 trust=false
+[18:16:49] [Render thread/INFO]: Found new data pack fabric-convention-tags-v2, loading it automatically
+[18:16:49] [Render thread/INFO]: Found new data pack fgmplus_hurt_sounds, loading it automatically
+[18:16:50] [Worker-ResourceReload-24/INFO]: Loaded 1866 advancements
+[18:16:51] [Render thread/WARN]: Initial datapack load took 1.880 s
+[18:16:51] [Render thread/INFO]: Applied 0 biome modifications to 0 of 67 new biomes in 3.654 ms
+[18:16:51] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[18:16:51] [Server thread/INFO]: Generating keypair
+[18:16:52] [Server thread/INFO]: Loading 0 persistent chunks...
+[18:16:52] [Server thread/INFO]: 准备生成区域中：16%
+[18:16:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:16:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:16:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:16:52] [Netty Local IO #4/INFO]: Received exact protocol version match from server (version 2)
+[18:16:52] [Netty Local IO #5/INFO]: Received hello response from client with protocol version 2
+[18:16:52] [Server thread/INFO]: Loading 49 chunks for player spawn...
+[18:16:52] [Server thread/INFO]: 准备生成区域中：16%
+[18:16:53] [Server thread/INFO]: Time elapsed: 979 ms
+[18:16:53] [Server thread/INFO]: HVLocalQA[local:E:3201b507] logged in with entity id 1688 at (1.5, 87.0, -9.5)
+[18:16:53] [Server thread/INFO]: System chat: HVLocalQA加入了游戏
+[18:16:53] [Render thread/INFO]: Minimap required item set to nothing.
+[18:16:53] [Render thread/INFO]: New Xaero hud session initialized!
+[18:16:53] [Render thread/INFO]: Fullscreen map required item set to nothing.
+[18:16:53] [Render thread/INFO]: New world map session initialized!
+[18:16:53] [Server thread/INFO]: Changing view distance to 32, from 10
+[18:16:53] [Server thread/INFO]: Changing simulation distance to 6, from 0
+[18:16:53] [Render thread/INFO]: Started 10 worker threads
+[18:16:53] [Render thread/INFO]: Minimap updated server level id: 941179853 for world ResourceKey[minecraft:dimension / minecraft:overworld]
+[18:16:53] [Render thread/INFO]: Loaded 2 advancements
+[18:16:53] [Render thread/INFO]: Stopping worker threads
+[18:16:53] [Server thread/INFO]: [AtomChat][pack] Server pack 482cb008 built: 0 file(s), 0 KB, 0 phrase(s), name 'HVLocalQA - HVQA-2cfd5b14c42b4f55b5cb5f88f70b040', icon none
+[18:16:53] [Render thread/INFO]: Started 10 worker threads
+[18:16:53] [Server thread/INFO]: [AtomChat][pack] Player HVLocalQA verified the server pack 482cb008 (up_to_date)
+[18:16:53] [Render thread/WARN]: Time from main menu to in-game was 2.5410075 seconds
+[18:16:53] [Render thread/WARN]: Total time to load game and open world was 89.06901 seconds
+[18:16:53] [Render thread/INFO]: Resized a dynamic immediate buffer to 160!
+[18:16:53] [Render thread/INFO]: Resized a dynamic immediate buffer to 320!
+[18:16:53] [Render thread/INFO]: Resized a dynamic immediate buffer to 160!
+[18:16:53] [Render thread/INFO]: Resized a dynamic immediate buffer to 640!
+[18:16:54] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,458 got=90,458 scale=0.40601504 tab=0 trust=false
+[18:16:54] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=0 trust=true
+[18:16:54] [Server thread/INFO]: Saving and pausing game...
+[18:16:54] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:16:54] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:16:54] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:16:55] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,183 got=90,183 scale=0.40601504 tab=0 trust=true
+[18:16:55] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=0 trust=true
+[18:16:55] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=450,94 got=450,94 scale=0.40601504 tab=0 trust=true
+[18:16:55] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=0 trust=true
+[18:16:56] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=590,463 got=590,463 scale=0.40601504 tab=0 trust=true
+[18:16:56] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=0 trust=false
+[18:16:57] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=36,250 got=36,250 scale=0.40601504 tab=0 trust=false
+[18:16:57] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=0 trust=false
+[18:16:59] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,463 got=90,463 scale=0.40601504 tab=0 trust=true
+[18:16:59] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=0 trust=true
+[18:16:59] [Render thread/INFO]: [STDOUT]: HV-CLICK desired=90,463 got=90,463 scale=0.40601504 tab=0 trust=true
+[18:16:59] [Render thread/INFO]: [STDOUT]: HV-AFTER tab=0 trust=false
+[18:17:00] [Render thread/INFO]: Resized a dynamic immediate buffer to 1280!
+[18:17:00] [Render thread/INFO]: Resized a dynamic immediate buffer to 320!
+[18:17:00] [Render thread/INFO]: Resized a dynamic immediate buffer to 640!
+[18:17:00] [Render thread/INFO]: Resized a dynamic immediate buffer to 1280!
+[18:17:00] [Render thread/INFO]: Resized a dynamic immediate buffer to 2560!
+[18:17:01] [Server thread/INFO]: Saving and pausing game...
+[18:17:01] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:01] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:01] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:02] [Render thread/INFO]: Resized a dynamic immediate buffer to 2560!
+[18:17:02] [Server thread/INFO]: Saving and pausing game...
+[18:17:02] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:03] [Render thread/INFO]: Resized a dynamic immediate buffer to 5120!
+[18:17:03] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:03] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:03] [Server thread/INFO]: Saving and pausing game...
+[18:17:03] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:03] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:03] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:03] [Render thread/INFO]: Resized a dynamic immediate buffer to 5120!
+[18:17:04] [Server thread/INFO]: Saving and pausing game...
+[18:17:04] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:04] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:04] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:04] [Server thread/INFO]: Saving and pausing game...
+[18:17:04] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:04] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:04] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:05] [Server thread/INFO]: Saving and pausing game...
+[18:17:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:05] [Server thread/INFO]: Saving and pausing game...
+[18:17:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:06] [Server thread/INFO]: Saving and pausing game...
+[18:17:06] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:06] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:06] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:06] [Server thread/INFO]: Saving and pausing game...
+[18:17:06] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:06] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:06] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:07] [Server thread/INFO]: Saving and pausing game...
+[18:17:07] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:07] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:07] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:08] [Server thread/INFO]: Saving and pausing game...
+[18:17:08] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:08] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:08] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:08] [Server thread/INFO]: Saving and pausing game...
+[18:17:08] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:08] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:08] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:09] [Server thread/INFO]: Saving and pausing game...
+[18:17:09] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:09] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:09] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:09] [Server thread/INFO]: Saving and pausing game...
+[18:17:09] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:09] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:09] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:10] [Server thread/INFO]: Saving and pausing game...
+[18:17:10] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:10] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:10] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:10] [Server thread/INFO]: Saving and pausing game...
+[18:17:10] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:10] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:10] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:11] [Server thread/INFO]: Saving and pausing game...
+[18:17:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:11] [Server thread/INFO]: Saving and pausing game...
+[18:17:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:12] [Server thread/INFO]: Saving and pausing game...
+[18:17:12] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:12] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:12] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:12] [Server thread/INFO]: Saving and pausing game...
+[18:17:12] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:12] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:12] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:13] [Server thread/INFO]: Saving and pausing game...
+[18:17:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:14] [Server thread/INFO]: Saving and pausing game...
+[18:17:14] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:14] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:14] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:14] [Server thread/INFO]: Saving and pausing game...
+[18:17:14] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:14] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:14] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:15] [Server thread/INFO]: Saving and pausing game...
+[18:17:15] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:15] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:15] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:15] [Server thread/INFO]: Saving and pausing game...
+[18:17:15] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:15] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:15] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:16] [Server thread/INFO]: Saving and pausing game...
+[18:17:16] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:16] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:16] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:16] [Server thread/INFO]: Saving and pausing game...
+[18:17:16] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:16] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:16] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:17] [Server thread/INFO]: Saving and pausing game...
+[18:17:17] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:17] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:17] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:17] [Server thread/INFO]: Saving and pausing game...
+[18:17:17] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:17] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:17] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:18] [Server thread/INFO]: Saving and pausing game...
+[18:17:18] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:18] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:18] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:19] [Server thread/INFO]: Saving and pausing game...
+[18:17:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:19] [Server thread/INFO]: Saving and pausing game...
+[18:17:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:20] [Server thread/INFO]: Saving and pausing game...
+[18:17:20] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:20] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:20] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:20] [Server thread/INFO]: Saving and pausing game...
+[18:17:20] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:20] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:20] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:21] [Server thread/INFO]: Saving and pausing game...
+[18:17:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:21] [Server thread/INFO]: Saving and pausing game...
+[18:17:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:21] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:22] [Server thread/INFO]: Saving and pausing game...
+[18:17:22] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:22] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:22] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:22] [Server thread/INFO]: Saving and pausing game...
+[18:17:22] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:22] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:22] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:23] [Server thread/INFO]: Saving and pausing game...
+[18:17:23] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:23] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:23] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:23] [Server thread/INFO]: Saving and pausing game...
+[18:17:23] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:23] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:23] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:24] [Server thread/INFO]: Saving and pausing game...
+[18:17:24] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:24] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:24] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:25] [Server thread/INFO]: Saving and pausing game...
+[18:17:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:25] [Server thread/INFO]: Saving and pausing game...
+[18:17:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:26] [Server thread/INFO]: Saving and pausing game...
+[18:17:26] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:26] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:26] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:26] [Server thread/INFO]: Saving and pausing game...
+[18:17:26] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:26] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:26] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:27] [Render thread/INFO]: Stopping!
+[18:17:27] [Render thread/INFO]: Xaero hud session finalized.
+[18:17:27] [Render thread/INFO]: Finalizing world map session...
+[18:17:27] [Server thread/INFO]: HVLocalQA lost connection: 连接中断
+[18:17:27] [Server thread/INFO]: System chat: HVLocalQA退出了游戏
+[18:17:28] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[18:17:28] [Thread-2/INFO]: World map cleaned normally!
+[18:17:28] [Server thread/INFO]: Stopping server
+[18:17:28] [Server thread/INFO]: Saving players
+[18:17:28] [Server thread/INFO]: Saving worlds
+[18:17:28] [Render thread/INFO]: World map session finalized.
+[18:17:28] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:overworld
+[18:17:28] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_end
+[18:17:28] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-2cfd5b14c42b4f55b5cb5f88f70b040a]'/minecraft:the_nether
+[18:17:28] [Render thread/INFO]: Stopping worker threads
+[18:17:28] [CullThread/INFO]: [STDOUT]: Shutting down culling task!

@@ -13,13 +13,17 @@ final class PuzzlePanel {
     final Puzzle q;
     final int k;
     final Hit[] tiles;
+    private final MemeCard meme;
     static final Hit RESET=new Hit(18,437,96,47),PLAY=new Hit(22,104,148,50),VISUAL=new Hit(190,104,148,50);
     static final String[] ITEMS={"apple","diamond","emerald","cookie","carrot","gold_ingot","coal","stick","book"};
-    PuzzlePanel(Panel panel){
-        p=panel;k=p.kind;q=new Puzzle(k,rng,now());
+    PuzzlePanel(Panel panel,Practice practice){
+        p=panel;k=p.kind;q=new Puzzle(k,rng,now(),practice);
         // The repair puzzle uses vanilla blocks and does not need a bundled photo.
-        tiles=new Hit[k==20?2:q.cells.size()];
+        meme=k>=32?new MemeCard(this):null;
+        tiles=new Hit[q.gesture!=null?0:k==20?2:q.cells.size()];
         for(int i=0;i<tiles.length;i++)tiles[i]=switch(k){
+            case 25 -> new Hit(21+i%3*107,232+i/3*65,104,62);
+            case 36 -> new Hit(24+i%3*104,292+i/3*44,104,44);
             case 31 -> new Hit(21+i%5*64,105+i/5*64,61,61);
             case 20 -> new Hit(22+i*170,356,146,60);
             case 23,27 -> new Hit(55+i%2*126,170+i/2*126,124,124);
@@ -27,14 +31,24 @@ final class PuzzlePanel {
             default -> new Hit(21+i%3*107,170+i/3*85,104,82);
         };
     }
-    void submit(){if(now()>=q.until&&q.held<0)p.result(q.correct());}
+    private boolean ready(){return switch(k){case 32->p.enderman.ready();case 37->p.pigs.ready();default->true;};}
+    void submit(){if(ready()&&now()>=q.until&&q.held<0)p.result(q.correct());}
     int at(int x,int y){for(int i=0;i<tiles.length;i++)if(tiles[i].has(x,y))return i;return -1;}
     void click(int x,int y){
+        if(!ready())return;
         if(Hit.SEND.has(x,y)){submit();return;}
         if(RESET.has(x,y)){q.reset(now());return;}
-        if(k==29&&!q.hint){
-            if(PLAY.has(x,y)){q.notes=q.goal;q.next=now();q.hint=false;p.last=now()+q.notes*370L;return;}
-            if(VISUAL.has(x,y)){q.hint=true;q.notes=0;return;}
+        if(k==32){q.gesture.start(x,y);return;}
+        if(k==33){
+            if(MemeRound.BUCKET.has(x,y))q.gesture.bucket(now());
+            return;
+        }
+        if(k==29){
+            if(PLAY.has(x,y)){
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SOUNDS[q.goal],1f));
+                return;
+            }
+            if(VISUAL.has(x,y)){q.hint=!q.hint;return;}
         }
         int i=at(x,y);if(i<0)return;
         if(k==22)q.picks.clear();
@@ -42,6 +56,7 @@ final class PuzzlePanel {
         if(k==22||k==23||k==28||k==31)q.held=i;
     }
     void drag(int x,int y,boolean release){
+        if(k==32){if(ready())q.gesture.move(x,y,release);else q.gesture.reset();return;}
         if(q.held<0)return;
         int i=at(x,y);
         if(i>=0&&i!=q.held&&(release||k==22||k==31)){
@@ -54,7 +69,7 @@ final class PuzzlePanel {
     int y(int i){return tiles[i].y()+tiles[i].h()/2;}
     void label(String s,int x,int y,int size){p.text(s,x,y,94,size,dark,true);}
     void dot(float x,float y,float r,int color){p.c.drawCircle(x,y,r,p.ink.setColor(color));}
-    private void banner(String key){p.text(p.t(key),205,131,244,17,dark,true);}
+    private void banner(String key){p.prose(83,103,244,155,17,dark,true,p.t(key));}
     private void road(int i,int x,int y){
         boolean current=i/3==q.crossingRow(),stop=q.red(i,p.ui.time);
         p.box(x-50,y-39,100,78,current?0xff3f536d:0xff8090a2);
@@ -122,16 +137,51 @@ final class PuzzlePanel {
             house(l-v%2*size,t-v/2*size,size*2);
         }finally{p.c.restore();}
     }
+    private static final String[] COPPER={"copper_block","exposed_copper","weathered_copper","oxidized_copper"};
+    private void caveTile(Puzzle.Rock rock,int x,int y,boolean active){
+        p.c.save();p.c.translate(x,y);p.c.rotate(90*rock.turns());
+        p.variant.image("block/"+rock.base(),0,0,76);
+        if(!rock.diamond())p.variant.image("block/glow_lichen",0,0,76);
+        p.box(-38,-38,76,76,0x40061224);
+        p.c.restore();
+        if(active){dot(x+35,y-26,12,blue);p.check(x+35,y-26,7,white);}
+    }
+    private static final net.minecraft.sounds.SoundEvent[] SOUNDS={SoundEvents.CREEPER_PRIMED,SoundEvents.ZOMBIE_AMBIENT,
+        SoundEvents.VILLAGER_AMBIENT,SoundEvents.BELL_BLOCK,SoundEvents.BUCKET_EMPTY,SoundEvents.PISTON_EXTEND,
+        SoundEvents.FLINTANDSTEEL_USE,SoundEvents.SHEEP_SHEAR,SoundEvents.CHEST_OPEN};
+    private static final String[] SOURCES={"item/bell","item/water_bucket","block/piston_side","item/flint_and_steel","item/shears"};
+    private static final String[] GOODS={"emerald","wheat","bread","paper","book","carrot","potato","stick","apple"};
+
+    private void rune(int value,int x,int y){
+        p.box(x-28,y-28,56,56,0xff483453);
+        p.variant.rune('A'+(value+q.a*3)%26,x+4,y,44);
+    }
     void clue(){
+        if(q.theme==Puzzle.Theme.CAVE){
+            p.variant.image("item/iron_pickaxe",48,130,40);banner("caveClue");
+        }else if(q.theme==Puzzle.Theme.COPPER){
+            p.variant.image("item/honeycomb",48,130,40);banner("copperClue");
+        }
         switch(k){
-            case 16,25 -> {
-                if(k==25&&now()>=q.until)break;
-                for(int j=0;j<3;j++){
-                    p.c.save();p.c.translate(115+65*j,130);
-                    if(k==16)p.c.rotate((q.a+j*3)%2==0?-19:16);
-                    label(""+q.cells.get(q.path.get(j)),0,0,36);p.c.restore();
+            case 16 -> {
+                p.variant.image("block/enchanting_table_side",51,130,44);
+                for(int j=0;j<3;j++)rune(q.cells.get(q.path.get(j)),120+72*j,130);
+            }
+            case 25 -> {
+                boolean before=p.ui.time<q.until;
+                p.variant.head(CREEPER,58,146,48);
+                p.prose(95,106,112,210,16,dark,true,p.t(before?"beforeBlast":"afterBlast"));
+                p.box(215,102,120,120,0xff30282a);
+                for(int j=0;j<9;j++){
+                    if(before||!q.path.contains(j))p.variant.image("block/"+Puzzle.WALL.get(q.wall.get(j)),235+j%3*40,122+j/3*40,40);
                 }
-                if(k==16)p.line(74,138,285,121,2,blue);
+                if(before)p.box(23,214,178*(q.until-p.ui.time)/3500f,4,blue);
+            }
+            case 30 -> {
+                int n=q.picks.size();p.variant.head(VILLAGER,48,130,40);
+                p.prose(80,104,176,157,16,dark,true,p.t(n<3&&now()-q.missedAt<700?"tradeNo":"trade"+n));
+                if(n<3)p.variant.image("item/"+GOODS[q.cells.get(q.path.get(n))],299,130,46);
+                else p.check(299,130,15,blue);
             }
             case 17 -> {
                 p.variant.head(ZOMBIE,48,130,40);
@@ -145,7 +195,7 @@ final class PuzzlePanel {
                 else{
                     float show=p.ui.enabled?PanelMotion.ease(p.ui.time-q.until,300):1;
                     p.variant.image("item/"+ITEMS[q.cells.get(q.goal)],99,130,28+show*16);
-                    p.text(p.t("stolen"),232,131,202,17,dark,true);
+                    p.prose(131,104,202,158,17,dark,true,p.t("stolen"));
                 }
             }
             case 19 -> {p.variant.image("item/bell",48,130,39);banner(q.rang?"rang":"toBell");}
@@ -161,7 +211,7 @@ final class PuzzlePanel {
                 p.text(""+q.cells.get(q.position),128,258,86,36,white,true);
                 p.text(""+q.cells.get((q.position+1)%4),232,258,86,36,white,true);
             }
-            case 23 -> {p.variant.head(CREEPER,48,130,40);p.text(p.t("puzzle23clue"),164,131,180,16,dark,true);house(268,100,64);}
+            case 23 -> {p.variant.head(CREEPER,48,130,40);p.prose(78,104,180,158,16,dark,true,p.t("puzzle23clue"));house(268,100,64);}
             case 26 -> {
                 int d=q.picks.isEmpty()?9:Integer.compare(q.goal,q.cells.get(q.picks.getFirst()))*9;
                 p.line(80,143+d,280,143-d,4,blue);p.line(180,143,180,164,5,dark);
@@ -169,20 +219,28 @@ final class PuzzlePanel {
                 label(q.picks.isEmpty()?"?":""+q.cells.get(q.picks.getFirst()),256,122-d,22);
             }
             case 29 -> {
-                if(q.notes>0&&now()>=q.next&&p.phase==0){
-                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_HARP,1f));
-                    q.notes--;q.next=now()+370;
-                }
-                if(q.hint){for(int i=0;i<q.goal;i++)dot(96+32*i,130,9,blue);}
-                else{p.button(22,22,104,148,50,p.t("listen"),true);p.button(23,190,104,148,50,p.t("visual"),false);}
+                p.button(22,22,104,148,50,p.t("listen"),true);
+                p.button(23,190,104,148,50,p.t(q.hint?"soundHint"+q.goal:"visual"),false);
             }
         }
     }
     void draw(){
         q.advance(now());int brand=Challenge.service(k);
         p.box(12,10,336,84,brand==5?0xff007d75:brand==4?0xff49399c:blue);
-        p.text(PanelArt.brand(brand)+"   /   "+p.t("service"+k),25,32,310,16,white,false);
-        p.text(p.t(q.added?"extraRule":"task"+k),25,67,310,22,white,false);
+        String title=switch(q.theme){case WATERLOGGED->"wetCopper";case VERTICAL->"creativity";default->"service"+k;};
+        p.region(25,12,310,37,16,white,false,true,HvTokens.TYPE_COMPACT_LINE,PanelArt.brand(brand)+"   /   "+p.t(title));
+        String task=switch(q.theme){
+            case CAVE -> "caveTask";
+            case COPPER -> "copperTask";
+            case VERTICAL -> "creativeTask";
+            case CLASSIC,WATERLOGGED -> "task"+k;
+        };
+        p.prose(25,38,310,92,19,white,true,p.t(task));
+        if(meme!=null){
+            meme.draw();
+            p.button(21,18,437,96,47,p.t("resetPuzzle"),false);
+            return;
+        }
         clue();
         for(int i=0;i<tiles.length;i++){
             Hit h=tiles[i];int x=x(i),y=y(i),v=q.cells.get(i);
@@ -193,6 +251,26 @@ final class PuzzlePanel {
             p.box(h.x(),h.y(),h.w(),h.h(),k==31&&!q.open.contains(i)?dark:HvTokens.BUTTON_HOVER);
             p.box(h.x(),h.y(),h.w(),h.h(),((int)(hot*45+sel*80)<<24)|(blue&0xffffff));
             switch(k){
+                case 15 -> {
+                    if(q.theme==Puzzle.Theme.CAVE)caveTile(q.rocks.get(v),x,y,active);
+                    else label(""+v,x,y,30);
+                }
+                case 16 -> rune(v,x,y);
+                case 25 -> {
+                    if(p.ui.time>=q.until)p.variant.image("block/"+Puzzle.WALL.get(v),x,y,54);
+                    else label("?",x,y,23);
+                    if(active){dot(x+35,y-16,11,blue);p.check(x+35,y-16,6,white);}
+                }
+                case 29 -> {
+                    switch(v){
+                        case 0 -> p.variant.head(CREEPER,x,y,44);
+                        case 1 -> p.variant.head(ZOMBIE,x,y,44);
+                        case 2 -> p.variant.head(VILLAGER,x,y,44);
+                        case 8 -> chest(v,x,y,active,hot);
+                        default -> p.variant.image(SOURCES[v-3],x,y,48);
+                    }
+                }
+                case 30 -> p.variant.image("item/"+GOODS[v],x,y,48);
                 case 17 -> road(i,x,y);
                 case 18 -> chest(v,x,y,active,hot);
                 case 19 -> village(i,x,y,active);
@@ -204,10 +282,16 @@ final class PuzzlePanel {
                 case 21,24,28 -> {if(k==24&&!active)label("?",x,y,32);else p.variant.image("item/"+ITEMS[(v+q.a)%9],x,y,48+hot*6);}
                 case 22 -> {if(q.path.contains(i)){dot(x,y,23,white);label(""+(1+q.path.indexOf(i)),x,y,24);}}
                 case 23 -> piece(v,x,y,sel*6+hot*2);
-                case 27 -> {p.box(x-53,y-53,106,106,dark);dot(x,y,39,white);if(v<3)dot(x-13-21*v,y,39,dark);}
+                case 27 -> {
+                    if(q.theme==Puzzle.Theme.COPPER)p.variant.image("block/"+COPPER[v],x,y,92);
+                    else {p.box(x-53,y-53,106,106,dark);dot(x,y,39,white);if(v<3)dot(x-13-21*v,y,39,dark);}
+                }
                 default -> label(""+v,x,y,30);
             }
-            if(active&&(k==27||k==16||k==25))label(""+(q.picks.indexOf(i)+1),h.x()+14,h.y()+14,16);
+            if(active&&(k==27||k==16||k==30)){
+                if(k==27)dot(h.x()+14,h.y()+14,12,white);
+                label(""+(q.picks.indexOf(i)+1),h.x()+14,h.y()+14,16);
+            }
             if(k==17||k==19)p.box(h.x(),h.y(),h.w(),h.h(),(int)(hot*54)<<24|0xffffff);
             p.page.end();
         }

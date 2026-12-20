@@ -1,0 +1,19 @@
+Disassembly of section .text:
+
+0000000180a85700 <.text+0xa84700>:
+   180a85700:	4c 8d 54 24 18       	lea    0x18(%rsp),%r10
+   180a85705:	4c 2b d0             	sub    %rax,%r10
+   180a85708:	4d 0f 42 d3          	cmovb  %r11,%r10
+   180a8570c:	65 4c 8b 1c 25 10 00 	mov    %gs:0x10,%r11
+   180a85713:	00 00
+   180a85715:	4d 3b d3             	cmp    %r11,%r10
+   180a85718:	73 16                	jae    0x180a85730
+   180a8571a:	66 41 81 e2 00 f0    	and    $0xf000,%r10w
+   180a85720:	4d 8d 9b 00 f0 ff ff 	lea    -0x1000(%r11),%r11
+   180a85727:	41 c6 03 00          	movb   $0x0,(%r11)
+   180a8572b:	4d 3b d3             	cmp    %r11,%r10
+   180a8572e:	75 f0                	jne    0x180a85720
+   180a85730:	4c 8b 14 24          	mov    (%rsp),%r10
+   180a85734:	4c 8b 5c 24 08       	mov    0x8(%rsp),%r11
+   180a85739:	48 83 c4 10          	add    $0x10,%rsp
+   180a8573d:	c3                   	ret

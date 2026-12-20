@@ -1,0 +1,43 @@
+{
+  "id": "2cfd5b14c42b4f55b5cb5f88f70b040a",
+  "java": "C:\\Program Files\\Microsoft\\jdk-25.0.5.21-hotspot\\bin/java.exe",
+  "loader": "net.fabricmc:fabric-loader:0.20.1",
+  "candidateSha256": "C50BBD23303AEB49D1CB363AB7F0B850CF7F35456EC95D7A049E62B017A41D87",
+  "traceCrash": true,
+  "stackPreTouch": true,
+  "startedUtc": "2026-12-20T10:11:04.1254251+00:00",
+  "complete": true,
+  "finishedUtc": "2026-12-20T10:17:30.3403121+00:00",
+  "crashFiles": [],
+  "exitCode": 0,
+  "mods": [
+    "[模组菜单] modmenu-21.0.1.jar",
+    "[钠 · 扩展] sodium-extra-fabric-0.9.4+mc26.3.jar",
+    "[钠] sodium-fabric-0.9.3-beta.1+mc26.3.jar",
+    "[实体渲染机制优化] entityculling-fabric-1.12.1-mc26.3.jar",
+    "[输入法冲突修复] IMBlocker-7.3.3-fabric-26.1.jar",
+    "[铁氧体磁芯] ferritecore-9.0.0-fabric.jar",
+    "[文本占位符 API] placeholder-api-3.2.0+26.3.jar",
+    "[Xaero的世界地图] xaeroworldmap-fabric-26.3-1.47.2.jar",
+    "[Xaero的小地图] xaerominimap-fabric-26.3-26.6.2.jar",
+    "AtomChat-Fabric-26.3-v1.2.3.jar",
+    "AtomChat-Voice-Fabric-26.3-v0.3.0.jar",
+    "AtomLib-Fabric-26.3-v0.10.0-hotfix.jar",
+    "fabric-api-0.166.2+26.3.jar",
+    "Female-Gender-Mod-5.0.0+mc26.3-fabric.jar",
+    "fgmplus-fabric-26.3-1.7.0-26.3-test.2.jar",
+    "ImmediatelyFast-Fabric-1.17.1+26.3.jar",
+    "iris-fabric-1.11.7+mc26.3.jar",
+    "modernfix-5.27.21-build.2.jar",
+    "ModernUI-Lumen-Fabric-26.3-3.13.0.16-universal.jar",
+    "Human Verification-Fabric-26.3-v0.0.0-dev.jar"
+  ],
+  "probeContents": "3dfcb916affba1cebe37b9cfd7443b1d1f19bc9890b93a677b403162a6e7cdbb",
+  "screenshots": 146,
+  "counts": {
+    "pass": 32,
+    "maze": 16,
+    "source": 60,
+    "official": 45
+  }
+}

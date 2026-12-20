@@ -1,0 +1,508 @@
+[18:19:44] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.20.1
+[18:19:44] [main/INFO]: Mappings not present!
+[18:19:44] [main/INFO]: Loading 90 mods:
+	- atomchat 1.2.3
+	- atomchatvoice 0.3.0
+	- atomlib 0.10.0-hotfix
+	   |-- io_github_humbleui_skija-shared 0.143.18
+	   |-- io_github_humbleui_types 0.2.0
+	   |-- org_lwjgl_lwjgl-yoga 3.4.3
+	   |-- org_lwjgl_lwjgl-yoga_natives-windows 3.4.3
+	   \-- org_lwjgl_lwjgl-yoga_natives-windows-arm64 3.4.3
+	- entityculling 1.12.1
+	   |-- transition 1.0.28
+	   \-- trender 1.0.17
+	- fabric-api 0.166.2+26.3
+	   |-- fabric-advancement-api-v1 1.0.1+38c7a2d55d
+	   |-- fabric-api-base 2.0.6+fcdff87f5d
+	   |-- fabric-api-lookup-api-v1 2.0.24+3434d6d95d
+	   |-- fabric-biome-api-v1 20.2.0+423307765d
+	   |-- fabric-block-api-v1 3.1.0+0ae6f9115d
+	   |-- fabric-block-getter-api-v2 2.0.9+3434d6d95d
+	   |-- fabric-command-api-v2 3.1.2+fcdff87f5d
+	   |-- fabric-content-registries-v0 15.0.7+74ed1ea55d
+	   |-- fabric-convention-tags-v2 4.10.5+187b64905d
+	   |-- fabric-crash-report-info-v1 1.0.7+fcdff87f5d
+	   |-- fabric-creative-tab-api-v1 5.0.22+fcdff87f5d
+	   |-- fabric-data-attachment-api-v1 2.2.35+af2d4d095d
+	   |-- fabric-data-generation-api-v1 27.4.3+187b64905d
+	   |-- fabric-debug-api-v1 1.0.5+5af7744b5d
+	   |-- fabric-dimensions-v1 5.1.20+5af7744b5d
+	   |-- fabric-entity-events-v1 6.0.4+3434d6d95d
+	   |-- fabric-events-interaction-v0 5.3.10+b9b88df45d
+	   |-- fabric-game-rule-api-v1 4.0.10+3434d6d95d
+	   |-- fabric-item-api-v1 14.8.1+8f511c9f5d
+	   |-- fabric-key-mapping-api-v1 2.0.8+3434d6d95d
+	   |-- fabric-lifecycle-events-v1 4.1.9+ffef5f675d
+	   |-- fabric-loot-api-v3 4.0.9+4068fd645d
+	   |-- fabric-menu-api-v1 2.0.31+ed66f0a35d
+	   |-- fabric-message-api-v1 7.1.0+3e5b46335d
+	   |-- fabric-model-loading-api-v1 8.1.1+54bb04825d
+	   |-- fabric-networking-api-v1 6.4.1+c58129785d
+	   |-- fabric-object-builder-api-v1 24.1.13+e2f63d3e5d
+	   |-- fabric-particles-v1 5.0.28+3434d6d95d
+	   |-- fabric-permission-api-v1 1.0.8+fcdff87f5d
+	   |-- fabric-recipe-api-v1 10.0.12+b9b88df45d
+	   |-- fabric-registry-sync-v0 8.0.5+1ca9f6365d
+	   |-- fabric-renderer-api-v1 17.0.19+79385d0b5d
+	   |-- fabric-renderer-indigo 9.1.27+b9d63e335d
+	   |-- fabric-rendering-fluids-v1 6.0.6+3434d6d95d
+	   |-- fabric-rendering-v1 27.3.1+28694c565d
+	   |-- fabric-resource-conditions-api-v1 6.2.1+fd3b1d565d
+	   |-- fabric-resource-loader-v0 3.3.27+4fc5413f5d
+	   |-- fabric-resource-loader-v1 3.1.0+5af7744b5d
+	   |-- fabric-screen-api-v1 5.2.4+48607d035d
+	   |-- fabric-serialization-api-v1 2.0.8+bb0d41e65d
+	   |-- fabric-sound-api-v1 2.0.7+3434d6d95d
+	   |-- fabric-tag-api-v1 2.1.11+fcdff87f5d
+	   |-- fabric-transfer-api-v1 8.0.27+c8357e785d
+	   \-- fabric-transitive-access-wideners-v1 8.1.17+e2f63d3e5d
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- female_gender_mod 5.0.0
+	- ferritecore 9.0.0
+	- fgmplus 1.7.0-26.3-test.2
+	- humanverification 0.0.0-dev
+	- hv_instanceqa 1.0.0
+	- imblocker 7.3.3
+	- immediatelyfast 1.17.1+26.3
+	- iris 1.11.7+mc26.3
+	   |-- io_github_douira_glsl-transformer 3.0.0-pre3
+	   |-- org_anarres_jcpp 1.4.14
+	   \-- org_antlr_antlr4-runtime 4.13.1
+	- java 25
+	- minecraft 26.3
+	- modernfix 5.27.21-build.2
+	- modernui 3.13.0.16
+	   |-- dev_icyllis_arc3d-compiler 2026.2.0
+	   |-- mixinextras 0.5.5
+	   |-- org_commonmark_commonmark 0.25.0
+	   |-- org_lwjgl_lwjgl-glfw 3.4.3
+	   |-- org_lwjgl_lwjgl-tinyfd 3.4.3
+	   |-- org_lwjgl_lwjgl-tinyfd_natives-linux 3.4.3
+	   |-- org_lwjgl_lwjgl-tinyfd_natives-macos 3.4.3
+	   |-- org_lwjgl_lwjgl-tinyfd_natives-macos-arm64 3.4.3
+	   |-- org_lwjgl_lwjgl-tinyfd_natives-windows 3.4.3
+	   \-- org_lwjgl_lwjgl-tinyfd_natives-windows-arm64 3.4.3
+	- modmenu 21.0.1
+	- placeholder-api 3.2.0+26.3
+	- sodium 0.9.3-beta.1+mc26.3
+	- sodium-extra 0.9.4+mc26.3
+	   \-- me_flashyreese_mods_greenlight-api 0.1.0+mc26.3
+	- xaerominimap 26.6.2
+	   \-- xaerolib 1.8.5
+	- xaeroworldmap 1.47.2
+	   \-- xaerolib 1.8.5
+[18:19:45] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/D:/Myworld/.minecraft/libraries/net/fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[18:19:46] [main/WARN]: Reference map 'entityculling.refmap.mixins.json' for entityculling.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:19:46] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.json could not be read. If this is a development environment you can ignore this message
+[18:19:46] [main/WARN]: Reference map 'iris-fabric.refmap.json' for mixins.iris.fabric.json could not be read. If this is a development environment you can ignore this message
+[18:19:46] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.vertexformat.json could not be read. If this is a development environment you can ignore this message
+[18:19:46] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.bettermipmaps.json could not be read. If this is a development environment you can ignore this message
+[18:19:46] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.compat.sodium.json could not be read. If this is a development environment you can ignore this message
+[18:19:46] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.fixes.maxfpscrash.json could not be read. If this is a development environment you can ignore this message
+[18:19:46] [main/INFO]: Loaded configuration file for ModernFix 5.27.21-build.2: 67 options available, 0 override(s) found
+[18:19:46] [main/INFO]: Applying Nashorn fix
+[18:19:46] [main/INFO]: Configuring Minecraft's max.bg.threads option with 21 threads
+[18:19:46] [main/WARN]: Reference map 'modernfix.refmap.json' for modernfix-fabric.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:19:46] [main/WARN]: Reference map 'modernfix.refmap.json' for modernfix-common.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:19:46] [main/INFO]: Iris API installed...
+[18:19:46] [main/INFO]: Loaded configuration file for Sodium: 37 options available, 1 override(s) found
+[18:19:46] [main/INFO]: Loaded configuration file for Sodium Extra: 26 options available, 0 override(s) found
+[18:19:46] [main/WARN]: Reference map 'xaerolib.refmap.json' for xaerolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:19:46] [main/WARN]: Reference map 'xaeroworldmap.refmap.json' for xaeroworldmap.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:19:47] [main/WARN]: Force-disabling mixin 'features.render.world.sky.LevelRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children
+[18:19:47] [main/INFO]: Searching for graphics cards...
+[18:19:47] [main/INFO]: Found graphics adapter: AdapterInfo{vendor=INTEL, description='Intel(R) RaptorLake-S Mobile Graphics Controller', adapterType=0x00002323, openglIcdFilePath='C:\WINDOWS\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_7881794bfc901942\igxelpicd64.dll', openglIcdVersion=32.0.101.7088}
+[18:19:47] [main/INFO]: Found graphics adapter: AdapterInfo{vendor=NVIDIA, description='NVIDIA GeForce RTX 5060 Laptop GPU', adapterType=0x0000231B, openglIcdFilePath='C:\WINDOWS\System32\DriverStore\FileRepository\nvlti.inf_amd64_bfa81f62470581d3\nvoglv64.dll', openglIcdVersion=32.0.16.1742}
+[18:19:47] [main/WARN]: Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NVIDIA_THREADED_OPTIMIZATIONS_BROKEN]
+[18:19:47] [main/WARN]: This is not necessarily an issue, but it may result in certain features or optimizations being disabled. You can sometimes fix these issues by upgrading your graphics driver.
+[18:19:47] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[18:19:49] [Datafixer Bootstrap #0/INFO]: 307 Datafixer optimizations took 312 milliseconds
+[18:19:49] [main/INFO]: ModernFix reached bootstrap stage (6.201 s after launch)
+[18:19:52] [main/INFO]: Vanilla bootstrap took 3291 milliseconds
+[18:19:53] [main/INFO]: Completely ignored arguments: []
+[18:19:53] [Render thread/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[18:19:53] [Render thread/INFO]: Setting user: HVLocalQA
+[18:19:53] [Render thread/INFO]: [AtomChat][avatar] AtomChat avatar companion registered (server side)
+[18:19:53] [Render thread/INFO]: [AtomChat][network] AtomChat poke companion registered (server side)
+[18:19:53] [Render thread/INFO]: [AtomChat][test] AtomChat test command registered (server side)
+[18:19:53] [Render thread/INFO]: [AtomChat][media] AtomChat media companion registered (server side)
+[18:19:53] [Render thread/INFO]: [AtomChat][pack] AtomChat pack distribution registered (server side)
+[18:19:53] [Render thread/INFO]: [AtomChat][config] AtomChat config screen registered (server side)
+[18:19:53] [Render thread/INFO]: [AtomChat][startup] AtomChat initialized
+[18:19:53] [Render thread/WARN]: Signature is missing
+[18:19:53] [Render thread/INFO]: Modern UI common config loaded/reloaded
+[18:19:53] [Render thread/INFO]: Initialized Modern UI
+[18:19:53] [Render thread/INFO]: [AtomChat][startup] AWT toolkit: claimed
+[18:19:53] [Render thread/INFO]: [AtomChat][network] AtomChat poke companion registered (client side)
+[18:19:53] [Render thread/INFO]: [AtomChat][test] AtomChat test companion registered (client side)
+[18:19:53] [Render thread/INFO]: [AtomChat][startup] AtomChat client initialized
+[18:19:53] [Render thread/INFO]: [Indigo] Different rendering plugin detected; not applying Indigo.
+[18:19:53] [Render thread/WARN]: [IMBlocker] Class net.mehvahdjukaar.supplementaries.client.screens.TextHolderEditScreen not found, ignored.
+[18:19:53] [Render thread/WARN]: [IMBlocker] Class com.simibubi.create.content.equipment.clipboard.ClipboardScreen not found, ignored.
+[18:19:53] [Render thread/INFO]: [IMBlocker] bakelist screenWhitelist result []
+[18:19:53] [Render thread/WARN]: [IMBlocker] Class journeymap.client.ui.fullscreen.Fullscreen not found, ignored.
+[18:19:53] [Render thread/INFO]: [IMBlocker] bakelist charSimulationScreens result []
+[18:19:54] [Render thread/INFO]: Created MuiFabricApi
+[18:19:54] [Render thread/INFO]: Modern UI client config loaded/reloaded
+[18:19:54] [Render thread/INFO]: Modern UI text config loaded/reloaded
+[18:19:54] [Render thread/INFO]: Created TextLayoutEngine
+[18:19:54] [Render thread/INFO]: Initialized Modern UI text engine
+[18:19:54] [Render thread/INFO]: Initialized Modern UI client
+[18:19:54] [Render thread/INFO]: Checking mod updates...
+[18:19:54] [Render thread/INFO]: [STDOUT]: [TRender] Initializing Client...
+[18:19:54] [Render thread/INFO]: Registering common data for channel xaerolib:main!
+[18:19:54] [Render thread/INFO]: Registering client data for channel xaerolib:main!
+[18:19:54] [Render thread/INFO]: Loading primary common config for channel xaerolib:main!
+[18:19:54] [Render thread/INFO]: Loading server config profiles for channel xaerolib:main!
+[18:19:54] [Render thread/INFO]: Loading primary client config for channel xaerolib:main!
+[18:19:54] [Render thread/INFO]: Loading client config profiles for channel xaerolib:main!
+[18:19:54] [Render thread/INFO]: Loading XaeroLib common 1/2!
+[18:19:54] [Render thread/INFO]: Loading XaeroLib client 1/3!
+[18:19:54] [Download-2/ERROR]: Failed to fetch user properties
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at knot//com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:70)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:168)
+	at knot//net.minecraft.client.Minecraft.lambda$new$1(Minecraft.java:451)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:170)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:147)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.getWithEtag(MinecraftClient.java:81)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:65)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:118)
+	... 5 more
+[18:19:56] [Download-3/INFO]: Update available for 'imblocker@7.3.3', (-> 7.3.4)
+[18:19:56] [Download-3/INFO]: Update available for 'sodium@0.9.3-beta.1+mc26.3', (-> mc26.3-0.9.4-fabric)
+[18:19:56] [Download-3/INFO]: Update available for 'iris@1.11.7+mc26.3', (-> 1.12.3+26.3-fabric)
+[18:19:56] [Download-3/INFO]: Update available for 'entityculling@1.12.1', (-> 1.12.3)
+[18:19:56] [Download-3/INFO]: Update available for 'fabric-api@0.166.2+26.3', (-> 0.170.0+26.3)
+[18:19:56] [Download-3/INFO]: Update available for 'female_gender_mod@5.0.0', (-> 5.1.1+mc26.3-fabric)
+[18:19:56] [Download-3/INFO]: Update available for 'xaerominimap@26.6.2', (-> fabric-26.3-26.6.3)
+[18:19:56] [Download-3/INFO]: Update available for 'xaeroworldmap@1.47.2', (-> fabric-26.3-1.47.3)
+[18:19:56] [Download-3/INFO]: Update available for 'sodium-extra@0.9.4+mc26.3', (-> mc26.3-0.9.7+fabric)
+[18:19:56] [Download-3/INFO]: Update available for 'immediatelyfast@1.17.1+26.3', (-> 1.17.2+26.3-fabric)
+[18:19:56] [Download-3/INFO]: Update available for 'modmenu@21.0.1', (-> 21.0.3)
+[18:19:56] [Render thread/WARN]: io exception while checking patreon: Read timed out
+[18:19:56] [Render thread/INFO]: Xaero's Minimap: World Map found!
+[18:19:56] [Render thread/INFO]: No Optifine!
+[18:19:56] [Render thread/INFO]: Xaero's Minimap: No Vivecraft!
+[18:19:56] [Render thread/INFO]: Xaero's Minimap: Iris found!
+[18:19:56] [Render thread/INFO]: Registering common data for channel xaerominimap:main!
+[18:19:56] [Render thread/INFO]: Registering client data for channel xaerominimap:main!
+[18:19:56] [Render thread/INFO]: Loading primary common config for channel xaerominimap:main!
+[18:19:56] [Render thread/INFO]: Loading server config profiles for channel xaerominimap:main!
+[18:19:56] [Render thread/INFO]: Loading primary client config for channel xaerominimap:main!
+[18:19:56] [Render thread/INFO]: Loading client config profiles for channel xaerominimap:main!
+[18:19:56] [Render thread/INFO]: Loading Xaero's Minimap - Stage 1/3
+[18:19:56] [Render thread/INFO]: Registering common data for channel xaeroworldmap:main!
+[18:19:56] [Render thread/INFO]: Registering client data for channel xaeroworldmap:main!
+[18:19:56] [Render thread/INFO]: Loading primary common config for channel xaeroworldmap:main!
+[18:19:56] [Render thread/INFO]: Loading server config profiles for channel xaeroworldmap:main!
+[18:19:56] [Render thread/INFO]: Loading primary client config for channel xaeroworldmap:main!
+[18:19:56] [Render thread/INFO]: Loading client config profiles for channel xaeroworldmap:main!
+[18:19:56] [Render thread/INFO]: Loading Xaero's World Map - Stage 1/3
+[18:19:57] [Render thread/INFO]: Setting exclusive fullscreen to false by default, as the user is using Japanese/Chinese/Korean and likely needs IME support.
+[18:19:57] [Render thread/INFO]: Backend library: LWJGL version 3.4.3-snapshot
+[18:19:57] [Render thread/INFO]: SDL [SYSTEM]: App name: Minecraft
+[18:19:57] [Render thread/INFO]: SDL [SYSTEM]: App version: 26.3
+[18:19:57] [Render thread/INFO]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[18:19:57] [Render thread/INFO]: SDL [SYSTEM]: SDL revision: SDL-3.4.14-62f10da
+[18:19:57] [Render thread/INFO]: Modifying process environment to apply workarounds for the NVIDIA graphics driver...
+[18:19:57] [Render thread/INFO]: Modifying process environment to apply workarounds for the NVIDIA graphics driver...
+[18:19:57] [Render thread/INFO]: Arc3D OpenGL depth clip range: 0..1
+[18:19:57] [Render thread/INFO]: Use NV_conservative_raster
+[18:19:57] [Render thread/INFO]: Use NV_blend_equation_advanced_coherent
+[18:19:57] [Render thread/INFO]: OpenGL vendor: NVIDIA Corporation
+[18:19:57] [Render thread/INFO]: OpenGL renderer: NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+[18:19:57] [Render thread/INFO]: OpenGL version: 3.3.0 NVIDIA 617.42
+[18:19:57] [Render thread/INFO]: OpenGL caps:
+AnisotropySupport: true
+GpuTracingSupport: false
+ConservativeRasterSupport: true
+TextureBarrierSupport: true
+DepthClipNegativeOneToOne: false
+BlendEquationSupport: ADVANCED_COHERENT
+ClampToBorderSupport: true
+MaxRenderTargetSize: 32768
+MaxPreferredRenderTargetSize: 32768
+MaxVertexAttributes: 16
+MaxVertexBindings: 8
+MaxTextureSize: 32768
+MaxPushConstantsSize: 0
+MaxColorAttachments: 8
+MinUniformBufferOffsetAlignment: 256
+MinStorageBufferOffsetAlignment: 16
+ShaderCaps:
+	TargetAPI: OPENGL_3_3
+	GLSLVersion: GLSL_330
+	SPIRVVersion: null
+	FMASupport: true
+	DualSourceBlendingSupport: true
+	PreferFlatInterpolation: true
+	VertexIDSupport: true
+	InfinitySupport: true
+	NonConstantArrayIndexSupport: true
+	BitManipulationSupport: true
+	NoPerspectiveInterpolationSupport: true
+	ReducedShaderMode: false
+	TextureQueryLod: false
+	UniformBindingSupport: true
+	VaryingLocationSupport: true
+	UseBlockMemberOffset: false
+	UsePrecisionModifiers: false
+	RequiresLocalOutputColorForFBFetch: false
+	MustObfuscateUniformColor: false
+	MustWriteToFragColor: false
+	ColorSpaceMathNeedsFloat: false
+	AvoidDfDxForGradientsWhenPossible: false
+	SecondaryOutputExtension: null
+	AdvBlendEqInteraction: 1
+	MaxFragmentSamplers: 32
+Vendor: NVIDIA
+Driver: NVIDIA
+MaxFragmentUniformVectors: 1024
+MaxTextureMaxAnisotropy: 16.0
+SupportsProtected: false
+SkipErrorChecks: true
+MaxLabelLength: 256
+DebugSupport: true
+BufferStorageSupport: true
+DrawElementsBaseVertexSupport: true
+BaseInstanceSupport: true
+DSASupport: true
+InvalidateBufferType: 2
+InvalidateFramebufferSupport: true
+ShaderBinarySupport: true
+UseStagingBuffers: false
+MustHaveFragmentShader: false
+VertexAttribBindingSupport: true
+CopyImageSupport: true
+SPIRVSupport: false
+ViewCompatibilityClassSupport: true
+TexStorageSupport: true
+ProgramBinarySupport: true
+ProgramBinaryFormats: [36385]
+GLSLVersion: 330
+ColorTypeToFormat:
+	UNKNOWN=>Unsupported
+	R_8=>R8
+	RG_88=>RG8
+	RGBA_8888=>RGBA8
+	R_16=>R16
+	RG_1616=>RG16
+	RGBA_16161616=>RBGA16
+	R_F16=>R16F
+	RG_F16=>RG16F
+	RGBA_F16=>RGBA16F
+	R_F32=>Unsupported
+	RG_F32=>Unsupported
+	RGBA_F32=>Unsupported
+	ALPHA_8=>R8
+	ALPHA_16=>R16
+	ALPHA_F16=>R16F
+	GRAY_8=>R8
+	GRAY_16=>R16
+	GRAY_ALPHA_88=>RG8
+	GRAY_ALPHA_1616=>RG16
+	BGRA_8888=>BGRA8
+	BGR_565=>B5_G6_R5
+	BGRA_5551=>BGR5_A1
+	RGBA_1010102=>RGB10_A2
+	BGRA_1010102=>BGR10_A2
+	RGBE_9995=>Unsupported
+	RGB_888=>RGB8
+	RGB_161616=>RGB16
+	RGBX_8888=>RGBA8
+CompressionTypeToBackendFormat: [null, {mBackend=OpenGL, mFormat=ETC2}, {mBackend=OpenGL, mFormat=RGB8_BC1}, {mBackend=OpenGL, mFormat=RGBA8_BC1}]
+
+[18:19:57] [Render thread/INFO]: UI manager initialized
+[18:19:57] [Render thread/INFO]: UI renderer initialized
+[18:19:57] [Render thread/INFO]: Debug functionality is disabled.
+[18:19:57] [Render thread/INFO]: ARB_direct_state_access detected, enabling DSA.
+[18:19:57] [Render thread/INFO]: Shaders are disabled because no valid shaderpack is selected
+[18:19:57] [Render thread/INFO]: Initializing ImmediatelyFast 1.17.1+26.3 on NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2 (NVIDIA Corporation) with OpenGL 3.3.0 NVIDIA 617.42
+[18:19:57] [Render thread/INFO]: Using graphics backend OpenGL, using drivers: 3.3.0 NVIDIA 617.42
+[18:19:57] [Render thread/INFO]: Using graphics device: NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2 (NVIDIA Corporation)
+[18:19:57] [Render thread/INFO]: Using graphics device extensions: GL_ARB_multi_draw_indirect, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+[18:19:57] [Render thread/INFO]: Modifying process environment to apply workarounds for the NVIDIA graphics driver...
+[18:19:57] [Render thread/INFO]: Created window using SDL video driver: windows
+[18:19:58] [Render thread/INFO]: Hardware information:
+[18:19:58] [Render thread/INFO]: CPU: 24x Intel(R) Core(TM) i7-14650HX
+[18:19:58] [Render thread/INFO]: GPU: NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2 (Supports OpenGL 3.3.0 NVIDIA 617.42)
+[18:19:58] [Render thread/INFO]: OS: Windows 11 (10.0)
+[18:19:58] [ForkJoinPool.commonPool-worker-1/WARN]: [Iris Update Check] This version doesn't have an update index, skipping.
+[18:19:58] [UI thread/INFO]: UI thread initialized in 862ms
+[18:19:58] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, atomchat, atomchatvoice, atomlib, entityculling, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, female_gender_mod, fgmplus, humanverification, imblocker, immediatelyfast, iris, modernfix, modernui, modmenu, placeholder-api, sodium, sodium-extra, trender, xaerolib, xaerominimap, xaeroworldmap, fgmplus_hurt_sounds
+[18:19:58] [Worker-ResourceReload-20/INFO]: Scanned emoji shortcodes: 6923
+[18:19:58] [Worker-ResourceReload-19/INFO]: Scanned emoji map size: 3581
+[18:19:59] [Render thread/INFO]: [AtomChat][render] rendering comparison mode LAYERS
+[18:19:59] [Download-3/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[18:19:59] [Download-3/ERROR]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:625)
+	at knot//com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:204)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[18:19:59] [Render thread/INFO]: Thread[#3,Render thread,5,main]
+[18:19:59] [Render thread/INFO]: OpenGL Vendor: NVIDIA Corporation
+[18:19:59] [Render thread/INFO]: OpenGL Renderer: NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+[18:19:59] [Render thread/INFO]: OpenGL Version: 3.3.0 NVIDIA 617.42
+[18:19:59] [Render thread/INFO]: Modifying OpenGL context to apply workarounds for the NVIDIA graphics driver...
+[18:19:59] [Render thread/INFO]: Enabling GL_DEBUG_OUTPUT_SYNCHRONOUS to force the NVIDIA driver to disable threaded command submission
+[18:19:59] [ForkJoinPool.commonPool-worker-1/INFO]: Redirect registered font 'Inter Frozen Medium' to 'modernui:inter-frozen-medium'
+[18:19:59] [ForkJoinPool.commonPool-worker-1/INFO]: Registered font 'Inter Frozen Medium', location 'modernui:font/inter-frozen-medium-italic.otf' in pack: 'modernui'
+[18:19:59] [ForkJoinPool.commonPool-worker-3/INFO]: Redirect registered font 'JetBrains Mono Medium' to 'modernui:jetbrains-mono-medium'
+[18:19:59] [ForkJoinPool.commonPool-worker-3/INFO]: Registered font 'JetBrains Mono Medium', location 'modernui:font/jetbrains-mono-medium.ttf' in pack: 'modernui'
+[18:19:59] [ForkJoinPool.commonPool-worker-4/INFO]: Redirect registered font 'mui-i18n-compat' to 'modernui:mui-i18n-compat'
+[18:19:59] [ForkJoinPool.commonPool-worker-4/INFO]: Registered font 'mui-i18n-compat', location 'modernui:font/muii18ncompat/muii18ncompat.ttf' in pack: 'modernui'
+[18:19:59] [ForkJoinPool.commonPool-worker-2/INFO]: Registered font 'Inter Frozen Medium', location 'modernui:font/inter-frozen-medium.otf' in pack: 'modernui'
+[18:19:59] [ForkJoinPool.commonPool-worker-5/WARN]: Failed to lookup in registered fonts, original font: java.awt.Font[family=思源黑体 CN Medium,name=思源黑体 CN Medium,style=plain,size=1], full name: 思源黑体 CN Medium
+[18:19:59] [ForkJoinPool.commonPool-worker-5/INFO]: Redirect registered font 'Source Han Sans CN Medium' to 'modernui:source-han-sans-cn-medium'
+[18:19:59] [ForkJoinPool.commonPool-worker-5/INFO]: Registered font 'Source Han Sans CN Medium', location 'modernui:font/source-han-sans-cn-medium.otf' in pack: 'modernui'
+[18:19:59] [Render thread/INFO]: Loading Xaero's World Map - Stage 2/3
+[18:19:59] [Worker-ResourceReload-18/INFO]: Font 'Noto Sans' failed to load or invalid
+[18:19:59] [Worker-ResourceReload-18/INFO]: Font 'San Francisco' failed to load or invalid
+[18:19:59] [Worker-ResourceReload-18/INFO]: Font 'Open Sans' failed to load or invalid
+[18:19:59] [Worker-ResourceReload-18/INFO]: Font 'STHeiti' failed to load or invalid
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded typeface: FontCollection{mFamilies=[Inter Frozen Medium, Source Han Sans CN Medium, Segoe UI Variable, Segoe UI, SimHei, Segoe UI Symbol, mui-i18n-compat], mExclusiveEastAsianBits=null}
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font 'minecraft:alt' in pack: 'vanilla'
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font bundle: 'minecraft:font/alt.json', font set: [minecraft:include/space,minecraft:font/ascii_sga.png]
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font 'minecraft:default' in pack: 'vanilla'
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font bundle: 'minecraft:font/default.json', font set: [minecraft:include/space,minecraft:include/default]
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font 'minecraft:illageralt' in pack: 'vanilla'
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font bundle: 'minecraft:font/illageralt.json', font set: [minecraft:include/space,minecraft:font/asciillager.png]
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font 'minecraft:include/default' in pack: 'vanilla'
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font bundle: 'minecraft:font/include/default.json', font set: [minecraft:font/nonlatin_european.png,minecraft:font/accented.png,minecraft:font/ascii.png]
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font 'minecraft:include/space' in pack: 'vanilla'
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font bundle: 'minecraft:font/include/space.json', font set: [minecraft:include/space / minecraft:space]
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font 'minecraft:include/unifont_pua' in pack: 'vanilla'
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded raw font bundle: 'minecraft:font/include/unifont_pua.json', font set: [modernui:internal-default]
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded font: 'minecraft:include/space', font set: [minecraft:include/space / minecraft:space]
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded font: 'minecraft:include/default', font set: [minecraft:font/nonlatin_european.png,minecraft:font/accented.png,minecraft:font/ascii.png]
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded font: 'minecraft:default', font set: [minecraft:include/space / minecraft:space,minecraft:font/nonlatin_european.png,minecraft:font/accented.png,minecraft:font/ascii.png]
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded font: 'minecraft:illageralt', font set: [minecraft:include/space / minecraft:space,minecraft:font/asciillager.png]
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded font: 'minecraft:include/unifont_pua', font set: [Inter Frozen Medium,Source Han Sans CN Medium,Segoe UI Variable,Segoe UI,SimHei,Segoe UI Symbol,mui-i18n-compat]
+[18:19:59] [Worker-ResourceReload-18/INFO]: Loaded font: 'minecraft:alt', font set: [minecraft:include/space / minecraft:space,minecraft:font/ascii_sga.png]
+[18:20:01] [Render thread/ERROR]: io exception while checking versions: Read timed out
+[18:20:01] [Render thread/INFO]: Registered player tracker system: map_synced
+[18:20:01] [Render thread/INFO]: Xaero's WorldMap Mod: Xaero's minimap found!
+[18:20:01] [Render thread/INFO]: Registered player tracker system: minimap_synced
+[18:20:01] [Render thread/INFO]: No Optifine!
+[18:20:01] [Render thread/INFO]: Xaero's World Map: No Vivecraft!
+[18:20:01] [Render thread/INFO]: Xaero's World Map: Iris found!
+[18:20:01] [Render thread/INFO]: Loading Xaero's World Map - Stage 3/3
+[18:20:01] [Render thread/INFO]: New world map region cache hash code: 1931798203
+[18:20:01] [Render thread/INFO]: Loading Xaero's Minimap - Stage 2/3
+[18:20:04] [Render thread/WARN]: io exception while checking versions: Online mod data expired! Date: Sun Dec 20 17:35:27 CST 2026
+[18:20:04] [Render thread/INFO]: Registered player tracker system: minimap_synced
+[18:20:04] [Render thread/INFO]: Loading Xaero's Minimap - Stage 3/3
+[18:20:04] [Render thread/INFO]: [AtomChat][startup] AtomChat build 1.2.3 | Fabric 0.19.3 / minecraft 26.3 | AtomChat-Fabric-26.3-v1.2.3.jar | sha256:a78916c678f3 | git 6fc25f6
+[18:20:04] [Render thread/INFO]: Loading XaeroLib common 2/2!
+[18:20:04] [Render thread/INFO]: Loading XaeroLib client 2/3!
+[18:20:04] [Render thread/INFO]: Loading XaeroLib client 3/3!
+[18:20:19] [Render thread/INFO]: OpenAL initialized on device OpenAL Soft on 耳机 (ZG1)
+[18:20:19] [Render thread/INFO]: Sound engine started
+[18:20:19] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[18:20:19] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[18:20:19] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[18:20:19] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[18:20:19] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[18:20:19] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[18:20:19] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[18:20:19] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[18:20:19] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[18:20:19] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[18:20:19] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[18:20:19] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[18:20:19] [Render thread/INFO]: Font 'Noto Sans' failed to load or invalid
+[18:20:19] [Render thread/INFO]: Font 'San Francisco' failed to load or invalid
+[18:20:19] [Render thread/INFO]: Font 'Open Sans' failed to load or invalid
+[18:20:19] [Render thread/INFO]: Font 'STHeiti' failed to load or invalid
+[18:20:19] [Render thread/INFO]: Reloaded typeface: FontCollection{mFamilies=[Google Noto Color Emoji, Inter Frozen Medium, Source Han Sans CN Medium, Segoe UI Variable, Segoe UI, SimHei, Segoe UI Symbol, mui-i18n-compat], mExclusiveEastAsianBits=null}
+[18:20:19] [Render thread/INFO]: Reloaded glyph manager
+[18:20:19] [Render thread/INFO]: Reloaded text layout engine, res level: 2 to 4, locale: zh_CN, layout RTL: false
+[18:20:20] [Render thread/INFO]: Creating pipeline for dimension minecraft:overworld
+[18:20:21] [Render thread/INFO]: Reloaded glyph manager
+[18:20:21] [Render thread/INFO]: Reloaded text layout engine, res level: 4 to 4, locale: zh_CN, layout RTL: false
+[18:20:21] [Download-3/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[18:20:21] [Download-3/ERROR]: Couldn't connect to realms
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:625)
+	at knot//com.mojang.realmsclient.client.RealmsClient.clientCompatible(RealmsClient.java:354)
+	at knot//com.mojang.realmsclient.RealmsAvailability.lambda$check$0(RealmsAvailability.java:48)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[18:20:23] [Render thread/INFO]: Found new data pack fabric-convention-tags-v2, loading it automatically
+[18:20:23] [Render thread/INFO]: Found new data pack fgmplus_hurt_sounds, loading it automatically
+[18:20:30] [Worker-ResourceReload-7/INFO]: Loaded 1866 advancements
+[18:20:30] [Render thread/WARN]: Initial datapack load took 7.254 s
+[18:20:30] [Render thread/INFO]: Applied 0 biome modifications to 0 of 67 new biomes in 1.400 ms
+[18:20:31] [Server thread/INFO]: Starting integrated minecraft server version 26.3
+[18:20:31] [Server thread/INFO]: Generating keypair
+[18:20:36] [Server thread/INFO]: Selecting global world spawn...
+[18:20:43] [Server thread/INFO]: Loading 0 persistent chunks...
+[18:20:43] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:43] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-cca0b7c5d6724aca95a0bfbd1cbf9c2e]'/minecraft:overworld
+[18:20:44] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-cca0b7c5d6724aca95a0bfbd1cbf9c2e]'/minecraft:the_nether
+[18:20:44] [Server thread/INFO]: Saving chunks for level 'ServerLevel[HVQA-cca0b7c5d6724aca95a0bfbd1cbf9c2e]'/minecraft:the_end
+[18:20:45] [Netty Local IO #1/INFO]: Received exact protocol version match from server (version 2)
+[18:20:45] [Netty Local IO #2/INFO]: Received hello response from client with protocol version 2
+[18:20:45] [Server thread/INFO]: Loading 48 chunks for player spawn...
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:45] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:46] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:46] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:46] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:46] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:46] [Server thread/INFO]: 准备生成区域中：16%
+[18:20:47] [Server thread/INFO]: 准备生成区域中：22%
+[18:20:47] [Server thread/INFO]: 准备生成区域中：30%
+[18:20:48] [Server thread/INFO]: 准备生成区域中：30%
+[18:20:48] [Server thread/INFO]: 准备生成区域中：58%
+[18:20:49] [Server thread/INFO]: 准备生成区域中：58%
+[18:20:49] [Server thread/INFO]: Time elapsed: 13432 ms
+[18:20:50] [Server thread/INFO]: HVLocalQA[local:E:9479eb04] logged in with entity id 27 at (7.5, 90.0, 5.5)
+[18:20:50] [Server thread/INFO]: System chat: HVLocalQA加入了游戏
+[18:20:50] [Render thread/INFO]: Minimap required item set to nothing.
+[18:20:50] [Render thread/INFO]: New Xaero hud session initialized!
+[18:20:50] [Render thread/INFO]: Fullscreen map required item set to nothing.
+[18:20:50] [Render thread/INFO]: New world map session initialized!
+[18:20:50] [Server thread/INFO]: Changing view distance to 32, from 10
+[18:20:50] [Server thread/INFO]: Changing simulation distance to 6, from 0
+[18:20:50] [Render thread/INFO]: Started 10 worker threads
+[18:20:51] [Server thread/INFO]: [AtomChat][pack] Server pack 8790447d built: 0 file(s), 0 KB, 0 phrase(s), name 'HVLocalQA - HVQA-cca0b7c5d6724aca95a0bfbd1cbf9c2', icon none
+[18:20:52] [Render thread/INFO]: Minimap updated server level id: 2135788489 for world ResourceKey[minecraft:dimension / minecraft:overworld]
+[18:20:52] [Render thread/INFO]: Loaded 2 advancements
+[18:20:53] [Render thread/INFO]: Stopping worker threads
+[18:20:53] [Render thread/INFO]: Started 10 worker threads
+[18:20:53] [Render thread/WARN]: Requested post effect does not exist: minecraft:end_of_frame
+[18:20:53] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[18:20:53] [Server thread/INFO]: [AtomChat][pack] Player HVLocalQA verified the server pack 8790447d (metadata)
+[18:20:55] [Render thread/INFO]: [AtomChat][resource] Loaded bundled font /com/atom/lib/fonts/bundled-default.otf
+[18:20:56] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[18:20:56] [Render thread/WARN]: Time from main menu to in-game was 25.72246 seconds
+[18:20:56] [Render thread/WARN]: Total time to load game and open world was 24.72246 seconds
+[18:20:56] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
