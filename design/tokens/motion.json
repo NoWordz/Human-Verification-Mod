@@ -1,0 +1,14 @@
+{
+  "duration": 200,
+  "reduced": 140,
+  "travel": 24,
+  "zoom": 1.0,
+  "group_zoom": 1.0,
+  "delay": 15,
+  "step": 2,
+  "lift": 10,
+  "option_step": 25,
+  "option_duration": 605,
+  "option_floor": 0.72,
+  "option_rise": 18
+}

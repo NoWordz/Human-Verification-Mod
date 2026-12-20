@@ -1,0 +1,10 @@
+{
+  "passes": 5,
+  "low_passes": 2,
+  "downsample": 2,
+  "low_downsample": 4,
+  "radius": 1.0,
+  "low_radius": 1,
+  "strength": 1,
+  "low_strength": 0.65
+}

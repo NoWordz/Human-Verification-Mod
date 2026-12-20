@@ -1,7 +1,5 @@
 Original files: https://github.com/scikit-image/scikit-image/tree/v0.22.0/skimage/data/
 Licenses: https://github.com/scikit-image/scikit-image/blob/v0.22.0/skimage/data/_fetchers.py
-camera.png Lav Varshney CC0
-astronaut.png NASA public domain
 chelsea.png Stefan van der Walt CC0
 coffee.png Rachel Michetti CC0
 clock_motion.png Stefan van der Walt public domain
@@ -10,3 +8,25 @@ hubble_deep_field.jpg NASA public domain
 brick.png grass.png gravel.png CC0 Textures CC0
 
 real.tsv: target is an English subject tag. legacy_index refers to the original Panel.files order only. Credits and licenses above are inherited from the existing inventory, pending individual verification.
+
+field.tsv lists the exact published files, site ID, label, original page,
+photographer or publisher, license and SHA-256 of each bundled JPEG.
+PD: Photos-Public-Domain.com, family photographers, public domain per
+https://www.photos-public-domain.com/faq/ . Full frames resized to at most
+640 pixels wide and JPEG encoded. The original page is listed per image.
+CC0: iNaturalist medium JPEGs unmodified. Each photo's license checked
+individually at selection, not inferred from observation or photographer.
+https://creativecommons.org/publicdomain/zero/1.0/
+40 road signs, 41 streetlights, 42 bicycles, 43 benches, 44 teddy bears,
+45 guitars, 46 railway tracks, 47 fences, 48 fire hydrants.
+Scenery only: 30 birds, 36 domestic cats, 49 dogs. No taxonomy prompts.
+
+splits.tsv: full-frame 4x4 grids. Bit 0 top left, bit 15 bottom right.
+mask_hex is mandatory; optional_hex allows marginal fragments either way.
+Signs exclude poles, streetlights include poles. Ignore shadows.
+MC sources and camera settings are in scenes.tsv. wild8_*: Minecraft Java 26.3,
+vanilla client, LWJGL FreeType 3.4.3, seed 612193, spectator, HUD hidden,
+512x512 full frames. tools/capture locates biomes; labels reflect visible content.
+24 ice spikes, 25 giant mushrooms, 26 bamboo, 27 badlands, 28 sunflowers, 29 icebergs.
+Minecraft captures are packaged as full-resolution JPEGs (quality 0.92).
+Original lossless PNGs and source manifests are retained for editing.

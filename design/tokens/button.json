@@ -1,0 +1,6 @@
+{
+  "fill": "@color.accent",
+  "hover": "#ffedf2fa",
+  "radius": "@layout.radius",
+  "height": 34
+}

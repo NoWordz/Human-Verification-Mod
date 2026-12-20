@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"hv_instanceqa","version":"1.0.0","environment":"client","mixins":["hvqa.mixins.json"],"depends":{"minecraft":"26.3","humanverification":"*"}}

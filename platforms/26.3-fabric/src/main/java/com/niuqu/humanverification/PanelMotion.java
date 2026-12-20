@@ -4,8 +4,8 @@ import java.util.Arrays;
 
 /** Presentation only. Reversals start at the current interpolated value. */
 final class PanelMotion {
-    private final float[] from = new float[128], goal = new float[128];
-    private final long[] since = new long[128];
+    private final float[] from = new float[144], goal = new float[144];
+    private final long[] since = new long[144];
     long time;
     boolean enabled, held;
     int x, y;
@@ -36,7 +36,7 @@ final class PanelMotion {
         return x>=left && x<left+width && y>=top && y<top+height;
     }
 
-    // 0..47 hover, 48..95 press, 96..111 selection, 112+ status.
+    // 0..47 hover, 48..95 press, 96..120 selection (maze uses 25), 112+ status on other screens.
     float interaction(int id, boolean hot) {
         return .62f*tween(id,hot,145) + .38f*tween(id+48,hot && held,85);
     }

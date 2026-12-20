@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.niuqu.humanverification.HvShellTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-19T16:56:38.091Z" time="0.015">
+  <properties/>
+  <testcase name="disabledProtectionAndInvalidTimings()" classname="com.niuqu.humanverification.HvShellTest" time="0.002"/>
+  <testcase name="reducedAndInstant()" classname="com.niuqu.humanverification.HvShellTest" time="0.001"/>
+  <testcase name="reverseTwiceWithoutRestarting()" classname="com.niuqu.humanverification.HvShellTest" time="0.007"/>
+  <testcase name="sustainedOverrunsOnlyAndNoAutomaticRecovery()" classname="com.niuqu.humanverification.HvShellTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

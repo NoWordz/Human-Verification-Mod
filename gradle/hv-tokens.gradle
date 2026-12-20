@@ -1,0 +1,91 @@
+import groovy.json.JsonSlurper
+
+def design = file('../../design')
+def generated = layout.buildDirectory.dir('generated/hv')
+def generate = tasks.register('generateHvTokens') {
+    inputs.dir(design)
+    outputs.dir(generated)
+    doLast {
+        def json = new JsonSlurper()
+        def schema = json.parse(new File(design, 'schema.json'))
+        def values = [:]
+        new File(design,'tokens').eachFileMatch(~/.*[.]json/) { f ->
+            def family = f.name - '.json'
+            json.parse(f).each { k,v -> values[family+'.'+k] = v }
+        }
+        if (values.keySet() != schema.keySet()) throw new GradleException("Unexpected or missing tokens: "+
+            (values.keySet()-schema.keySet())+' '+(schema.keySet()-values.keySet()))
+        def javaLines = [], css = [], glsl = []
+        schema.each { key, rule ->
+            if (!(key ==~ /[a-z]+[.][a-z]+(_[a-z]+)*/)) throw new GradleException("Bad token name: $key")
+            def id = key.replace('.','_').toUpperCase(Locale.ROOT)
+            def kind = rule instanceof List ? rule[0] : rule
+            def v = values[key]
+            def seen = [key] as Set
+            while (v instanceof String && v.startsWith('@')) {
+                def ref = v.substring(1)
+                if (!seen.add(ref) || rule != schema[ref]) throw new GradleException("Bad alias: $key -> $ref")
+                v = values[ref]
+            }
+            def jt = kind, jv = v, cv = v, gv = v
+            if (kind == 'color' && v instanceof String && v ==~ /#[0-9a-fA-F]{8}/) {
+                jt = 'int'
+                jv = '0x'+v.substring(1)
+                cv = '#'+v.substring(3)+v.substring(1,3)
+                gv = '0x'+v.substring(1)+'u'
+            } else if (kind == 'font' && v instanceof String && v ==~ /[A-Za-z][A-Za-z0-9 -]*/) {
+                jt = 'String'
+                jv = '"'+v+'"'
+                cv = v == 'system-ui' ? v : jv
+                gv = null // GLSL has no string type
+            } else if (kind in ['int','float'] && v instanceof Number && v >= rule[1] && v <= rule[2] && (kind != 'int' || v instanceof Integer)) {
+                if (kind == 'float') {
+                    gv = v.toFloat().toString()
+                    jv = gv+'f'
+                }
+            } else throw new GradleException("Invalid $key: $v")
+            values[key] = v
+            javaLines << "    static final $jt $id = $jv;"
+            css << '  --hv-'+key.replace('.','-').replace('_','-')+': '+cv+';'
+            if (gv != null) glsl << "#define HV_$id $gv"
+        }
+        if (values['motion.option_step']*9 + 380 > values['motion.option_duration'] || values['motion.delay']*5 + values['motion.step']*8 >= values['motion.duration'] || values['motion.reduced'] > values['motion.duration'] ||
+            values['blur.low_passes'] >= values['blur.passes'] || values['blur.low_strength'] >= values['blur.strength'] ||
+            values['blur.low_downsample'] < values['blur.downsample']) throw new GradleException('Invalid motion/quality order')
+        def write = { path, lines ->
+            def out = generated.get().file(path).asFile
+            out.parentFile.mkdirs()
+            out.setText(lines.join('\n')+'\n','UTF-8')
+        }
+        write('java/com/niuqu/humanverification/HvTokens.java', ['package com.niuqu.humanverification;', 'final class HvTokens {']+javaLines+['}'])
+        write('resources/assets/humanverification/hv-tokens.css', [':root {']+css+['}'])
+        write('resources/assets/humanverification/hv-tokens.glsl', glsl)
+    }
+}
+sourceSets.main.java.srcDir(generated.map { it.dir('java') })
+sourceSets.main.resources.srcDir(generated.map { it.dir('resources') })
+tasks.named('compileJava') { dependsOn(generate) }
+tasks.named('processResources') { dependsOn(generate) }
+
+// Report migration candidates without blocking pages still owned by the UI layer.
+def audit = tasks.register('auditHvTokens') {
+    dependsOn(generate)
+    def pages = sourceSets.main.java.matching { include '**/*Panel*.java', '**/HvShell.java', '**/Variant*.java' }
+    def report = layout.buildDirectory.file('reports/hv-token-audit.txt')
+    inputs.files(pages)
+    outputs.file(report)
+    doLast {
+        def hits = []
+        pages.each { src ->
+            src.eachLine('UTF-8') { line, number ->
+                def literals = line.findAll(/(?i)0x[0-9a-f]{6,8}\b|(?:ease|tween)\([^;()]*,\s*[0-9]+\)/)
+                if (literals) hits << "$src.name:$number " + literals.join(' ')
+            }
+        }
+        def out = report.get().asFile
+        out.parentFile.mkdirs()
+        out.setText(hits.sort().join('\n'),'UTF-8')
+        logger.lifecycle("HV: ${hits.size()} candidate lines in $out")
+    }
+}
+tasks.named('check') { dependsOn(audit) }

@@ -17,7 +17,7 @@
 编号|方式|操作|预期
 ---|---|---|---
 B01|构建|JDK 25 按实施方案构建 26.3-fabric，检查测试 XML 和产物|Gradle 构建成功，测试非零且无失败；shared 资源和 Fabric 层各打包一次，开发目标不分发
-B02|构建|解包核对 fabric.mod.json、Mixin、入口、语言文件|humanverification、client、MC =26.3、Java ≥25、Loader ≥0.19.5、API ≥0.166.2、AtomLib ≥0.10.0-hotfix；Mod Menu 非必需；入口与注入类存在
+B02|构建|解包核对 fabric.mod.json、Mixin、入口、语言文件|humanverification、client、MC =26.3、Java ≥25、Loader ≥0.19.5、API ≥0.166.2、AtomLib ≥0.8.3；Mod Menu 非必需；入口与注入类存在
 B03|实机|现有 Loader 0.19.5 + API 0.166.2+26.3 + AtomLib hotfix 启动，进档并打开控制台|无依赖拒绝、类缺失、Mixin 错误或重复加载
 B04|实机|在具备对应依赖的隔离启动组合复测构建版本 0.20.1 + 0.169.4+26.3|正常启动、进档、验证并退出；提高构建版本不推高运行下限
 B05|逻辑|用 Loader 依赖解析分别提供 0.19.4、API 0.166.1、缺 AtomLib，其余满足|各自拒绝不符合声明的组合，指出对应依赖

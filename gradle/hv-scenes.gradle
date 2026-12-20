@@ -1,0 +1,49 @@
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+import javax.imageio.ImageWriteParam
+
+// Keep lossless captures in the repository. Only encode once, at build time.
+def photoPath = 'assets/humanverification/photos'
+def source = file("../../shared/src/main/resources/$photoPath")
+def captures = fileTree(source) { include 'wild*.png' }
+def output = layout.buildDirectory.dir('generated/hv-scenes')
+def quality = 0.92f
+def encode = tasks.register('encodeHvScenes') {
+    inputs.files(captures).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.property('quality', quality)
+    outputs.dir(output)
+    doLast {
+        File dir = output.get().asFile
+        dir.mkdirs()
+        def writer = ImageIO.getImageWritersByFormatName('jpeg').next()
+        try {
+            def params = writer.defaultWriteParam
+            params.compressionMode = ImageWriteParam.MODE_EXPLICIT
+            params.compressionQuality = quality
+            captures.each { File png ->
+                def src = ImageIO.read(png)
+                def rgb = new BufferedImage(src.width, src.height, BufferedImage.TYPE_INT_RGB)
+                def graphics = rgb.createGraphics()
+                try { graphics.drawImage(src, 0, 0, null) } finally { graphics.dispose() }
+                new File(dir, png.name.replace('.png', '.jpg')).withOutputStream { stream ->
+                    try (def out = new javax.imageio.stream.MemoryCacheImageOutputStream(stream)) {
+                        writer.output = out
+                        writer.write(null, new javax.imageio.IIOImage(rgb, null, null), params)
+                    }
+                }
+            }
+        } finally { writer.dispose() }
+    }
+}
+
+processResources {
+    exclude "$photoPath/wild*.png"
+    from(encode) {
+        into photoPath
+        include captures.files.collect { it.name.replace('.png', '.jpg') }
+    }
+    filteringCharset = 'UTF-8'
+    filesMatching([photoPath + '/scenes.tsv', photoPath + '/splits.tsv']) {
+        filter { String line -> line.startsWith('wild') ? line.replace('.png', '.jpg') : line }
+    }
+}

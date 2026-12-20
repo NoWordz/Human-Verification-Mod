@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.niuqu.humanverification.ChallengeTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-19T16:56:38.010Z" time="0.077">
+  <properties/>
+  <testcase name="everyMazeHasAnInteriorDeadEnd()" classname="com.niuqu.humanverification.ChallengeTest" time="0.032"/>
+  <testcase name="everySlotOfTheLiveDrawIsAccountedFor()" classname="com.niuqu.humanverification.ChallengeTest" time="0.006"/>
+  <testcase name="repeatedAndCombinedDigitsDoNotCountAsTwo()" classname="com.niuqu.humanverification.ChallengeTest" time="0.002"/>
+  <testcase name="mixedServicesShareCadence()" classname="com.niuqu.humanverification.ChallengeTest" time="0.001"/>
+  <testcase name="labelLogoPaddingAndGapAreNotControls()" classname="com.niuqu.humanverification.ChallengeTest" time="0.007"/>
+  <testcase name="newVariantsKeepTheirExpectedAnswers()" classname="com.niuqu.humanverification.ChallengeTest" time="0.004"/>
+  <testcase name="minecraftMemePuzzlesKeepVariableAnswers()" classname="com.niuqu.humanverification.ChallengeTest" time="0.004"/>
+  <testcase name="serviceSplitPreservesLegacyServiceSelection()" classname="com.niuqu.humanverification.ChallengeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

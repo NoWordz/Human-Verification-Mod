@@ -1,0 +1,19 @@
+Wikimedia Commons — traffic signal photographs
+Original JPEGs, renamed only. Suggested display crops: (x, y, square side)
+in original pixels from the top left. Grid previews crop and scale the photos.
+
+0.jpg — Traffic lights.jpg, Warrington, 2005-03-11
+Velela (uploader), public domain (released by copyright holder).
+https://commons.wikimedia.org/wiki/File:Traffic_lights.jpg
+1660 x 1636; (100, 25, 1250)
+
+1.jpg — LED traffic light.jpg, Forest Hill, New South Wales, 2008-12-13
+Photo by Bidgee, via Wikimedia Commons, CC BY 3.0 Unported.
+https://commons.wikimedia.org/wiki/File:LED_traffic_light.jpg
+https://creativecommons.org/licenses/by/3.0/
+951 x 1500; (0, 176, 951)
+
+2.jpg — Feurouge.jpg, 2006-12-11
+Wazouille, public domain (released by copyright holder).
+https://commons.wikimedia.org/wiki/File:Feurouge.jpg
+849 x 1540; (0, 50, 849)

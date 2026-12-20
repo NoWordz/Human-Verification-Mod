@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.niuqu.humanverification.RetryGateTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-19T16:56:38.646Z" time="0.009">
+  <properties/>
+  <testcase name="zeroCooldownAllowsExactlyOneRetryEvenAtFullChance()" classname="com.niuqu.humanverification.RetryGateTest" time="0.003"/>
+  <testcase name="changingInputOrActionForfeitsRetry()" classname="com.niuqu.humanverification.RetryGateTest" time="0.0"/>
+  <testcase name="losingTargetInvalidatesEvenIfItReturns()" classname="com.niuqu.humanverification.RetryGateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

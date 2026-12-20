@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.niuqu.humanverification.HvFilterGlTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-19T16:56:40.274Z" time="1.31">
+  <properties/>
+  <testcase name="realShaderAndCache()" classname="com.niuqu.humanverification.HvFilterGlTest" time="1.301"/>
+  <system-out><![CDATA[NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2
+720p FULL dynamic CPU(us) 272/492/738 GPU(us) 60/61/61
+720p REDUCED dynamic CPU(us) 152/235/280 GPU(us) 22/23/23
+720p FULL cached CPU(us) 134/225/276 GPU(us) 12/12/12
+1080p FULL dynamic CPU(us) 146/241/312 GPU(us) 102/102/103
+1080p REDUCED dynamic CPU(us) 139/224/316 GPU(us) 37/38/38
+1080p FULL cached CPU(us) 132/218/249 GPU(us) 22/22/22
+1440p FULL dynamic CPU(us) 171/262/402 GPU(us) 168/169/170
+1440p REDUCED dynamic CPU(us) 136/191/259 GPU(us) 58/58/59
+1440p FULL cached CPU(us) 132/206/251 GPU(us) 36/37/37
+2160p FULL dynamic CPU(us) 209/262/301 GPU(us) 353/356/358
+2160p REDUCED dynamic CPU(us) 149/239/268 GPU(us) 120/120/121
+2160p FULL cached CPU(us) 138/250/303 GPU(us) 78/78/78
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

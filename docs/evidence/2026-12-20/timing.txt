@@ -1,0 +1,1 @@
+frame_ns=runTick tail to tail; no CPU submission or GPU timestamps

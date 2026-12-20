@@ -10,7 +10,7 @@
 
 | 次序 | 落点 | 交付与验证 |
 |---|---|---|
-| 1 宿主 | platforms/26.3-fabric、layers/loader/fabric 的 HumanVerificationClient | 沿用 main、versions 矩阵、gradle/layers.gradle 和目标内 wrapper。JDK 25、AtomLib 0.10.0-hotfix；先核对正式版宿主接口，实测首帧、缩放、重载和关闭。 |
+| 1 宿主 | platforms/26.3-fabric、layers/loader/fabric 的 HumanVerificationClient | 沿用 main、versions 矩阵、gradle/layers.gradle 和目标内 wrapper。JDK 25、AtomLib 0.11.2 构建、最低运行版本 0.8.3；先核对正式版宿主接口，实测首帧、缩放、重载和关闭。 |
 | 2 会话 | shared/src/main/java/com/niuqu/humanverification 下的 session、policy、challenge 和对应 src/test | 纯 Java 保管动作类别、进度和判题结果，平台层持有世界对象及一次性恢复请求。用可控时钟和随机序列先写通过、取消、换题、过期、受伤和重入用例。 |
 | 3 进档 | 平台端 Screen、进档适配、shared 题目资源 | 优先贯通 WorldOpenFlows.openWorld、勾选和追加静态题。用隔离存档检查双击、按钮、键盘和 Esc，不重复放行。 |
 | 4 验证系统 | shared 的判题器与清单、平台端绘制与输入 | 实现下文四品牌七服务，旋转题只用透明背景的物品图。对照 HTML 评审布局与交互，用正式素材另做实机验收。 |

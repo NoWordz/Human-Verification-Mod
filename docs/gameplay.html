@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人机验证 · 玩法试玩</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#d9e3f0 1px,transparent 1px) 0 0/20px 20px,#f2f6fb;color:#19283f;font:16px/1.5 'Segoe UI','Microsoft YaHei',sans-serif}
+main{max-width:1160px;margin:auto;padding:32px 20px}
+header,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;color:#2165de;font-weight:700;letter-spacing:1px}
+h1{margin:10px 0 4px;font-size:clamp(26px,4vw,36px)}
+p{margin:0;color:#516480;font-size:14px}
+#samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(318px,100%),1fr));gap:20px 28px}
+h2{font-size:18px;color:#2165de;margin:20px 0 10px}
+article{background:white;border:1px solid #bbcadd;padding:9px;border-radius:9px;box-shadow:0 5px #dae3ef}
+h3{margin:0;background:#3778df;color:white;padding:10px 16px;font-size:24px;line-height:1.45}
+small{display:block;font-size:15px;font-weight:400}
+.board{background:#f4f7fc;height:193px;margin:7px 0;position:relative;display:flex;align-items:center;justify-content:space-around;user-select:none}
+button{font:inherit;color:inherit;border:0;border-radius:5px;background:transparent;padding:6px;cursor:pointer;position:relative;min-height:39px}
+button:hover:enabled,button[aria-pressed=true]{background:#deedff;color:#1758c4}
+button:focus-visible,.over,.source[aria-pressed=true]{outline:3px solid #2165de;outline-offset:1px}
+button:disabled{cursor:default}
+footer{border-top:1px solid #d9e2ef;padding-top:8px;font-size:14px;gap:4px}
+.primary{background:#2165de;color:white;margin-left:auto;min-width:80px;font-size:16px;padding:7px 14px}
+.primary:hover:enabled{background:#164fae;color:white}
+output{display:block;margin:10px 2px 0;font-size:14px;color:#516480;min-height:21px}
+.error{color:#aa361c}.passed output,.passed h2{color:#087554}.passed .primary{background:#087554}
+.grid{display:grid;grid-template-columns:repeat(3,26%);grid-template-rows:repeat(3,56px);gap:4px;place-content:center}
+.grid button{height:100%;background:#e5edf4;padding:3px}
+.grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #2165de}
+svg{display:block;width:100%;height:100%;pointer-events:none}
+[data-mark]:after{content:attr(data-mark);position:absolute;right:-4px;top:-4px;border:2px solid white;border-radius:50%;background:#2165de;color:white;font:bold 14px/22px Arial;width:22px}
+.pick button{position:absolute;transform:translate(-50%,-50%);width:19%;height:29%;font-size:24px;font-weight:600;border-radius:50%}
+.numbers button{font:bold 33px Arial}
+.source{width:30%;height:100px;touch-action:none;cursor:grab;z-index:1}
+.target{width:34%;height:109px}
+.wax .source{position:absolute;top:3px;height:66px;width:25%}
+.wax .target{align-self:flex-end;margin-bottom:9px;width:30%;height:105px}
+.waxed:after{content:'✦';position:absolute;right:4px;top:0;color:#ffb321;font-size:32px;text-shadow:0 0 3px white}
+.zone{width:42%;height:80%;border:2px dashed #cc8947;background:#ffefdc;margin-right:22%;display:flex;align-items:center;justify-content:start}
+.zone svg{width:50%;height:auto}
+.mob{pointer-events:none}
+.mob{position:absolute;left:59%;width:15%;padding:8px;background:#b7dec1;border:1px solid #418558;border-radius:6px;text-align:center;line-height:1.25;transition:left .32s}
+.away .mob{left:82%}.away .source{transform:translateX(50%)}
+#trap article{padding:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#trap .row{flex:1 1 290px;align-items:start;flex-direction:column}
+label{cursor:pointer;display:flex;align-items:center;gap:9px;padding:5px;font-weight:600}
+input{width:22px;height:22px;accent-color:#2165de;margin:0}
+label+label{font-size:14px;font-weight:400;color:#516480}label+label input{width:16px;height:16px}
+#trap output{margin:0;flex:1 1 230px}
+[hidden]{display:none!important}
+@media(max-width:390px){main{padding:18px 10px}footer{gap:0}.primary{min-width:65px}h3{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<g id="block" stroke="#674e42" stroke-width="1.6" stroke-linejoin="round"><path fill="currentColor" d="M0 0 43 -21 86 0V48L43 70 0 48Z"/><path fill="#fff" fill-opacity=".3" d="M0 0 43 -21 86 0 43 22Z"/><path fill="#000" fill-opacity=".14" d="M43 22 86 0V48L43 70Z"/><path d="M7 13v5m28 9v5M7 37v5m28 9v5m16 -29v5m27 -19v5m0 19v5M51 51v5" stroke-width="4"/></g>
+<g id="light"><rect x="-11" y="-21" width="22" height="42" rx="5" fill="#263e58"/><circle cy="-13" r="5" fill="#ff8568"/><circle r="5" fill="#ffdc82"/><circle cy="13" r="5" fill="#6dd5af"/></g>
+<g id="cookie" fill="#80492b"><circle r="39" fill="#efb564" stroke="#945932" stroke-width="3"/><circle cx="-19" cy="-12" r="6"/><circle cx="9" cy="-23" r="5"/><circle cx="22" cy="6" r="6"/><circle cx="-9" cy="21" r="5"/><circle r="5"/></g>
+<g id="house" stroke="#314968" stroke-width="2.5" fill="none"><path d="M-22 12V-4L0 -18 22 -4V12H-22M-6 12V0H6V12"/></g>
+<path id="tree" d="M0 18V6M-16 6 0 -19 16 6Z" stroke="#314968" stroke-width="2.5" fill="none"/>
+<g id="bin" stroke="#314968" stroke-width="3" fill="#deedff"><path d="M-30 -12h60l-6 65h-48Z"/><path d="M-12 2l2 37m22 -37 -2 37M-30 -19l64 -29m-43 18 -4 -8 20 -9 4 8"/></g>
+<g id="comb" fill="#ffc85d" stroke="#a76a18" stroke-width="2"><path id="cell" d="M-11 -26l11 6v13l-11 6-11-6v-13Z"/><use href="#cell" x="22"/><use href="#cell" x="11" y="19"/></g>
+<g id="cat" stroke="#314968" stroke-width="2.5"><path fill="#ffcb81" d="M-27 10v-41l15 13h23l15-13v41q-26 27-53 0Z"/><path d="M-12 -6v5m23 -5v5m-15 7h7"/></g>
+<g id="door"><rect width="54" height="114" fill="#af805a"/><circle cx="10" cy="59" r="4" fill="#ffeac2"/></g>
+</defs></svg>
+<main><header>HV　/　HUMAN VERIFICATION <span id="score"></span></header>
+<h1>玩家会怎么解这道题？</h1><p>任挑一题开始。物品可以拖动，也可以先点物品，再点目标。</p>
+<div id="samples"></div>
+<section id="trap"><h2>07　Troll　/　谁在验证谁？</h2>
+<article><div class="row"><label><input type="checkbox" id="human"><span>请确认您是人类</span></label>
+<label><input type="checkbox" id="bot">申请方：自动脚本</label></div>
+<output>已完成 0 / 2</output><button id="cancel">取消</button><button class="primary" hidden>要求对方完成人机验证</button></article>
+<output>仅模拟验证，可随时取消，不会中断游戏。</output></section></main>
+<script>
+const samples = document.querySelector('#samples')
+const picture = (id, box='-42 -42 84 84') =>
+  `<svg aria-hidden="true" viewBox="${box}"><use href="#${id}"/></svg>`
+function progress() {
+  document.querySelector('#score').textContent = '已通过　' + document.querySelectorAll('.passed').length + ' / 7'
+}
+function sample(name, prompt, title, layout, hint, setup) {
+  const section = document.createElement('section')
+  samples.append(section)
+  section.innerHTML = `<h2>0${samples.children.length}　${name}</h2><article>
+    <h3><small>${prompt}</small>${title}</h3><div class="board ${layout}"></div>
+    <footer><button class="reset">${layout==='privacy'?'恢复默认':'重置'}</button><span></span><button class="primary">验证</button></footer>
+    </article><output></output>`
+  const find = selector => section.querySelector(selector)
+  const board = find('.board'), submit = find('.primary'), message = find('output')
+  function say(text=hint, error=false) {
+    message.textContent = text
+    message.classList.toggle('error', error)
+  }
+  function start() {
+    section.classList.remove('passed')
+    board.classList.remove('away')
+    board.replaceChildren()
+    find('.undo')?.remove()
+    submit.textContent = '验证'
+    say()
+    progress()
+    const check = setup(board, say, find('footer'), find('footer span'))
+    submit.onclick = () => {
+      const error = check()
+      if (error) return say(error, true)
+      section.classList.add('passed')
+      board.querySelectorAll('button').forEach(b => b.disabled=true)
+      find('.undo')?.remove()
+      say('✓ 验证通过　' + find('footer span').textContent)
+      submit.textContent = '再玩一次'
+      submit.onclick = start
+      progress()
+    }
+  }
+  find('.reset').onclick = start
+  start()
+}
+sample('经典验证','请选择所有包含以下物体的图片','交通信号灯','grid','再次点击已选图片可取消。', (board,say,bar,count) => {
+  const lights = [0,5,7]
+  const chosen = new Set()
+  count.textContent = '已选 0 张'
+  for (let i=0;i<9;i++) {
+    const id = lights.includes(i)?'light':i%2?'house':'tree'
+    const b = document.createElement('button')
+    b.innerHTML = picture(id,'-26 -24 52 48')
+    b.setAttribute('aria-label', (i+1)+' '+({light:'交通信号灯',house:'房屋',tree:'树木'})[id])
+    b.ariaPressed = 'false'
+    b.onclick = () => {
+      if (chosen.delete(i)) delete b.dataset.mark
+      else {chosen.add(i); b.dataset.mark='✓'}
+      b.ariaPressed = String(chosen.has(i))
+      count.textContent = '已选 '+chosen.size+' 张'
+      say()
+    }
+    board.append(b)
+  }
+  return () => [...chosen].some(i=>!lights.includes(i))?'选中了其他物体，请取消多选的格子。':chosen.size!==3?'还有信号灯没选中。':''
+})
+function sequence(answer, words) {
+  return (board,say,bar,count) => {
+    const order = []
+    const undo = document.createElement('button')
+    undo.className='undo'
+    undo.textContent='撤回'
+    bar.prepend(undo)
+    function update() {
+      undo.disabled = !order.length
+      count.textContent = order.length+' / '+answer.length
+      say()
+    }
+    undo.onclick = () => {
+      const last = order.pop()
+      delete last.dataset.mark
+      last.ariaPressed='false'
+      update()
+    }
+    words.forEach((word,i) => {
+      const b = document.createElement('button')
+      b.textContent = word
+      b.style.left = [24,53,81,15,41,73][i]+'%'
+      b.style.top = [28,39,23,71,79,68][i]+'%'
+      b.ariaPressed='false'
+      b.onclick = () => {
+        if(order.includes(b) || order.length===answer.length) return say('需要改选？请先撤回。',true)
+        b.dataset.mark = order.push(b)
+        b.ariaPressed='true'
+        update()
+      }
+      board.append(b)
+    })
+    update()
+    return () => order.length<answer.length?'还没有选完。':order.some((b,i)=>b.textContent!==answer[i])?'内容或顺序不对，可以撤回修改。':''
+  }
+}
+sample('顺序点选','请依次点击','云 → 雨 → 晴','pick','按顺序点选，选错可撤回。',sequence('云雨晴',[...'雨雪睛风晴云']))
+
+function move(item,icon,targets,apply) {
+  return (board,say,bar,count) => {
+    count.textContent=''
+    const source = document.createElement('button')
+    source.className='source'
+    source.ariaLabel=item
+    source.innerHTML=picture(icon,icon==='comb'?'-30 -30 60 60':'-42 -42 84 84')
+    board.append(source)
+    let result, drag, moved=false
+    function arm(value) {
+      source.ariaPressed=String(value)
+      say(value?'已选中'+item+'，请点目标。':undefined)
+    }
+    arm(false)
+    function drop(target) {
+      if(!target) return say(result?'未改变原选择：'+result.message:'没有放到目标上，请重试。',true)
+      arm(false)
+      result=apply(board,target,source)
+      count.textContent=result.label
+      say(result.message)
+    }
+    for(const [label,html,style=''] of targets) {
+      const target=document.createElement('button')
+      target.className='target '+style
+      target.ariaLabel=label
+      target.innerHTML=html
+      target.onclick=()=>source.ariaPressed==='true'?drop(target):say('请先拿起'+item+'。')
+      board.append(target)
+    }
+    source.onclick=e=>{if(!e.detail || !moved) arm(source.ariaPressed!=='true')}
+    source.onpointerdown=e=>{
+      if(e.button!==0 || !e.isPrimary) return
+      moved=false
+      drag=e
+      source.setPointerCapture(e.pointerId)
+    }
+    function targetAt(e) {
+      return document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.parentNode===board && el.classList.contains('target'))
+    }
+    source.onpointermove=e=>{
+      if(drag?.pointerId!==e.pointerId) return
+      const x=e.clientX-drag.clientX,y=e.clientY-drag.clientY
+      if(!moved && Math.hypot(x,y)<5) return
+      moved=true
+      source.style.translate=x+'px '+y+'px'
+      board.querySelector('.over')?.classList.remove('over')
+      targetAt(e)?.classList.add('over')
+    }
+    source.onlostpointercapture=source.onpointercancel=source.onpointerup=e=>{
+      if(drag?.pointerId!==e.pointerId) return
+      drag=null
+      source.style.translate=''
+      board.querySelector('.over')?.classList.remove('over')
+      if(moved && e.type==='pointerup') drop(targetAt(e))
+    }
+    return ()=>result?result.error:'还没有放置'+item+'。'
+  }
+}
+sample('Cookie 偏好','请处理您的隐私偏好','拒绝所有 Cookie','privacy','拖动曲奇，处理本次请求。',
+  move('曲奇','cookie',[['垃圾桶',picture('bin','-58 -58 116 116')]],(board,target,source)=>{
+    source.style.visibility='hidden'
+    target.disabled=true
+    return {label:'已拒绝',message:'曲奇已丢弃，请验证。'}
+  }))
+sample('数字点选','请依次点击两个独立的数字','6 → 7','pick numbers','每组数字算一个目标。',sequence('67',['76','67','7','6','17','9']))
+const blocks=['铜块','斑驳的铜块','氧化的铜块'].map((name,i)=>[
+  name,'<svg viewBox="-3 -25 92 100" aria-hidden="true" style="color:'+['#dc885f','#bd9075','#55b6a0'][i]+'"><use href="#block"/>'+
+  (i===1?'<path fill="#4fa991" d="M9 18h11v10h9v13H9zM59 13h15v16H59z"/>':'')+'</svg>'
+])
+sample('铜方块','请为下列方块涂蜡','氧化的铜块','wax','将蜜脾拖到方块上。',move('蜜脾','comb',blocks,(board,target)=>{
+  board.querySelector('.waxed')?.classList.remove('waxed')
+  target.classList.add('waxed')
+  return {label:'已涂蜡', message:'涂蜡的'+target.ariaLabel,error:target.ariaLabel!==blocks[2][0]?'氧化程度不对，请重新放置蜜脾。':''}
+}))
+sample('猫与苦力怕','请清空门前的警戒区','让苦力怕离开','yard','虚线框内是警戒区。',(board,...args)=>{
+  const check=move('猫','cat',[['门前警戒区',picture('door','0 0 54 114'),'zone']],(board,target,source)=>{
+    board.classList.add('away')
+    target.disabled=source.disabled=true
+    return {label:'警戒区已清空',message:'苦力怕已离开，请验证。'}
+  })(board,...args)
+  board.insertAdjacentHTML('beforeend','<span class="mob">苦<br>力<br>怕</span>')
+  return check
+})
+const trap=document.querySelector('#trap')
+const human=trap.querySelector('#human'), bot=trap.querySelector('#bot')
+const cancel=trap.querySelector('#cancel'), counter=trap.querySelector('.primary')
+const statusLine=trap.querySelector('output'), promptText=trap.querySelector('label span')
+let attempts=0
+function showAttempts(){
+  statusLine.textContent=attempts?'已完成 '+attempts+' / '+(attempts+1)+' → '+attempts+' / '+(attempts+2):'已完成 0 / 2'
+}
+human.onchange=()=>{
+  human.checked=false
+  attempts++
+  promptText.textContent='请再次确认'
+  showAttempts()
+}
+bot.onchange=()=>{
+  counter.hidden=!bot.checked
+  human.disabled=bot.checked
+  if(bot.checked) statusLine.textContent='申请方尚未完成人机验证。'
+  else showAttempts()
+}
+function finish(success){
+  trap.classList.toggle('passed',success)
+  trap.querySelector('.row').hidden=true
+  statusLine.textContent=success?'申请方未通过验证。您的验证已通过。':'本次验证已取消。'
+  counter.hidden=true
+  cancel.textContent=success?'再玩一次':'重新开始'
+  progress()
+}
+counter.onclick=()=>finish(true)
+cancel.onclick=()=>{
+  const row=trap.querySelector('.row')
+  if(!row.hidden) return finish(false)
+  row.hidden=human.disabled=human.checked=bot.checked=false
+  attempts=0
+  promptText.textContent='请确认您是人类'
+  cancel.textContent='取消'
+  trap.classList.remove('passed')
+  showAttempts()
+  progress()
+}
+</script></body></html>

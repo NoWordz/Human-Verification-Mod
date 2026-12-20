@@ -9,7 +9,7 @@ final class Policy {
     int[] low={1,2,1,1,1,1}, high={3,4,2,3,1,3};
     // Keep the legacy ten settings intact when loading older configs and presets.
     int realPercent=50;
-    boolean systemFont;
+    boolean systemFont, performanceGuard=true;
     transient long cooldown, protection;
     transient int pending;
     transient long[] last=new long[10], gap=new long[10];
@@ -33,7 +33,7 @@ final class Policy {
     }
     void success(long now){pending=0;cooldown=now+settings[1]*60000L;Arrays.fill(streak,0);Arrays.fill(last,0);}
     int rounds(int kind,RandomGenerator rng){return rng.nextInt(low[kind],high[kind]+1);}
-    static final int[] limit={100,1440,3600,100,100,3600,200,10,100,1};
+    static final int[] limit={100,1440,3600,100,100,3600,200,10,100,2};
     static void check(int[] v,int n,int max){
         if(v==null||v.length!=n||Arrays.stream(v).anyMatch(x->x<0||x>max))throw new IllegalArgumentException("Invalid policy array");
     }
@@ -49,7 +49,7 @@ final class Policy {
     void apply(Policy other){
         other.validate();
         realPercent=other.realPercent;
-        systemFont=other.systemFont;
+        systemFont=other.systemFont;performanceGuard=other.performanceGuard;
         if(other.settings[1]==0)cooldown=0;
         if(other.settings[2]==0)protection=0;
         chance=other.chance;enabled=other.enabled;extra=other.extra;weights=other.weights;

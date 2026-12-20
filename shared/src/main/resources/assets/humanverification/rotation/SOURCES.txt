@@ -1,7 +1,7 @@
 Rotation photographs / 旋转题实物照片
 
 The following photographs by Evan-Amos are public domain as stated on their
-Wikimedia Commons file pages. The bundled PNGs are the Wikimedia 500 px
+Wikimedia Commons file pages. The bundled PNGs are Wikimedia 500 px (Sixaxis: 250 px)
 transparent thumbnails, unchanged. No generative AI was used.
 下列实物照片由 Evan-Amos 拍摄，来源页声明为公有领域。直接使用维基共享资源
 提供的透明缩略图，未使用生成式 AI。正立校正角度只用于显示，不参与判题。
@@ -18,6 +18,36 @@ released into the public domain by the copyright holder. Display correction: -13
 https://commons.wikimedia.org/wiki/File:Xbox-360-S-Controller.png
 https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Xbox-360-S-Controller.png/500px-Xbox-360-S-Controller.png
 SHA-256 6721608191dfedf9b73c4f531d4430ff43cbcf0a2b461231362c2ea22461c4cd
+
+psx.png — Evan-Amos, PD-author. Display correction: -16 degrees.
+https://commons.wikimedia.org/wiki/File:PSX-Original-Controller.png
+https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/PSX-Original-Controller.png/500px-PSX-Original-Controller.png
+SHA-256 08653ed03ef0f2d93caff7e131cded967ec02133e6f14de7e7e7b67cf81a78d7
+
+dualshock.png — Evan-Amos, PD-author. Display correction: -15 degrees.
+https://commons.wikimedia.org/wiki/File:PSX-DualShock.png
+https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/PSX-DualShock.png/500px-PSX-DualShock.png
+SHA-256 1947b052625ae05cd818b0fde2305b0bbad79eef7506631c2cdff9c52283951a
+
+gba.png — Evan-Amos, PD-author. Display correction: -20 degrees.
+https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Milky-Blue-FL.png
+https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Nintendo-Game-Boy-Advance-Milky-Blue-FL.png/500px-Nintendo-Game-Boy-Advance-Milky-Blue-FL.png
+SHA-256 a228fe2ef8741293c1be4dcf49234aaba1fc12009f2a149cd27ab1caf50af991
+
+ds_blue.png — Evan-Amos, PD-author. Display correction: -11 degrees.
+https://commons.wikimedia.org/wiki/File:Nintendo-DS-Fat-Blue.png
+https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Nintendo-DS-Fat-Blue.png/500px-Nintendo-DS-Fat-Blue.png
+SHA-256 ca22b93321741c8a9153857e8ed32f39b3836621f29a4ccdb867bfc719157f8f
+
+ds_stylus.png — Evan-Amos, PD-author. Display correction: -31 degrees.
+https://commons.wikimedia.org/wiki/File:Nintendo-DS-Lite-w-stylus.png
+https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Nintendo-DS-Lite-w-stylus.png/500px-Nintendo-DS-Lite-w-stylus.png
+SHA-256 121d18c7130d2f9e6e6a71a4ddb5e0772bb73dbcdee2e37a25de7c926c58cbf1
+
+sixaxis.png — Evan-Amos, PD-author. Display correction: -15 degrees.
+https://commons.wikimedia.org/wiki/File:PlayStation3-Sixaxis.png
+https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/PlayStation3-Sixaxis.png/250px-PlayStation3-Sixaxis.png
+SHA-256 9c0f6cf2fca617ccdf7a167fc907d004780c374efe9aac7c202e76d90f87b28f
 
 This dedication covers photographs only. Minecraft item textures are read from
 the active client resource packs at runtime and are not redistributed here.

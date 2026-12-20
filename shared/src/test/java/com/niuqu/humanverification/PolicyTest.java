@@ -113,7 +113,7 @@ class PolicyTest {
                 boolean hit=i>=9-d.maxMatches(t);
                 cells[i]=d.draw(rng,t,hit,cells);
                 assertEquals(hit,SceneDeck.matches(cells[i],t));
-                if(!hit&&(t==11||t==14))assertFalse(java.util.Set.of("wild4_16.png","wild4_17.png").contains(SceneDeck.scene(cells[i]).file()));
+                if(!hit&&(t==11||t==14))assertFalse(java.util.Set.of("wild4_16.jpg","wild4_17.jpg").contains(SceneDeck.scene(cells[i]).file()));
 
             }
             assertEquals(9,java.util.Arrays.stream(cells).mapToObj(i->SceneDeck.scene(i).site()).distinct().count());

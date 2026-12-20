@@ -1,0 +1,9 @@
+{
+  "family": "Noto Sans",
+  "fallback": "system-ui",
+  "size": 16,
+  "weight": 400,
+  "line": 22,
+  "tracking": 0,
+  "baseline": 16
+}

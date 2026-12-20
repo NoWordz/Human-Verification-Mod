@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 1300" width="1200" height="1300" role="img" aria-labelledby="title desc">
+<title id="title">人机验证 · 第一阶段玩法草图</title>
+<desc id="desc">六张验证窗展示九宫格、顺序点选、曲奇、数字、铜和猫。底部为整蛊反制分镜。虚线是设计批注。</desc>
+<style>text{font:16px 'Microsoft YaHei',sans-serif;fill:#19283f}.h{font-size:25px;font-weight:bold}.k{font-weight:bold;font-size:18px}.s{font-size:14px;fill:#516480}.b{fill:#2165de}.w{fill:white}.n{font:bold 36px Arial}.line{stroke:#314968;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}.flow{fill:none;stroke:#2165de;stroke-width:2.5;stroke-dasharray:6 6;marker-end:url(#arrow)}</style>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9e3f0"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#2165de"/></marker>
+<g id="frame"><rect y="5" width="352" height="334" rx="8" fill="#dae3ef"/><rect width="352" height="334" rx="8" fill="white" stroke="#bbcadd"/><path fill="#3778df" d="M9 9h334v76H9z"/><path fill="#f4f7fc" d="M9 92h334v178H9z"/><path stroke="#d9e2ef" d="M0 278H352"/><rect x="242" y="287" width="96" height="38" rx="4" fill="#2165de"/><text x="290" y="312" text-anchor="middle" class="w">验证</text></g>
+<g id="pointer" stroke="#fff" stroke-width="2" fill="#19283f"><path d="M0 0 3 29 10 22 16 34 22 31 16 19 26 18Z"/></g>
+<g id="tag"><circle r="13" fill="#2165de" stroke="white" stroke-width="2"/></g>
+<g id="block" stroke="#674e42" stroke-width="1.6" stroke-linejoin="round"><path fill="currentColor" d="M0 0 43 -21 86 0V48L43 70 0 48Z"/><path fill="#fff" fill-opacity=".3" d="M0 0 43 -21 86 0 43 22Z"/><path fill="#000" fill-opacity=".14" d="M43 22 86 0V48L43 70Z"/><path d="M7 13v5m28 9v5M7 37v5m28 9v5m16 -29v5m27 -19v5m0 19v5M51 51v5" stroke-width="4"/></g>
+<g id="light"><rect x="-11" y="-21" width="22" height="42" rx="5" fill="#263e58"/><circle cy="-13" r="5" fill="#ff8568"/><circle r="5" fill="#ffdc82"/><circle cy="13" r="5" fill="#6dd5af"/></g>
+<g id="cookie" fill="#80492b"><circle r="39" fill="#efb564" stroke="#945932" stroke-width="3"/><circle cx="-19" cy="-12" r="6"/><circle cx="9" cy="-23" r="5"/><circle cx="22" cy="6" r="6"/><circle cx="-9" cy="21" r="5"/><circle r="5"/></g>
+</defs>
+<rect width="1200" height="1300" fill="#f2f6fb"/><rect width="1200" height="1300" fill="url(#dots)"/>
+<text x="44" y="47" class="k b">HV　 /　 HUMAN VERIFICATION</text><text x="42" y="94" style="font-size:36px;font-weight:bold">玩家会怎么解这道题？</text><text x="1156" y="52" text-anchor="end" class="k">阶段 01　 /　趣味性与玩家体验</text><text x="1156" y="90" text-anchor="end" class="s">讨论稿　·　图形代指素材，虚线表示操作轨迹</text>
+
+<g transform="translate(44 160)">
+<text y="-16" class="k b">01　经典验证</text><use xlink:href="#frame"/><text x="25" y="36" class="w">请选择所有包含以下物体的图片</text><text x="24" y="69" class="h w">交通信号灯</text>
+<g transform="translate(97 125)"><rect x="-37" y="-26" width="74" height="52" fill="#d9ebff" stroke="#2165de" stroke-width="2"/><use xlink:href="#light"/><use xlink:href="#tag" x="-26" y="-14"/><path stroke="white" stroke-width="2.5" fill="none" d="M-32 -14l5 5 8 -10"/></g>
+<g transform="translate(176 125)"><rect x="-37" y="-26" width="74" height="52" fill="#e5edf4"/><path class="line" d="M-22 12V-4L0 -18 22 -4V12H-22M-6 12V0H6V12"/></g>
+<g transform="translate(255 125)"><rect x="-37" y="-26" width="74" height="52" fill="#e5edf4"/><path class="line" d="M0 18V6M-16 6 0 -19 16 6Z"/></g>
+<g transform="translate(97 181)"><rect x="-37" y="-26" width="74" height="52" fill="#e5edf4"/><path class="line" d="M-22 12V-4L0 -18 22 -4V12H-22M-6 12V0H6V12"/></g>
+<g transform="translate(176 181)"><rect x="-37" y="-26" width="74" height="52" fill="#e5edf4"/><path class="line" d="M0 18V6M-16 6 0 -19 16 6Z"/></g>
+<g transform="translate(255 181)"><rect x="-37" y="-26" width="74" height="52" fill="#d9ebff" stroke="#2165de" stroke-width="2"/><use xlink:href="#light"/><use xlink:href="#tag" x="-26" y="-14"/><path stroke="white" stroke-width="2.5" fill="none" d="M-32 -14l5 5 8 -10"/></g>
+<g transform="translate(97 237)"><rect x="-37" y="-26" width="74" height="52" fill="#e5edf4"/><path class="line" d="M0 18V6M-16 6 0 -19 16 6Z"/></g>
+<g transform="translate(176 237)"><rect x="-37" y="-26" width="74" height="52" fill="#e5edf4"/><use xlink:href="#light"/></g>
+<g transform="translate(255 237)"><rect x="-37" y="-26" width="74" height="52" fill="#e5edf4"/><path class="line" d="M0 18V6M-16 6 0 -19 16 6Z"/></g><use xlink:href="#pointer" x="188" y="239"/>
+<text x="19" y="312" class="s">已选 2 张</text><text y="368">还差下排中间一张。再点已选格可取消。</text></g>
+
+<g transform="translate(424 160)">
+<text y="-16" class="k b">02　顺序点选</text><use xlink:href="#frame"/><text x="25" y="36" class="w">请依次点击</text><text x="24" y="69" class="h w">云  →  雨  →  晴</text>
+<circle cx="245" cy="211" r="32" fill="#dcedff"/><circle cx="90" cy="145" r="32" fill="#dcedff"/>
+<g text-anchor="middle" style="font-size:25px;font-weight:bold"><text x="245" y="220">云</text><text x="90" y="154">雨</text><text x="145" y="239">晴</text><text x="276" y="153">睛</text><text x="185" y="156">雪</text><text x="54" y="217">风</text></g>
+<use xlink:href="#tag" x="269" y="188"/><use xlink:href="#tag" x="114" y="122"/><text class="w" x="264" y="194">1</text><text class="w" x="109" y="128">2</text><use xlink:href="#pointer" x="157" y="235"/>
+<text x="19" y="312" class="s">撤回　　　 重置　　　 2 / 3</text><text y="368">点错“睛”时，撤回一步就能改选“晴”。</text></g>
+
+<g transform="translate(804 160)">
+<text y="-16" class="k b">03　Cookie 偏好</text><use xlink:href="#frame"/><text x="25" y="36" class="w">请处理您的隐私偏好</text><text x="24" y="69" class="h w">拒绝所有 Cookie</text>
+<use xlink:href="#cookie" x="75" y="197" opacity=".24"/><path class="flow" d="M75 197Q137 91 261 161"/><use xlink:href="#cookie" x="147" y="147"/><use xlink:href="#pointer" x="160" y="161"/>
+<g class="line"><path fill="#deedff" d="M242 175h60l-6 65h-48Z"/><path d="M260 189l2 37m22 -37 -2 37M242 168l64 -29m-43 18 -4 -8 20 -9 4 8"/></g>
+<text x="19" y="312" class="s">恢复默认</text><text y="368">把曲奇拖进垃圾桶，状态改为“已拒绝”。</text></g>
+
+<g transform="translate(44 600)">
+<text y="-16" class="k b">04　数字点选</text><use xlink:href="#frame"/><text x="25" y="36" class="w">请依次点击两个独立的数字</text><text x="24" y="69" class="h w">6  →  7</text>
+<circle cx="89" cy="205" r="33" fill="#deedff"/><use xlink:href="#tag" x="115" y="182"/><text x="110" y="188" class="w">1</text>
+<text x="78" y="145" class="n">76</text><text x="79" y="218" class="n">6</text><text x="160" y="181" class="n">67</text><text x="246" y="151" class="n">7</text><text x="256" y="232" class="n">9</text><text x="154" y="248" class="n">17</text><use xlink:href="#pointer" x="263" y="148"/>
+<text x="19" y="312" class="s">撤回　　　 重置　　　 1 / 2</text><text y="368">整块“67”只算一个目标，不能一键过关。</text></g>
+
+<g transform="translate(424 600)">
+<text y="-16" class="k b">05　铜方块</text><use xlink:href="#frame"/><text x="25" y="36" class="w">请为下列方块涂蜡</text><text x="24" y="69" class="h w">氧化的铜块</text>
+<use xlink:href="#block" x="30" y="171" color="#dc885f"/><use xlink:href="#block" x="133" y="171" color="#bd9075"/><use xlink:href="#block" x="236" y="171" color="#55b6a0"/><path fill="#4fa991" d="M142 189h11v10h9v13h-20zM192 184h15v16h-15z"/><path class="flow" d="M110 125Q224 98 275 154"/><g fill="#ffc85d" stroke="#a76a18" stroke-width="2"><path id="cell" d="M57 110l11 6v13l-11 6-11-6v-13Z"/><use xlink:href="#cell" x="22"/><use xlink:href="#cell" x="11" y="19"/></g><use xlink:href="#pointer" x="83" y="133"/>
+<text x="19" y="312" class="s">重置</text><text y="368">把蜜脾拖到最右侧，核对涂蜡后的全名。</text></g>
+
+<g transform="translate(804 600)">
+<text y="-16" class="k b">06　猫与苦力怕</text><use xlink:href="#frame"/><text x="25" y="36" class="w">请清空门前的警戒区</text><text x="24" y="69" class="h w">让苦力怕离开</text>
+<rect x="129" y="103" width="131" height="152" rx="6" fill="#ffefdc" stroke="#cc8947" stroke-dasharray="5 4"/><path fill="#af805a" d="M140 120h54v114h-54Z"/><circle cx="151" cy="179" r="4" fill="#ffeac2"/><g class="line"><path fill="#ffcb81" d="M33 177v-41l15 13h23l15 -13v41q-26 27-53 0Z"/><path d="M48 161v5m23 -5v5m-15 7h7"/></g><text x="51" y="218">猫</text><path class="flow" d="M93 172h37M249 172h70"/><use xlink:href="#pointer" x="72" y="178"/><rect x="198" y="140" width="47" height="68" rx="6" fill="#b7dec1" stroke="#418558"/><text x="222" y="164" text-anchor="middle">苦</text><text x="222" y="182" text-anchor="middle">力</text><text x="222" y="200" text-anchor="middle">怕</text>
+<text x="19" y="312" class="s">重置</text><text y="368">拖猫靠近门口，把苦力怕赶出虚线框。</text></g>
+<text x="44" y="1029" class="k b">07　Troll　 /　谁在验证谁？</text><text x="1156" y="1029" text-anchor="end" class="s">全程可取消　·　仅模拟验证，不中断游戏</text>
+<g transform="translate(44 1050)"><rect width="263" height="177" rx="8" fill="white" stroke="#b8c9df"/><text x="17" y="30" class="b">1　破绽</text><text x="47" y="75" class="k">请确认您是人类</text><text x="40" y="110" class="s">申请方：自动脚本</text><rect x="17" y="57" width="20" height="20" rx="3" fill="white" stroke="#64748b"/><rect x="18" y="98" width="13" height="13" fill="white" stroke="#8595a7"/><path stroke="#dbe4ee" d="M16 129H247"/><text x="17" y="157" class="s">申请方也有一个复选框。</text></g>
+<g transform="translate(327 1050)"><rect width="263" height="177" rx="8" fill="white" stroke="#b8c9df"/><text x="17" y="30" class="b">2　整蛊</text><text x="17" y="75" class="k">请再次确认</text><text x="17" y="110" class="s">已完成 1 / 2　→　1 / 3</text><path stroke="#dbe4ee" d="M16 129H247"/><text x="17" y="157" class="s">每次勾选，所需次数都增加。</text></g>
+<g transform="translate(610 1050)"><rect width="263" height="177" rx="8" fill="white" stroke="#b8c9df"/><text x="17" y="30" class="b">3　反制</text><text x="47" y="75" class="k">申请方：自动脚本</text><text x="17" y="110" class="s">要求对方完成人机验证</text><rect x="17" y="57" width="20" height="20" rx="3" fill="white" stroke="#64748b"/><path d="M20 66l5 6 10 -12" stroke="#2165de" stroke-width="3" fill="none"/><use xlink:href="#pointer" x="32" y="71"/><path stroke="#dbe4ee" d="M16 129H247"/><text x="17" y="157" class="s">勾选申请方，反向发起验证。</text></g>
+<g transform="translate(893 1050)"><rect width="263" height="177" rx="8" fill="white" stroke="#b8c9df"/><text x="17" y="30" class="b">4　结果</text><text x="17" y="75" class="k">申请方未通过验证</text><text x="17" y="110" class="s">您的验证已通过</text><path stroke="#dbe4ee" d="M16 129H247"/><text x="17" y="157" class="s">终止追加，返回游戏。</text></g>
+<text x="44" y="1271" class="s">01　趣味性与体验　　 →　　 02　视觉、交互与动效　　 →　　 03　性能　　 →　　 04　背景设定与身份信任中心</text></svg>

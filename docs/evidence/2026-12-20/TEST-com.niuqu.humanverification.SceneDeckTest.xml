@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.niuqu.humanverification.SceneDeckTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-19T16:56:38.908Z" time="0.311">
+  <properties/>
+  <testcase name="emptyGridsHaveNineDistinctNegativeSites()" classname="com.niuqu.humanverification.SceneDeckTest" time="0.045"/>
+  <testcase name="bothSourcesCycleSeparately()" classname="com.niuqu.humanverification.SceneDeckTest" time="0.018"/>
+  <testcase name="alternateSourcesDuringReplacement()" classname="com.niuqu.humanverification.SceneDeckTest" time="0.241"/>
+  <testcase name="signalDistractorsExcludeAnimals()" classname="com.niuqu.humanverification.SceneDeckTest" time="0.002"/>
+  <testcase name="naturalTargetsSupportBothModesAndFourReplacements()" classname="com.niuqu.humanverification.SceneDeckTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

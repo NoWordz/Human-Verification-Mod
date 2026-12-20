@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.niuqu.humanverification.TrustBookTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-19T16:56:39.222Z" time="0.057">
+  <properties/>
+  <testcase name="preserveUnreadableAndFutureFiles()" classname="com.niuqu.humanverification.TrustBookTest" time="0.025"/>
+  <testcase name="snapshotIsSeparateAndClearSurvivesReload()" classname="com.niuqu.humanverification.TrustBookTest" time="0.016"/>
+  <testcase name="distinguishBranchesAndBrands()" classname="com.niuqu.humanverification.TrustBookTest" time="0.007"/>
+  <testcase name="achievementClaimsAreOnceOnlyAndPersistAcrossReload()" classname="com.niuqu.humanverification.TrustBookTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

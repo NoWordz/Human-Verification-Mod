@@ -19,7 +19,9 @@ public final class VerificationScreen extends Screen {
  static final Policy p=data.config;
  final long opened=now();boolean missed,ended;
  void answer(boolean ok){if(action<0)return;data.record(3,1);if(!ok){missed=true;data.record(4,1);}}
- void end(int reason){if(action<0||ended)return;ended=true;data.record(0,1);data.record(2,now()-opened);if(reason==1&&!missed)data.record(1,1);if(reason>=5)data.record(reason,1);data.save();}
+ void end(int reason){if(action<0||ended)return;ended=true;
+    TrustPanel.record(panel.kind,reason,missed,now()-opened,panel.mail.appealed());
+    data.record(0,1);data.record(2,now()-opened);if(reason==1&&!missed)data.record(1,1);if(reason>=5)data.record(reason,1);data.save();}
  static final Random rng=new Random();
  static int bypass=-1;
  static BlockPos lastBlock;
@@ -69,7 +71,7 @@ public final class VerificationScreen extends Screen {
     if(service<0)return false;
     if(a==7)suspended=parent;
     try{
-        var screen=new VerificationScreen(parent,a,service,resume);
+        var screen=new VerificationScreen(parent,a,data.draws.draw(service,rng),resume);
         screen.original=target;
         m.gui.setScreen(screen);
     }finally{suspended=null;}
@@ -112,7 +114,7 @@ public final class VerificationScreen extends Screen {
  VerificationScreen(Screen from,int a,int kind,Runnable run){
     super(Component.translatable("screen.humanverification.title"));parent=from;action=a;resume=run;
     world=minecraft.level;owner=minecraft.player;damage=owner==null?0:minecraft.player.hurtTime;
-    panel.start(kind);
+    panel.start(kind);panel.shell.open(now());
  }
  @Override public boolean isPauseScreen(){return minecraft.getSingleplayerServer()!=null&&!minecraft.getSingleplayerServer().isPublished();}
  @Override public void tick(){
@@ -120,9 +122,15 @@ public final class VerificationScreen extends Screen {
     if(action==7&&parent instanceof AbstractContainerScreen<?> c&&c.getMenu()!=minecraft.player.containerMenu){minecraft.gui.setScreen(null);return;}
     if(owner!=null&&!isPauseScreen()&&minecraft.player.hurtTime>damage){end(6);if(action>=0)p.protection=now()+p.settings[2]*1000L;restore();return;}
     if(owner!=null)damage=minecraft.player.hurtTime;
-    panel.update();
+    if(closing){
+        if(panel.shell.frame(now(),panel.mode()).closed()){
+            if(passed)complete();else{end(5);if(action>=4)p.pending|=1<<action;restore();}
+        }
+    }else panel.update();
  }
- void finish(){
+ boolean closing,passed;
+ void finish(){closing=passed=true;panel.shell.close(now());}
+ private void complete(){
     if(minecraft.gui.screen()!=this)return;
     end(1);if(action>=0)p.success(now());
     restore();
@@ -132,28 +140,31 @@ public final class VerificationScreen extends Screen {
     }
  }
  @Override public void onClose(){
-    if(ended||panel.back()||action>=0&&panel.phase==3)return;
-    end(5);if(action>=4)p.pending|=1<<action;restore();
+    if(ended||passed||action>=0&&panel.phase==3)return;
+    if(closing){closing=false;panel.shell.open(now());return;}
+    if(panel.back())return;
+    closing=true;panel.shell.close(now());
  }
  @Override public void removed(){
     resetMining();end(0);panel.close();
     if(!restoring&&action==7&&parent instanceof AbstractContainerScreen<?> c&&owner!=null&&owner==minecraft.player&&c.getMenu()==minecraft.player.containerMenu)c.removed();
  }
- // The in-world panel supplies its own dimmer. Keep the menu panorama blur.
+
  @Override protected void extractBlurredBackground(net.minecraft.client.gui.GuiGraphicsExtractor graphics){
-    if(minecraft.level==null)super.extractBlurredBackground(graphics);
+    // The same backdrop pipeline is used in menus and worlds.
  }
  public void draw(){var mouse=minecraft.mouseHandler;var window=minecraft.getWindow();
     panel.draw(width,height,mouse.getScaledXPos(window),mouse.getScaledYPos(window),mouse.isLeftPressed());}
- @Override public boolean mouseClicked(MouseButtonEvent e,boolean twice){if(e.button()==InputConstants.MOUSE_BUTTON_LEFT)panel.click(e.x(),e.y());return true;}
- @Override public boolean mouseDragged(MouseButtonEvent e,double dx,double dy){panel.drag(e.x(),false);return true;}
- @Override public boolean mouseReleased(MouseButtonEvent e){panel.drag(e.x(),true);return true;}
- @Override public boolean mouseScrolled(double x,double y,double dx,double dy){panel.turn(dy>0?-1:1);return true;}
+ @Override public boolean mouseClicked(MouseButtonEvent e,boolean twice){if(!closing&&e.button()==InputConstants.MOUSE_BUTTON_LEFT)panel.click(e.x(),e.y());return true;}
+ @Override public boolean mouseDragged(MouseButtonEvent e,double dx,double dy){if(!closing&&e.button()==InputConstants.MOUSE_BUTTON_LEFT)panel.drag(e.x(),e.y(),false);return true;}
+ @Override public boolean mouseReleased(MouseButtonEvent e){if(!closing&&e.button()==InputConstants.MOUSE_BUTTON_LEFT)panel.drag(e.x(),e.y(),true);return true;}
+ @Override public boolean mouseScrolled(double x,double y,double dx,double dy){if(!closing)panel.turn(dy>0?-1:1);return true;}
  @Override public boolean charTyped(CharacterEvent e){
     if(!panel.editingNumber())return super.charTyped(e);
     panel.typeDigit(e.codepoint());return true;
  }
  @Override public boolean keyPressed(KeyEvent e){
+    if(closing&&e.key()!=InputConstants.KEY_ESCAPE)return true;
     if(panel.editingNumber()){
         if(e.key()==InputConstants.KEY_ESCAPE)panel.finishNumber(false);
         else switch(e.shortcutKey()){
