@@ -58,23 +58,35 @@ final class PageMotion {
     HvShell.Frame frame;
     boolean inside;
     private boolean layer;
-    private record Shift(Hit area,int offset){}
+    private record Shift(Hit area,float dy,float zoom){
+        int inverse(int value,float center,float offset){return (int)Math.floor(center+(value+.5f-center-offset)/zoom);}
+        int x(int x){return inverse(x,area.x()+area.w()/2f,0);}
+        int y(int y){return inverse(y,area.y()+area.h()/2f,dy);}
+    }
     private final java.util.ArrayList<Shift> shifts=new java.util.ArrayList<>();
-    private int pointerY;
-    // Resolve against the last painted frame, including gaps above displaced rows.
-    int hitY(int x,int y){
+    private int pointerX,pointerY;
+    // Invert the last painted local transform, topmost control first.
+    private int resolve(int x,int y,boolean vertical){
         boolean vacated=false;
-        for(var shift:shifts){
-            if(shift.area.has(x,y-shift.offset))return y-shift.offset;
+        for(int i=shifts.size()-1;i>=0;i--){
+            var shift=shifts.get(i);
+            int sx=shift.x(x),sy=shift.y(y);
+            if(shift.area.has(sx,sy))return vertical?sy:sx;
             vacated|=shift.area.has(x,y);
         }
-        return vacated?-1:y;
+        return vacated?-1:vertical?y:x;
     }
+    int hitY(int x,int y){return resolve(x,y,true);}
+    int dragX(Hit row,int x){
+        for(var shift:shifts)if(shift.area.equals(row))return shift.x(x);
+        return x;
+    }
+    int hitX(int x,int y){return resolve(x,y,false);}
     PageMotion(Panel p){this.p=p;}
     void update(){
         shifts.clear();
         Route next=new Route(p.kind,p.legal,p.trust.active()?-1:p.tab,
-            p.trust.active()?p.trust.route():p.kind==14?p.mail.route():p.kind>=0?0:p.tab==3?p.brand:p.actionIndex);
+            p.trust.active()?p.trust.route():p.kind==14?p.mail.route():p.kind>=0?0:p.tab==3?p.brand:0);
         if(!next.equals(route)){
             if(route!=null&&route.kind()<0&&next.kind()<0){
                 // Console navigation changes the options only. Never restart the shell.
@@ -88,37 +100,34 @@ final class PageMotion {
             route=next;
         }
         var shell=p.visual;
-        float progress=shell.mode()==HvShell.Mode.OFF?1:Math.clamp((p.ui.time-entered)/(float)(shell.full()?MOTION_DURATION:MOTION_REDUCED),0,1);
-        options=shell.full()&&shell.quality()!=HvShell.Quality.MERGED?
+        float progress=shell.mode()==HvShell.Mode.OFF?1:Math.clamp((p.ui.time-entered)/(float)MOTION_DURATION,0,1);
+        options=shell.full()?
             Math.clamp((p.ui.time-optionsAt)/(float)MOTION_OPTION_DURATION,0,1):1;
         transition=progress;
-        frame=new HvShell.Frame(Math.min(progress,shell.progress()),shell.mode(),shell.quality(),shell.closed());
+        frame=new HvShell.Frame(Math.min(progress,shell.progress()),shell.mode(),shell.closed());
     }
     void begin(HvShell.Group group,int index,int x,int y,int w,int h){
         inside=true;
-        pointerY=p.ui.y;
+        pointerX=p.ui.x;pointerY=p.ui.y;
         // Fixed navigation tabs stay still; only actual content cards cascade,
         // matching AC Settings' list viewport slots.
-        boolean option=options<1&&(group==HvShell.Group.CONTENT
-            ||group==HvShell.Group.CONTROLS&&x>=Panel.LEFT&&y<430);
-        layer=option||frame.progress()<1&&frame.full()&&frame.quality()!=HvShell.Quality.MERGED;
+        boolean option=options<1&&group==HvShell.Group.CONTENT;
+        layer=option||frame.progress()<1&&frame.full();
         if(!layer)return;
         float u=frame.group(group,index);
-        float reveal=option?optionOpacity(group==HvShell.Group.CONTENT?index:Math.max(0,(y-55)/32)):1;
+        float reveal=option?optionOpacity(index):1;
         // AC uses one item clock for opacity, rise and zoom: the first frame is hidden.
         float opacity=u*reveal;
         p.c.saveLayerAlpha(Rect.makeXYWH(x-4,y-4,w+8,h+22),Math.round(255*opacity));
         float dy=MOTION_LIFT*(1-u)+MOTION_OPTION_RISE*(1-reveal);
-        if(p.kind<0){
-            if(group==HvShell.Group.CONTENT||option)dy=ConsoleLayout.listOffset(dy);
-            int offset=Math.round(dy);
-            p.ui.y-=offset;
-            shifts.add(new Shift(new Hit(x,y,w,h),offset));
-        }
+        if(p.kind<0&&(group==HvShell.Group.CONTENT||option))dy=ConsoleLayout.listOffset(dy);
         float scale=.97f+.03f*reveal;
+        Shift shift=new Shift(new Hit(x,y,w,h),dy,scale);
+        shifts.add(shift);
+        p.ui.x=shift.x(pointerX);p.ui.y=shift.y(pointerY);
         p.c.translate(x+w/2f,y+h/2f+dy);
         p.c.scale(scale,scale);
         p.c.translate(-x-w/2f,-y-h/2f);
     }
-    void end(){if(layer)p.c.restore();p.ui.y=pointerY;inside=false;}
+    void end(){if(layer)p.c.restore();p.ui.x=pointerX;p.ui.y=pointerY;inside=false;}
 }

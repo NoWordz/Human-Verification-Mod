@@ -1,5 +1,27 @@
 # Human Verification / 人机验证 · 项目状态
 
+## 2026-12-21 · 26.3-Fabric 本地已部署
+
+已核对实例 mods 目录中的 Human Verification-Fabric-26.3-v0.0.0-dev.jar 与构建产物，SHA-256 均为 D98D18614C912D667E7ECF803EF89363ADF096F9775E1672E126873C92834E5D。上一版 DD7E3EEF 保留用于回滚。未公开发布。
+
+当前四个服务商、50 个图鉴题型、54 个练习入口。玩家反馈新存档未弹首次提示，隔离测试通过不能排除此问题。当前按玩家和存档绝对路径或服务器地址判重，显示满 5 秒即记已读；同路径重建是待验证的可能原因。概率是否失衡尚无结论。[下一轮](DESIGN-ROADMAP.md#下一轮玩家反馈未实施)还包括 reCRAFTCHA 蓝底布局对比、题库扩充与 MC 梗改造。
+
+## 2026-12-21 · 键盘与进度回归（当前部署包）
+
+D98D1861…，离线 build hvGlTest 通过（56 单测、1 GL）。13:44 UTC [RapidPages](evidence/2026-12-21/simplified/a5d4-steps.log) 通过拖动、松手、Home、End、左右键和 Shift 步进。13:46 UTC [WelcomeTest](evidence/2026-12-21/simplified/1cc3-steps.log) 通过 26.3 按键事件、跨档往返及内置服 27 项同步和撤销。全量同步使用测试档案，不代表逐项完成自然解锁。首次探针误用旧键码、将移除后仍保留的客户端缓存当成活跃进度，修正为检查原版树、内置服和存档。两份存档退出后均无残余 HV 进度。远程联机待验。
+
+## 2026-12-21 · 精简版（历史候选包）
+
+开发包 A88B267E…，离线 build hvGlTest：56 单测和 1 GL 通过。隔离实例 tools/qa/instance.ps1（26.3-Fabric，Java 25）：[WelcomeTest](evidence/2026-12-21/simplified/dfce-steps.log) 10:24 UTC 完成，首次倒计时、控制台四页、档案三页、保存、世界外不计数、正式验证、L 进度、自绘通知、练习不计数、A→B→A 恢复、清除与撤销通过。[RapidPages](evidence/2026-12-21/simplified/9611-states.log) 10:22 UTC 完成，滑条原坐标 90、绘制位置 92，松手未跳值。09:48 UTC 的 [ExpansionPages](evidence/2026-12-21/simplified/15cd-steps.log) 沿用候选包 5ACE36C5 的铜块及 12 道新增题验证，后续未更改横幅和判题。多人、全部成就逐个授予和真实高分辨率皮肤待验。
+
+## 2026-12-21 · [四服务商、50 题、54 练习与原时序回归](evidence/2026-12-21/update/README.md)
+
+开发包 DD7E3EEF…，55 单测、1 GL 通过，隔离测试范围见链接。旧部署记录不代表已安装本轮包。
+
+## 2026-12-21 · [首帧优化、H 档案与首次提示](evidence/2026-12-21/first-open/README.md)
+
+当时开发包 2957E29D…，55 单测和 1 GL 通过。按 H 打开身份信任中心，/hv 打开配置。首次提示按本机玩家与单人存档路径或服务器地址分别记录，满 5 秒后写入。单人隔离实测通过，多人待验。以下部署记录为历史版本。
+
 **当前基线**：26.3 Fabric，42 个练习入口，38 个图鉴题型。下方按时间倒序记录各次实测，旧包的待办和安装路径只适用于当次记录。[剩余工作](DESIGN-ROADMAP.md)包括弱设备、Modern UI 扩展组合和真实操作入口；原生退出排查暂停。
 
 已核对部署包与构建输出 SHA-256 一致：`E4A90FFE9740C5FB1E93032B8B8F0188F3928F59D102BF3949044EEFED9E58F2`。复核客户端依赖、10 个入口与注入类、79 张 field.tsv 照片摘要及共用翻译键的 %s 参数。语言文件不完全对称：108 个英文 trust.* 键的中文文案由 TrustPanel 提供；中文 trapPrompt、counter 两个旧键未找到直接调用。

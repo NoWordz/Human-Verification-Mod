@@ -21,8 +21,8 @@ Human Verification is a playful client-side Minecraft mod. Creating a world, joi
 
 - **Familiar puzzles with a Minecraft twist.** Pick diamond ore out of a grid, sort copper by oxidation or find the block that “limits player creativity.”
 - **More than image grids.** Avoid eye contact, time a water bucket clutch, identify a sound or remember which three blocks a creeper blew up. Sound challenges also offer text clues.
-- **Choose when to be interrupted.** Set the chance and provider weights for ten actions independently. Adjust difficulty, cooldowns and motion.
-- **42 practice choices across 38 challenge types.** Try individual variants directly. The Trust center tracks regular attempts, discoveries and achievements. Practice doesn’t affect your record.
+- **Choose when to be interrupted.** Set the chance for ten actions independently and choose which providers to enable. Adjust difficulty, cooldowns and motion.
+- **54 practice choices across 50 challenge types.** Try individual variants directly. The Trust Center tracks in-world checks per save or server. Vanilla advancements are available in singleplayer and on servers running HV. Practice doesn’t affect your record.
 
 ## Compatibility
 
@@ -38,9 +38,9 @@ Only development builds are available so far. Install Fabric, then place the 26.
 
 ## Getting started
 
-1. Run `/hv` in game to open the control panel.
-2. Open **Try it → reCRAFTCHA → Diamond or Lichen?** For the copper challenges, switch to **Bedrock Labs**.
-3. Adjust frequency under **Triggers** and weights under **Services**, then save your changes.
+1. Run `/hv` in game to open settings. Press **H** for the Trust Center, collection, statistics and achievements. On the first visit to each world or server, the notice unlocks after five seconds.
+2. Open **Practice → reCRAFTCHA → Diamond or Lichen?** For the copper challenges, switch to **Bedrock Labs**.
+3. Adjust frequency under **Triggers** and providers under **Verification**, then save your changes.
 
 ## Development
 

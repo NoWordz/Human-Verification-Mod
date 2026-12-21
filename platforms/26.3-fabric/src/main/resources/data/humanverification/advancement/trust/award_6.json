@@ -1,0 +1,22 @@
+{
+  "parent": "humanverification:trust/award_5",
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_ingot"
+    },
+    "title": {
+      "translate": "screen.humanverification.award6"
+    },
+    "description": {
+      "translate": "screen.humanverification.goal6"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

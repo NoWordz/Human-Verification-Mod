@@ -1,0 +1,25 @@
+1797835166878 create
+1797835170717 interrupt
+1797835170978 welcome action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835171435 welcome-locked action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835173388 welcome-half action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835175978 welcome-ready action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835176143 welcome-enabled action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835176392 welcome-close action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835176623 ready
+1797835177146 h
+1797835177213 archive action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835177966 archive-shot action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835178140 period action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835178894 period-shot action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835179125 archive-close action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835179384 command
+1797835179403 console action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835180156 console-shot action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835180372 console-close action=-1 tab=0 kind=-1 phase=0 legal=0 round=1/1
+1797835185475 disconnect
+1797835186480 reload action=0 tab=0 kind=0 phase=0 legal=0 round=1/1
+1797835187181 verify-world action=0 tab=0 kind=0 phase=1 legal=0 round=1/1
+1797835190055 rejoin
+1797835192056 no-repeat
+1797835192563 finish

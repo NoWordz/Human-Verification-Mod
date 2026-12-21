@@ -3,8 +3,12 @@
   "id": "$id",
   "name": "$name",
   "version": "$version",
-  "environment": "client",
-  "entrypoints": {"client": ["com.niuqu.humanverification.HumanVerificationClient"],"modmenu":["com.niuqu.humanverification.MenuIntegration"]},
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.niuqu.humanverification.HvAdvancementServer"],
+    "client": ["com.niuqu.humanverification.HumanVerificationClient"],
+    "modmenu": ["com.niuqu.humanverification.MenuIntegration"]
+  },
   "mixins": ["humanverification.mixins.json"],
   "depends": {
     "java": ">=$jdk", "minecraft": "=$mc", "fabricloader": ">=$loader",

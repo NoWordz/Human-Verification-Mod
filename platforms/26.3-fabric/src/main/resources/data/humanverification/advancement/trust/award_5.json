@@ -1,0 +1,22 @@
+{
+  "parent": "humanverification:trust/award_1",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_ingot"
+    },
+    "title": {
+      "translate": "screen.humanverification.award5"
+    },
+    "description": {
+      "translate": "screen.humanverification.goal5"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

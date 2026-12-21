@@ -1,0 +1,7 @@
+menu cap=60 reason=OUT_OF_LEVEL_MENU
+panel guard=false blur=0 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=null
+panel cap=60 reason=OUT_OF_LEVEL_MENU
+photos=[208, 129, 292, 72, 140, 300, 173, 45, 222]
+image guard=false blur=0 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=null
+image cap=60 reason=OUT_OF_LEVEL_MENU
+end guard=false blur=0 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=null

@@ -1,0 +1,22 @@
+{
+  "parent": "humanverification:trust/award_26",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_bed"
+    },
+    "title": {
+      "translate": "screen.humanverification.award27"
+    },
+    "description": {
+      "translate": "screen.humanverification.goal27"
+    },
+    "frame": "challenge",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

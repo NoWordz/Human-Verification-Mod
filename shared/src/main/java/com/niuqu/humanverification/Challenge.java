@@ -6,42 +6,50 @@ import java.util.random.RandomGenerator;
 /** Variants are not new indices into the seven legacy configuration arrays. */
 final class Challenge {
     static final int LIGHTS=7, WORDS=8, NUMBERS=9, COOKIE=10, COPPER=11, CAT=12, TROLL=13, MAIL=14;
-    static final int COUNT=38;
-    static final int[][] NEW={{},{15,16,17,18,21,24,25,27,29,30,34,36,37},{},{},{19,20,26,35},{22,23,28,31,32,33},{}};
-    static int service(int kind) {
-        for(int i=1;i<=5;i++)for(int k:NEW[i])if(k==kind)return i;
-        return switch(kind) {
-            case LIGHTS, WORDS, NUMBERS -> 1;
-            case COOKIE, COPPER, CAT -> 5;
-            case TROLL, MAIL -> 0;
-            default -> kind;
+    static final int COUNT=50;
+    // Physical interaction determines the provider, independently of the underlying round timer.
+    static int provider(int k){
+        if(k<0||k>=COUNT)throw new IllegalArgumentException("Unknown challenge "+k);
+        return switch(k){
+            case 0,1,2,3,7,13,15,25,29,34,36,43,44,45,46 -> 0;
+            case 4,16,18,20,21,24,26,35,37,38,39,40,41 -> 1;
+            case 6,14,49 -> 3;
+            default -> 2;
         };
     }
-    /** Only official draws consume the shared cadence. Each service owns its unused IDs. */
+    static int service(int kind){
+        if(kind<7)return kind;
+        if(kind==TROLL||kind==MAIL)return 0;
+        return switch(provider(kind)){case 0->1;case 1->4;case 2->5;default->6;};
+    }
+    static boolean mixed(int k){return k>=1&&k<=5||k==7||k==23;}
     static final class Draws {
-        private int eligible;
-        private int[] used=new int[NEW.length];
-        void validate(){
-            if(eligible<0||eligible>=5||used==null||used.length!=NEW.length)throw new IllegalArgumentException("Draw state");
-            for(int i=0;i<used.length;i++)if(used[i]<0||used[i]>=(1<<NEW[i].length))throw new IllegalArgumentException("Draw pool "+i);
-        }
-        int draw(int service,RandomGenerator rng){
-            if(service==0)return switch(rng.nextInt(20)){case 0->TROLL;case 1->MAIL;default->0;};
-            int[] pool=NEW[service];
-            if(pool.length==0)return service;
-            if(++eligible<5){
-                // 4/5 * 1/8 = 10% for each existing variant.
-                if(service==4)return service;
-                int slot=rng.nextInt(8);
-                return slot<3?(service==1?LIGHTS:COOKIE)+slot:service;
+        private final List<Integer> recent=new ArrayList<>();
+        private static final int[][] POOLS=new int[4][];
+        static {
+            for(int b=0;b<4;b++){
+                int brand=b;
+                POOLS[b]=java.util.stream.IntStream.range(0,COUNT).filter(k->provider(k)==brand&&k!=TROLL&&k!=MAIL).toArray();
             }
-            eligible=0;
-            int available=((1<<pool.length)-1)&~used[service];
-            if(available==0){used[service]=0;available=(1<<pool.length)-1;}
-            for(int skip=rng.nextInt(Integer.bitCount(available));skip>0;skip--)available&=available-1;
-            int index=Integer.numberOfTrailingZeros(available);
-            used[service]|=1<<index;
-            return pool[index];
+        }
+        int draw(int brand,int action,RandomGenerator rng){
+            if(action<4)return brand==0?0:rng.nextInt(5)==0?MAIL:6;
+            int special=brand==0?TROLL:brand==3?MAIL:-1;
+            int[] pool=Arrays.stream(POOLS[brand]).filter(k->!recent.contains(k)).toArray();
+            if(special>=0&&!recent.contains(special)&&(pool.length==0||rng.nextInt(10)==0))return remember(special);
+            if(pool.length==0){
+                int oldest=recent.stream().filter(k->provider(k)==brand).min(Comparator.comparingInt(recent::lastIndexOf)).orElseThrow();
+                return remember(oldest);
+            }
+            boolean classic=rng.nextBoolean();
+            int[] subset=Arrays.stream(pool).filter(k->(mixed(k)||k==0||k==6||k==8||k==9||k==15||k==20||k==21||k==22||k==27||k==28||k==43||k==44||k==45||k==46)==classic).toArray();
+            if(subset.length>0)pool=subset;
+            return remember(pool[rng.nextInt(pool.length)]);
+        }
+        private int remember(int kind){
+            recent.add(kind);
+            if(recent.size()>5)recent.removeFirst();
+            return kind;
         }
     }
     final int kind;

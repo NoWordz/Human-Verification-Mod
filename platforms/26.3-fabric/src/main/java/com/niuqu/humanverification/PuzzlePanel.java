@@ -14,14 +14,16 @@ final class PuzzlePanel {
     final int k;
     final Hit[] tiles;
     private final MemeCard meme;
+    private final PuzzleExpansionPanel extra;
     static final Hit RESET=new Hit(18,437,96,47),PLAY=new Hit(22,104,148,50),VISUAL=new Hit(190,104,148,50);
     static final String[] ITEMS={"apple","diamond","emerald","cookie","carrot","gold_ingot","coal","stick","book"};
     PuzzlePanel(Panel panel,Practice practice){
         p=panel;k=p.kind;q=new Puzzle(k,rng,now(),practice);
         // The repair puzzle uses vanilla blocks and does not need a bundled photo.
-        meme=k>=32?new MemeCard(this):null;
+        meme=k>=32&&k<=37?new MemeCard(this):null;
+        extra=q.expansion==null?null:new PuzzleExpansionPanel(this);
         tiles=new Hit[q.gesture!=null?0:k==20?2:q.cells.size()];
-        for(int i=0;i<tiles.length;i++)tiles[i]=switch(k){
+        for(int i=0;i<tiles.length;i++)tiles[i]=extra!=null?extra.tile(i):switch(k){
             case 25 -> new Hit(21+i%3*107,232+i/3*65,104,62);
             case 36 -> new Hit(24+i%3*104,292+i/3*44,104,44);
             case 31 -> new Hit(21+i%5*64,105+i/5*64,61,61);
@@ -51,6 +53,7 @@ final class PuzzlePanel {
             if(VISUAL.has(x,y)){q.hint=!q.hint;return;}
         }
         int i=at(x,y);if(i<0)return;
+        if(extra!=null&&q.expansion.source(i)){q.held=i;return;}
         if(k==22)q.picks.clear();
         q.select(i,now());
         if(k==22||k==23||k==28||k==31)q.held=i;
@@ -59,6 +62,10 @@ final class PuzzlePanel {
         if(k==32){if(ready())q.gesture.move(x,y,release);else q.gesture.reset();return;}
         if(q.held<0)return;
         int i=at(x,y);
+        if(extra!=null){
+            if(release){q.expansion.drop(q.picks,q.held,i);q.held=-1;}
+            return;
+        }
         if(i>=0&&i!=q.held&&(release||k==22||k==31)){
             if(k!=22||q.path.contains(i))q.select(i,now());
             q.held=i;
@@ -226,18 +233,15 @@ final class PuzzlePanel {
     }
     void draw(){
         q.advance(now());int brand=Challenge.service(k);
-        p.box(12,10,336,84,brand==5?0xff007d75:brand==4?0xff49399c:blue);
-        String title=switch(q.theme){case WATERLOGGED->"wetCopper";case VERTICAL->"creativity";default->"service"+k;};
-        p.region(25,12,310,37,16,white,false,true,HvTokens.TYPE_COMPACT_LINE,PanelArt.brand(brand)+"   /   "+p.t(title));
         String task=switch(q.theme){
             case CAVE -> "caveTask";
             case COPPER -> "copperTask";
             case VERTICAL -> "creativeTask";
             case CLASSIC,WATERLOGGED -> "task"+k;
         };
-        p.prose(25,38,310,92,19,white,true,p.t(task));
-        if(meme!=null){
-            meme.draw();
+        p.banner(brand,p.t(task));
+        if(meme!=null||extra!=null){
+            if(extra!=null)extra.draw();else meme.draw();
             p.button(21,18,437,96,47,p.t("resetPuzzle"),false);
             return;
         }

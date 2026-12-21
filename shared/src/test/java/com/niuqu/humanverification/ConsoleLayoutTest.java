@@ -31,8 +31,8 @@ class ConsoleLayoutTest {
     }
     @Test void practiceChoicesStayDistinctAcrossRetries(){
         var entries=java.util.stream.IntStream.range(0,4).boxed().flatMap(b->Practice.entries(b).stream()).toList();
-        assertEquals(42,entries.size());
-        assertEquals(42,entries.stream().map(Practice::label).distinct().count());
+        assertEquals(54,entries.size());
+        assertEquals(54,entries.stream().map(Practice::label).distinct().count());
         assertEquals(Challenge.COUNT,entries.stream().map(Practice::kind).distinct().count());
         var random=new java.util.Random(73);
         for(int k:new int[]{15,27}){

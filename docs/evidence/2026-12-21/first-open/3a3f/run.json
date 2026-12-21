@@ -1,0 +1,8 @@
+{
+  "id": "3a3fdcc0c9234e129e9ff64d2f0e45d0",
+  "startedUtc": "2026-12-21T06:37:26.1196158+00:00",
+  "candidateSha256": "7BD106520D33A8ED918A231FF4BC6C5E2FDAC60CC7A9951B344DA5BB6AADCC08",
+  "loader": "net.fabricmc:fabric-loader:0.20.1",
+  "java": "D:\\Android\\Studio\\jbr\\bin\\java.exe",
+  "traceCrash": false
+}

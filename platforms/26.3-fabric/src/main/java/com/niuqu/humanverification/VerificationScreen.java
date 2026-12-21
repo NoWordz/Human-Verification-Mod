@@ -18,10 +18,9 @@ public final class VerificationScreen extends Screen {
  static final LocalData data=LocalData.load();
  static final Policy p=data.config;
  final long opened=now();boolean missed,ended;
- void answer(boolean ok){if(action<0)return;data.record(3,1);if(!ok){missed=true;data.record(4,1);}}
- void end(int reason){if(action<0||ended)return;ended=true;
-    TrustPanel.record(panel.kind,reason,missed,now()-opened,panel.mail.appealed());
-    data.record(0,1);data.record(2,now()-opened);if(reason==1&&!missed)data.record(1,1);if(reason>=5)data.record(reason,1);data.save();}
+ void answer(boolean ok){if(action>=4&&!ok)missed=true;}
+ void end(int reason){if(action<4||ended)return;ended=true;
+    TrustPanel.record(panel.kind,reason,missed,now()-opened,panel.mail.appealed(),action,panel.variant.directCounter());}
  static final Random rng=new Random();
  static int bypass=-1;
  static BlockPos lastBlock;
@@ -71,7 +70,7 @@ public final class VerificationScreen extends Screen {
     if(service<0)return false;
     if(a==7)suspended=parent;
     try{
-        var screen=new VerificationScreen(parent,a,data.draws.draw(service,rng),resume);
+        var screen=new VerificationScreen(parent,a,data.draws.draw(service,a,rng),resume);
         screen.original=target;
         m.gui.setScreen(screen);
     }finally{suspended=null;}
@@ -116,6 +115,11 @@ public final class VerificationScreen extends Screen {
     world=minecraft.level;owner=minecraft.player;damage=owner==null?0:minecraft.player.hurtTime;
     panel.start(kind);panel.shell.open(now());
  }
+ static VerificationScreen archive(Screen parent){
+    var screen=new VerificationScreen(parent,-1,-1,null);
+    screen.panel.trust.open();
+    return screen;
+ }
  @Override public boolean isPauseScreen(){return minecraft.getSingleplayerServer()!=null&&!minecraft.getSingleplayerServer().isPublished();}
  @Override public void tick(){
     if(world!=minecraft.level||owner!=minecraft.player||owner!=null&&!minecraft.player.isAlive()){minecraft.gui.setScreen(null);return;}
@@ -132,7 +136,7 @@ public final class VerificationScreen extends Screen {
  void finish(){closing=passed=true;panel.shell.close(now());}
  private void complete(){
     if(minecraft.gui.screen()!=this)return;
-    end(1);if(action>=0)p.success(now());
+    end(1);if(action>=4)p.success(now());
     restore();
     if(original!=null)retry.arm(original);
     if(resume!=null&&minecraft.level==world&&minecraft.player==owner){
@@ -140,8 +144,10 @@ public final class VerificationScreen extends Screen {
     }
  }
  @Override public void onClose(){
+    if(panel.welcome!=null&&!panel.welcome.ready())return;
     if(ended||passed||action>=0&&panel.phase==3)return;
     if(closing){closing=false;panel.shell.open(now());return;}
+    if(panel.editingNumber())panel.finishNumber(true);
     if(panel.back())return;
     closing=true;panel.shell.close(now());
  }
@@ -150,8 +156,9 @@ public final class VerificationScreen extends Screen {
     if(!restoring&&action==7&&parent instanceof AbstractContainerScreen<?> c&&owner!=null&&owner==minecraft.player&&c.getMenu()==minecraft.player.containerMenu)c.removed();
  }
 
- @Override protected void extractBlurredBackground(net.minecraft.client.gui.GuiGraphicsExtractor graphics){
-    // The same backdrop pipeline is used in menus and worlds.
+ @Override public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor graphics,int x,int y,float partial){
+    // The vanilla menu texture otherwise survives the entire reverse animation.
+    if(minecraft.level==null)extractPanorama(graphics,partial);
  }
  public void draw(){var mouse=minecraft.mouseHandler;var window=minecraft.getWindow();
     panel.draw(width,height,mouse.getScaledXPos(window),mouse.getScaledYPos(window),mouse.isLeftPressed());}
@@ -165,6 +172,22 @@ public final class VerificationScreen extends Screen {
  }
  @Override public boolean keyPressed(KeyEvent e){
     if(closing&&e.key()!=InputConstants.KEY_ESCAPE)return true;
+    if(panel.welcome!=null){
+        if(!panel.welcome.ready())return true;
+        if(HumanVerificationClient.archive.matches(e))minecraft.gui.setScreen(archive(parent));
+        else if(e.shortcutKey()==InputConstants.KEYCODE_RETURN)onClose();
+        else return super.keyPressed(e);
+        return true;
+    }
+    int step=e.hasShiftDown()?10:1;
+    int delta=switch(e.shortcutKey()){
+        case InputConstants.KEYCODE_LEFT->-step;
+        case InputConstants.KEYCODE_RIGHT->step;
+        case InputConstants.KEYCODE_HOME->-100;
+        case InputConstants.KEYCODE_END->100;
+        default->0;
+    };
+    if(delta!=0&&panel.adjustSlider(delta))return true;
     if(panel.editingNumber()){
         if(e.key()==InputConstants.KEY_ESCAPE)panel.finishNumber(false);
         else switch(e.shortcutKey()){

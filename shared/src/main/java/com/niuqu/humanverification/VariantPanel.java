@@ -28,6 +28,7 @@ final class VariantPanel {
         changed=now()-500;
     }
     void close(){art.values().forEach(Image::close);art.clear();}
+    boolean directCounter(){return q!=null&&q.kind==TROLL&&q.counter&&q.attempts==0;}
     void submit(){
         if(grabbed || q.kind==TROLL&&!q.counter)return;
         p.result(q.correct());
@@ -93,18 +94,20 @@ final class VariantPanel {
     }
     private void sequence(){
         String prompt=label(0)+" → "+label(1)+(q.kind==WORDS?" → "+label(2):"");
-        p.gridTitle(p.t(q.kind==WORDS?"ordered":"twoDigits"),prompt);
+        p.banner(5,p.t(q.kind==WORDS?"ordered":"twoDigits")+"  "+prompt);
         p.box(18,101,324,324,0xfff2f6fb);
         for(int i=0;i<6;i++){
             int id=q.tiles.get(i),index=q.order.indexOf(id);
             Area a=tile(i);
             float hot=ui.interaction(i,p.phase==0&&a.hot(ui));
             float pick=ui.tween(96+i,index>=0,155);
+            p.page.begin(HvShell.Group.CONTENT,i/3,a.x,a.y,a.w,a.h);
             float inset=3+7*pick;
             p.box(a.x+inset,a.y+inset,a.w-2*inset,a.h-2*inset,white);
             p.box(a.x+inset,a.y+inset,a.w-2*inset,a.h-2*inset,(int)(hot*30+pick*35)<<24|0x2878df);
             p.text(label(id),a.x+51,a.y+69,78,36-4*pick,dark,true);
             if(index>=0)badge(a.x+17,a.y+18,pick,""+(index+1));
+            p.page.end();
         }
         p.button(22,112,437,82,47,p.t("undoPick"),false);
         p.text(q.order.size()+"/"+q.length(),216,460,38,16,grey,true);
@@ -116,6 +119,10 @@ final class VariantPanel {
                 return Image.makeDeferredFromEncodedBytes(stream.readAllBytes());
             }catch(IOException e){throw new UncheckedIOException(key,e);}
         });
+    }
+    void playerHead(String path,int x,int y,int size){
+        Image skin=texture(path);float u=skin.getWidth()/64f;
+        for(int sx:new int[]{8,40})p.c.drawImageRect(skin,Rect.makeXYWH(sx*u,8*u,8*u,8*u),Rect.makeXYWH(x,y,size,size));
     }
     void rune(int letter,int x,int y,int size){
         var font=texture("font/ascii_sga");
@@ -154,9 +161,7 @@ final class VariantPanel {
         p.c.drawImageRect(skin,part,Rect.makeXYWH(x-size/2,y-h/2,size,h));
     }
     private void dragBoard(){
-        PanelArt.icon(p,5,39,30,30);
-        p.text(PanelArt.brand(5),62,30,274,20,0xff007d75,false);
-        p.taskTitle(p.t("task"+q.kind));
+        p.banner(5,p.t("task"+q.kind));
         p.box(24,95,312,218,0xfff2f6fb);
         float progress=ui.enabled?PanelMotion.ease(ui.time-changed,280):1;
         for(int i=0;i<targets();i++){

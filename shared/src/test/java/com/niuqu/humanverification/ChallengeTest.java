@@ -58,55 +58,28 @@ class ChallengeTest {
         assertFalse(copper.correct());
     }
 
-    @Test void serviceSplitPreservesLegacyServiceSelection() {
-        var rng=RandomGenerator.of("Xoroshiro128PlusPlus");
-        var draws=new Challenge.Draws();
-        for(int i=0;i<100;i++) {
-            int grid=draws.draw(1,rng), slider=draws.draw(5,rng);
-            assertTrue(grid==1 || grid>=Challenge.LIGHTS);
-            assertTrue(slider==5 || slider>=Challenge.COOKIE);
-        }
-        assertEquals(1,Challenge.service(Challenge.LIGHTS));
-        assertEquals(5,Challenge.service(Challenge.COOKIE));
-        assertEquals(0,Challenge.service(Challenge.TROLL));
-    }
-
-    @Test void everySlotOfTheLiveDrawIsAccountedFor() {
-        var draws=new Challenge.Draws();
-        int[] counts=new int[Challenge.COUNT];
-        for(int i=0;i<20;i++){
-            final int slot=i;
-            counts[draws.draw(0,new java.util.Random(){
-                public int nextInt(int n){assertEquals(20,n);return slot;}
-            })]++;
-        }
-        assertEquals(18,counts[0]);assertEquals(1,counts[13]);assertEquals(1,counts[14]);
-        for(int service:new int[]{1,4,5}){
-            int[] pool=switch(service){case 1->new int[]{15,16,17,18,21,24,25,27,29,30,34,36,37};case 4->new int[]{19,20,26,35};default->new int[]{22,23,28,31,32,33};};
-            int[] actual=new int[Challenge.COUNT],expected=new int[Challenge.COUNT];
-            for(int cycle=0;cycle<8;cycle++){
-                var seen=new java.util.HashSet<Integer>();
-                for(int j=0;j<pool.length;j++){
-                    final int slot=cycle;
-                    for(int k=0;k<4;k++)actual[draws.draw(service,new java.util.Random(){
-                        public int nextInt(int n){assertEquals(8,n);return slot;}
-                    })]++;
-                    int id=draws.draw(service,new java.util.Random(cycle));
-                    assertTrue(seen.add(id));assertEquals(service,Challenge.service(id));actual[id]++;
-                }
+    @Test void allProvidersCanReachExactlyTheirOwnChallenges(){
+        var rng=new java.util.Random(14);var draws=new Challenge.Draws();
+        for(int brand=0;brand<4;brand++){
+            var seen=new java.util.HashSet<Integer>();
+            for(int i=0;i<5000;i++){
+                int k=draws.draw(brand,4+i%6,rng);
+                assertEquals(brand,TrustBook.brand(k));seen.add(k);
             }
-            expected[service]=(service==4?32:20)*pool.length;
-            if(service!=4)for(int i=0;i<3;i++)expected[(service==1?7:10)+i]=4*pool.length;
-            for(int id:pool)expected[id]=8;
-            assertArrayEquals(expected,actual);
+            for(int k=0;k<50;k++)assertEquals(brand==TrustBook.brand(k),seen.contains(k));
         }
     }
-    @Test void mixedServicesShareCadence(){
-        var draws=new Challenge.Draws();var rng=new java.util.Random(31);
-        for(int i=1;i<=500;i++){
-            for(int other:new int[]{0,2,3,6})assertEquals(other,Challenge.service(draws.draw(other,rng)));
-            int service=new int[]{1,4,5}[rng.nextInt(3)];int id=draws.draw(service,rng);
-            assertEquals(service,Challenge.service(id));assertEquals(i%5==0,id>=15);
+    @Test void entryAndGameplayHaveSeparatePools(){
+        var draws=new Challenge.Draws();var rng=new java.util.Random(37);
+        var history=new java.util.ArrayDeque<Integer>();
+        for(int i=0;i<500;i++){
+            assertEquals(0,draws.draw(0,i%4,rng));
+            int k=draws.draw(i%3,4+i%6,rng);
+            assertFalse(history.contains(k));history.add(k);if(history.size()>5)history.remove();
+        }
+        for(int i=0;i<5;i++){
+            int slot=i;
+            assertEquals(i==0?14:6,draws.draw(3,0,new java.util.Random(){public int nextInt(int n){return slot;}}));
         }
     }
     @Test void everyMazeHasAnInteriorDeadEnd(){

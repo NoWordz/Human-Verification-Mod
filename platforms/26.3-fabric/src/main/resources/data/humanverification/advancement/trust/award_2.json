@@ -1,0 +1,22 @@
+{
+  "parent": "humanverification:trust/award_11",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "screen.humanverification.award2"
+    },
+    "description": {
+      "translate": "screen.humanverification.goal2"
+    },
+    "frame": "challenge",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

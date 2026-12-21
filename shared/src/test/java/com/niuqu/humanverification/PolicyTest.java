@@ -10,10 +10,10 @@ class PolicyTest {
         legacy.settings=new int[]{25,7,15,80,5,90,125,3,35,0};
         p.realPercent=10;
         p.apply(legacy);
-        assertEquals(50,p.realPercent);
+        assertEquals(30,p.realPercent);
         assertArrayEquals(new int[]{25,7,15,80,5,90,125,3,35,0},p.settings);
     }
-    @Test void presetAppliesLibraryPercentIncludingEndpointsAndResetsToHalf(){
+    @Test void presetAppliesLibraryPercentIncludingEndpointsAndResetsToThirty(){
         Policy custom=new Policy();
         for(int value:new int[]{0,37,100}){
             custom.realPercent=value;
@@ -22,7 +22,7 @@ class PolicyTest {
             assertEquals(10,p.settings.length);
         }
         p.apply(new Policy());
-        assertEquals(50,p.realPercent);
+        assertEquals(30,p.realPercent);
     }
     @Test void invalidLibraryPercentCannotPartiallyApplyPreset(){
         Policy invalid=new Policy();
@@ -72,12 +72,32 @@ class PolicyTest {
         p.success(30100);
         assertEquals(0,p.pending);
     }
+    @Test void migrateDisabledProviderAndKeepItsWeights(){
+        p.enabled=new int[]{0,0,0,0,1,1,1};
+        for(int i=0;i<10;i++)p.weights[i]=new int[]{20,30,10,40,0,0,0};
+        p.settings[7]=2;p.settings[9]=2;p.migrate();
+        assertEquals(3,p.request(0,100,rng));
+        p.enabled[3]=0;assertEquals(-1,p.request(0,100,rng));p.enabled[0]=1;assertEquals(0,p.request(0,200,rng));
+        assertArrayEquals(new int[]{100,0,0,0},p.weights[0]);
+        assertEquals(5,p.settings[7]);assertEquals(1,p.settings[9]);
+    }
     @Test void disabledAndZero(){
         p.enabled[0]=0;
-        assertEquals(-1,p.request(0,100,rng));
-        for(int i=1;i<100;i++)assertEquals(6,p.request(1,i*100,rng));
+        assertEquals(3,p.request(0,100,rng));
+        for(int i=1;i<100;i++)assertEquals(3,p.request(1,i*100,rng));
         p.chance[1]=0;
         assertEquals(-1,p.request(1,10000,rng));
+    }
+    @Test void eachMenuUsesTheSameFixedDistribution(){
+        for(int a=0;a<4;a++){
+            int[] counts=new int[15];
+            for(int i=0;i<100;i++){
+                int slot=i;
+                var random=new Random(){@Override public int nextInt(int n){return slot%n;}};
+                counts[new Challenge.Draws().draw(p.request(a,100,random),a,random)]++;
+            }
+            assertEquals(85,counts[0]);assertEquals(12,counts[6]);assertEquals(3,counts[14]);
+        }
     }
     @Test void splitImageWingAndEdges(){
         var answer=GridAnswer.SHUTTLE;

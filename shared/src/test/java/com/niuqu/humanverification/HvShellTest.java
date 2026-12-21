@@ -26,56 +26,14 @@ class HvShellTest {
         assertTrue(shell.frame(500+MOTION_DURATION,Mode.FULL).closed());
     }
 
-    @Test void reducedAndInstant() {
+    @Test void instantModeKeepsBlurIndependent() {
         shell.open(0);
-        var reduced = shell.frame(MOTION_REDUCED/2,Mode.REDUCED);
-        assertTrue(reduced.alpha()>0 && reduced.alpha()<1);
-        assertEquals(1,reduced.scale());
-        assertEquals(reduced.alpha(), reduced.group(Group.FOOTER));
-        assertFalse(reduced.highlight());
-        var off = shell.frame(100,Mode.OFF);
+        var off=shell.frame(0,Mode.OFF);
         assertEquals(1,off.alpha());
-        assertEquals(0,off.passes());
-        shell.close(101);
-        assertTrue(shell.frame(101,Mode.OFF).closed());
-    }
-
-    private Frame windows(int count, double cost) {
-        for(int i=0;i<count*PERFORMANCE_WINDOW;i++) shell.sample(cost,1);
-        return shell.frame(1000,Mode.FULL);
-    }
-
-    @Test void sustainedOverrunsOnlyAndNoAutomaticRecovery() {
-        shell.open(0);
-        var full = windows(PERFORMANCE_WINDOWS-1,2);
-        assertEquals(Quality.FULL,full.quality());
-        windows(1,1);
-        assertEquals(full,windows(PERFORMANCE_WINDOWS-1,2));
-        var low = windows(1,2);
-        assertTrue(low.passes()<full.passes() && low.strength()<full.strength());
-        assertTrue(low.highlight());
-        assertEquals(low,windows(10,0));
-        var flat = windows(PERFORMANCE_WINDOWS,2);
-        assertFalse(flat.highlight());
-        assertEquals(Quality.STATIC_LIGHT,flat.quality());
-        assertEquals(Quality.MERGED,windows(PERFORMANCE_WINDOWS,2).quality());
-        shell.close(1000);
-        var back = shell.frame(1150,Mode.FULL);
-        assertEquals(back.group(Group.TITLE),back.group(Group.FOOTER));
-        shell.open(1150);
-        assertEquals(back,shell.frame(1150,Mode.FULL));
-        shell.close(1200);
-        shell.open(1600);
-        assertEquals(Quality.FULL,shell.frame(1900,Mode.FULL).quality());
-    }
-
-    @Test void disabledProtectionAndInvalidTimings() {
-        shell.open(0);
-        shell.protect(false);
-        assertEquals(Quality.FULL,windows(20,2).quality());
-        shell.protect(true);
-        assertThrows(IllegalArgumentException.class,()->shell.sample(Double.NaN,1));
-        assertThrows(IllegalArgumentException.class,()->shell.sample(1,0));
-        assertEquals(Quality.LOW_BLUR,windows(PERFORMANCE_WINDOWS,2).quality());
+        assertEquals(BLUR_PASSES,off.passes());
+        assertTrue(off.strength()>0);
+        shell.close(1);
+        assertTrue(shell.frame(1,Mode.OFF).closed());
+        assertEquals(0,shell.frame(1,Mode.OFF).strength());
     }
 }

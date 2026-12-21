@@ -1,0 +1,22 @@
+{
+  "parent": "humanverification:trust/award_16",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "screen.humanverification.award17"
+    },
+    "description": {
+      "translate": "screen.humanverification.goal17"
+    },
+    "frame": "challenge",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

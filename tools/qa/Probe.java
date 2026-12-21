@@ -1,6 +1,7 @@
 package com.niuqu.humanverification;
 
 import net.minecraft.client.*;
+import static com.mojang.blaze3d.platform.InputConstants.*;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.input.*;
 import net.minecraft.world.Difficulty;
@@ -77,19 +78,33 @@ public final class Probe {
     }
     private void trust(int tab)throws Exception{
         expect(-1,0);
-        var t=field(panel(),"trust");
-        check((boolean)field(t,"opened")== (tab>=0),"trust visibility");
-        if(tab>=0)check((int)field(t,"tab")==tab&&field(t,"book")!=null,"trust tab "+tab);
+        var t=panel().trust;
+        check(t.active()==(tab>=0),"trust visibility");
+        if(tab>=0)check((int)field(t,"tab")==tab&&(mc.level==null||field(t,"book")!=null),"trust tab "+tab);
+    }
+    private void center(Hit hit){click(hit.x()+hit.w()/2,hit.midY());}
+    private void consoleTab(int tab){
+        int index=List.of(1,2,5,3).indexOf(tab);
+        check(index>=0,"console tab "+tab);
+        center(ConsoleLayout.navigation(index));
+        check(panel().tab==tab,"console navigation "+tab);
+    }
+    private void archiveTab(int tab)throws Exception{center(ConsoleLayout.navigation(tab));trust(tab);}
+    private void defaults(){
+        var policy=panel().draft;
+        check(panel().tab==1&&policy.realPercent==30,"console defaults");
+        check(policy.enabled.length==4&&policy.weights.length==10&&Arrays.stream(policy.weights).allMatch(w->w.length==4),"provider weights");
+        check(policy.settings[7]==5&&policy.settings[9]==1,"appearance defaults");
     }
     private void rapid(boolean trustPage){
         String name=trustPage?"rapid-trust":"rapid-console";
-        for(int tab:new int[]{1,2,4,3}){
+        for(int tab:trustPage?new int[]{1,2,0,2}:new int[]{1,2,5,3}){
             // Start the interruption clock after the route has actually painted.
             if(tab!=1)step(name+"-paint-before-"+tab,0,()->{
                 var p=panel();
-                log(name+" first="+field(p.page,"optionsAt")+" paint="+p.ui.time+" quality="+p.visual.quality());
+                log(name+" first="+field(p.page,"optionsAt")+" paint="+p.ui.time+" mode="+p.visual.mode());
                 // Check the displaced edge before a long frame can consume the entire rise.
-                if(!trustPage&&tab==2&&p.visual.quality()!=HvShell.Quality.MERGED){
+                if(!trustPage&&tab==2){
                     int y=p.page.hitY(400,93);
                     check(y>=65&&y<92,"animated first row edge: "+y);
                 }
@@ -97,22 +112,16 @@ public final class Probe {
             step(name+"-"+tab,tab==1?350:60,()->{
                 if(tab!=1){
                     var page=panel().page;
-                    log(name+" before="+tab+" guard="+panel().draft.performanceGuard+" frame="+page.frame
+                    log(name+" before="+tab+" frame="+page.frame
                         +" firstPaint="+field(page,"optionsAt")+" paint="+panel().ui.time+" options="+page.options
                         +" opacity="+page.optionOpacity(0)+","+page.optionOpacity(7));
                     check(page.frame.progress()==1&&page.frame.dy()==0&&page.frame.alpha()==1,"shell restarted");
                     check(page.frame.mode()==HvShell.Mode.FULL,"unexpected motion mode");
-                    if(page.frame.quality()==HvShell.Quality.MERGED){
-                        check(page.options==1&&page.optionOpacity(0)==1&&page.optionOpacity(7)==1,"merged rows not visible");
-                        check(page.hitY(400,93)==93,"merged row displaced");
-                    }else{
-                        check(page.options>0&&page.options<1,"option stagger not interrupted: "+name);
-                        check(page.optionOpacity(0)>page.optionOpacity(7),"no stagger");
-                    }
+                    check(page.options>0&&page.options<1,"option stagger not interrupted: "+name);
+                    check(page.optionOpacity(0)>page.optionOpacity(7),"no stagger");
                     log(name+" options="+page.options+" shell="+page.frame.progress()+" y="+page.frame.dy());
                 }
-                click(90,trustPage?91+46*tab:86+42*tab);
-                if(trustPage)trust(tab);else check(panel().tab==tab,name);
+                if(trustPage)archiveTab(tab);else consoleTab(tab);
             });
         }
         long[] firstPaint=new long[1];
@@ -125,7 +134,7 @@ public final class Probe {
             if(System.nanoTime()-since>2_000_000_000L)throw new IllegalStateException(name+" paint stalled");
             return panel().ui.time-firstPaint[0]>=HvTokens.MOTION_OPTION_DURATION;
         },()->{
-            if(trustPage)trust(3);else check(panel().tab==3,name);
+            if(trustPage)trust(2);else check(panel().tab==3,name);
             log(name+" settled paintMs="+(panel().ui.time-firstPaint[0])+" options="+panel().page.options);
             check(panel().page.frame.progress()==1&&panel().page.options==1,name+" not settled");shot(name+"-settled");
         });
@@ -155,15 +164,30 @@ public final class Probe {
             until(name+"-return",0,()->panel().kind==-1,()->expect(-1,0));
         }
     }
+    private void archiveCycle(){
+        step("open-archive",400,()->{
+            var archive=VerificationScreen.archive(screen().parent);
+            mc.gui.setScreen(archive);
+        });
+        step("overview",700,()->trust(0));
+    }
+    private void returnToTests(){
+        step("archive-exit",150,()->click(685,32));
+        until("archive-closed",0,()->!(mc.gui.screen() instanceof VerificationScreen),()->{
+            var console=new VerificationScreen(mc.gui.screen(),-1,-1,null);
+            mc.gui.setScreen(console);
+        });
+        step("return-tests",700,()->{consoleTab(3);check(panel().tab==3,"dashboard return");});
+    }
     private void trustPages(){
-        step("trust-open",400,()->{click(90,458);trust(0);});
+        archiveCycle();
         rapid(true);
-        for(int i:new int[]{1,0,2,3,4,5,6}){
-            step("trust-tab-"+i,150,()->{click(90,91+46*i);trust(i);});
+        for(int i:new int[]{1,0,2}){
+            step("trust-tab-"+i,150,()->{archiveTab(i);});
             if(i==1)step("trust-mid",110,()->shot("trust-mid"));
             step("trust-shot-"+i,450,()->{trust(i);shot("trust-"+i);});
         }
-        step("trust-exit",150,()->{click(90,463);trust(-1);check(panel().tab==3,"dashboard return");});
+        returnToTests();
         step("dashboard-return",400,()->shot("dashboard-return"));
     }
     private Challenge challenge()throws Exception{return (Challenge)field(panel().variant,"q");}
@@ -208,27 +232,27 @@ public final class Probe {
                 asset=SceneDeck.scene(id).file();real=asset.startsWith("field/");
             }
             Files.writeString(dir.resolve("sources.tsv"),percent+"\t"+kind+"\t"+draw+"\t"+slot+"\t"+asset+"\t"+real+"\t"+p.real+"\n",StandardOpenOption.APPEND);
-            check(real==p.real&&(percent==50||real==(percent==100)),"source mismatch: "+asset);
-            if(percent==50&&slot==0&&real)realCounts[kind]++;
+            check(real==p.real&&(percent==30||real==(percent==100)),"source mismatch: "+asset);
+            if(percent==30&&slot==0&&real)realCounts[kind]++;
         }
     }
     private void sources(){
         step("default-policy",0,()->{
-            check(VerificationScreen.p.realPercent==50,"default realPercent");
+            check(VerificationScreen.p.realPercent==30,"default realPercent");
             Files.writeString(dir.resolve("sources.tsv"),"percent\tkind\tdraw\tslot\tasset\tactualReal\tselectedReal\n");
         });
-        for(int percent:new int[]{50,0,100}){
-            if(percent!=50)step("policy-"+percent,0,()->VerificationScreen.p.realPercent=percent);
-            for(int k=1;k<=5;k++)for(int n=1;n<=(percent==50?10:1);n++){
+        for(int percent:new int[]{30,0,100}){
+            if(percent!=30)step("policy-"+percent,0,()->VerificationScreen.p.realPercent=percent);
+            for(int k=1;k<=5;k++)for(int n=1;n<=(percent==30?10:1);n++){
                 int kind=k,draw=n;
                 String name="source-"+percent+"-"+kind+"-"+draw;
                 step(name,320,()->{expect(-1,0);check(panel().tab==3,"tab");practice(kind);});
-                step(name+"-check",350,()->{inspectSource(kind,percent,draw);if(percent!=50)shot(name);});
+                step(name+"-check",350,()->{inspectSource(kind,percent,draw);if(percent!=30)shot(name);});
                 step(name+"-back",0,()->screen().onClose());
             }
         }
         step("restore-default",350,()->{
-            VerificationScreen.p.realPercent=50;
+            VerificationScreen.p.realPercent=30;
             var lines=new ArrayList<String>();lines.add("kind,default_draws,real,minecraft");
             for(int k=1;k<=5;k++)lines.add(k+",10,"+realCounts[k]+","+(10-realCounts[k]));
             Files.write(dir.resolve("source-counts.csv"),lines);
@@ -286,7 +310,7 @@ public final class Probe {
     }
     private void practice(int kind,Puzzle.Theme theme){
         int b=TrustBook.brand(kind);
-        click(261+126*b,70);
+        center(ConsoleLayout.tab(true,b));
         check(panel().brand==b,"brand");
         int slot=-1;
         for(int i=0;i<Panel.PRACTICE[b].length;i++){
@@ -299,6 +323,77 @@ public final class Probe {
         click(hit.x()+hit.w()/2,hit.y()+hit.h()/2);
     }
     private void tile(int i){var g=panel().game;click(g.x(i),g.y(i));}
+    private void dragTile(int from,int to){
+        var g=panel().game;
+        var start=event(g.x(from),g.y(from));var end=event(g.x(to),g.y(to));
+        screen().mouseClicked(start,false);
+        screen().mouseDragged(end,end.x()-start.x(),end.y()-start.y());
+        screen().mouseReleased(end);
+        check(g.q.held<0,"drag did not release");
+    }
+    private void expansion(int k){
+        var q=panel().game.q;var e=q.expansion;var cells=q.cells;
+        switch(k){
+            case 38,40 -> tile(cells.indexOf(0));
+            case 39 -> tile(cells.indexOf(e.ingredient(e.missing)));
+            case 41 -> tile(2-e.variant);
+            case 42 -> {for(int i=0;i<3;i++)dragTile(i,cells.lastIndexOf(cells.get(i)));}
+            case 43,44,46 -> {for(int i=0;i<3;i++)tile(cells.indexOf(i));}
+            case 45 -> {
+                int first=switch(e.variant){case 0->0;case 1->2;default->3;};
+                for(int i=first;i<=4;i++)tile(cells.indexOf(i));
+            }
+            case 47 -> {for(int i=0;i<4;i++)tile(cells.indexOf(i));}
+            case 48 -> {dragTile(0,1);dragTile(0,2);}
+            case 49 -> {
+                boolean rollback=false;
+                for(int i=1;i<e.trace.length;i++)rollback|=e.trace[i]<e.trace[i-1];
+                tile(rollback?1:0);
+            }
+            default -> throw new IllegalArgumentException("Expansion "+k);
+        }
+        check(q.correct(),"input mismatch "+k+" cells="+cells+" picks="+q.picks);
+    }
+    private void expansionPages(){
+        until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+            perf=new Timings(false);
+            mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
+        });
+        step("console",750,()->{defaults();shot("console");});
+        step("practice",150,()->consoleTab(3));
+        row(11);int[][] groups={{43,44,45,46},{38,39,40,41},{42,47,48},{49}};
+        for(int index=0;index<groups.length;index++){
+            int brand=index;
+            step("provider-"+brand,700,()->center(ConsoleLayout.tab(true,brand)));
+            step("provider-list-"+brand,650,()->{
+                check(panel().tab==3&&panel().brand==brand,"provider list "+brand);
+                shot("practice-provider-"+brand);
+            });
+            for(int id:groups[index]){
+                step("open-"+id,150,()->{
+                    expect(-1,0);
+                    check(TrustBook.brand(id)==brand&&panel().brand==brand&&panel().tab==3,"provider "+id);
+                    practice(id);expect(id,0);
+                    check(screen().action<0&&panel().game.q.expansion.kind==id,"not practice "+id);
+                });
+                step("capture-"+id,700,()->{
+                    expect(id,0);
+                    if(id==49)check(panel().ui.time<panel().game.q.until,"missing observation interval");
+                    shot("row-"+id);
+                });
+
+                until("input-"+id,100,()->panel().ui.time>=panel().game.q.until,()->{expect(id,0);expansion(id);});
+                step("selected-"+id,350,()->shot("selected-"+id));
+                step("submit-"+id,100,()->{center(Hit.SEND);expect(id,3);});
+                step("pass-"+id,200,()->{expect(id,3);shot("pass-"+id);});
+                until("return-"+id,0,()->panel().kind==-1,()->{
+                    expect(-1,0);check(panel().tab==3&&panel().brand==brand&&!screen().closing,"practice return "+id);
+                });
+                step("returned-"+id,600,()->shot("returned-"+id));
+            }
+        }
+        finish();
+    }
     private void puzzle(int k){
         var g=panel().game;var q=g.q;var c=q.cells;
         switch(k){
@@ -334,6 +429,7 @@ public final class Probe {
             case 33 -> click(180,390);
             case 34 -> tile(c.indexOf(1));
             case 35,36,37 -> tile(c.indexOf(q.goal));
+            case 38,39,40,41,42,43,44,45,46,47,48,49 -> expansion(k);
         }
         click(288,460);expect(k,3);
     }
@@ -341,7 +437,10 @@ public final class Probe {
     private void row(int i){
         if(i==14)mailBranches();
         step("row-"+i,350,()->{
-            expect(-1,0);check(panel().tab==3,"tab");if(i==4)VerificationScreen.p.low[3]=2;practice(i);
+            expect(-1,0);check(panel().tab==3,"tab");
+            int previous=VerificationScreen.p.low[3];
+            if(i==4)VerificationScreen.p.low[3]=2;
+            try{practice(i);}finally{VerificationScreen.p.low[3]=previous;}
             expect(i,i==6?1:0);perf.scene="open-"+i;
             if((i==15||i==27)&&Files.exists(dir.resolve("meme-pages")))
                 check(panel().game.q.theme==(i==15?Puzzle.Theme.CAVE:Puzzle.Theme.COPPER),"missing MC theme "+i);
@@ -395,7 +494,8 @@ public final class Probe {
                     var m=panel().game.q.gesture;
                     check(!m.miss,"missed landing");return m.inZone(VerificationScreen.now());
                 },()->{puzzle(33);VerificationScreen.p.settings[5]=timeout[0];});
-            }else step("solve-"+i,i==25||i==29?2600:100,()->puzzle(i));
+            }else if(i==49)until("save-ready",0,()->panel().ui.time>=panel().game.q.until,()->puzzle(i));
+            else step("solve-"+i,i==25||i==29?2600:100,()->puzzle(i));
         }else if(i>=7)solve(i);
         else until("solve-"+i,0,()->playLegacy(i),()->expect(i,3));
         {
@@ -430,7 +530,7 @@ public final class Probe {
     private byte[] archive;
     private void verifyBook(String name)throws Exception{
         var trust=panel().trust;
-        Path path=(Path)field(trust,"FILE");
+        Path path=(Path)field(trust,"file");
         TrustBook memory=(TrustBook)field(trust,"book"),disk=TrustBook.load(path,VerificationScreen.data.history);
         var row=disk.get(0);
         log(name+" file="+path+" live="+memory.get(0)+" disk="+row+" total="+disk.sum(-1));
@@ -439,71 +539,125 @@ public final class Probe {
         if(archive==null)archive=bytes;else check(Arrays.equals(archive,bytes),"replay changed archive");
     }
     private void replay(){
-        step("recorded",500,()->{check(loaded(),"rejoin");mc.gui.setScreen(new VerificationScreen(null,-1,-1,null));});
-        step("recorded-open",450,()->{click(90,458);trust(0);verifyBook("recorded");});
-        step("catalog",300,()->{click(90,183);trust(2);});
+        step("world-only",500,()->{
+            check(loaded(),"world not loaded");
+            var f=TrustPanel.class.getDeclaredField("book");f.setAccessible(true);var book=(TrustBook)f.get(null);
+            check(book.sum(-1).seen()==0,"entry must not be recorded");
+            var policy=VerificationScreen.p;policy.chance[6]=100;
+            for(int i=0;i<10000;i++){
+                var random=new Random(i);int provider=LocalData.copy(policy).request(6,VerificationScreen.now(),random);
+                if(provider==0&&new Challenge.Draws().draw(0,6,random)==0){VerificationScreen.rng.setSeed(i);break;}
+            }
+            check(VerificationScreen.ask(6,null),"in-world check");expect(0,0);
+        });
+        step("official-checkbox",700,()->{VerificationScreen.rng.setSeed(0);click(36,250);expect(0,1);});
+        until("official-complete",0,this::loaded,()->{});
+        step("award-toast",700,()->shot("award-toast"));
+        step("vanilla-advancements",3500,()->{
+            var list=mc.getConnection().getAdvancements();
+            var root=list.get(net.minecraft.resources.Identifier.fromNamespaceAndPath("humanverification","trust/award_0"));
+            check(root!=null&&list.progress().get(root).isDone(),"HV advancement missing");
+            mc.gui.setScreen(new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(list));
+            list.setSelectedTab(root,true);
+        });
+        step("vanilla-shot",800,()->shot("advancements"));
+        step("vanilla-close",100,()->mc.gui.screen().onClose());
+        step("recorded",500,()->{check(loaded(),"rejoin");mc.gui.setScreen(VerificationScreen.archive(null));});
+        step("recorded-open",700,()->{trust(0);verifyBook("recorded");});
+        step("catalog",300,()->{archiveTab(1);});
         step("catalog-shot",400,()->shot("catalog-recorded"));
-        step("detail",100,()->{click(450,94);trust(2);check((int)field(panel().trust,"detail")==0,"detail");});
-        step("detail-shot",400,()->shot("detail-recorded"));
-        step("replay",100,()->{click(590,463);expect(0,0);check(screen().action<0,"replay action");});
+        step("replay",350,()->{click(280,115);expect(0,0);check(screen().action<0,"replay action");});
         step("replay-shot",400,()->shot("replay"));
         step("replay-check",0,()->{VerificationScreen.rng.setSeed(0);click(36,250);expect(0,1);});
         until("replay-success",0,()->panel().phase!=1,()->expect(0,3));
         step("replay-pass",200,()->{expect(0,3);shot("replay-success");});
-        until("replay-return",0,()->panel().kind==-1,()->{trust(2);check((int)field(panel().trust,"detail")==0,"replay detail");});
+        until("replay-return",0,()->panel().kind==-1,()->{trust(1);check((int)field(panel().trust,"scroll")==0,"replay scroll");});
         step("replay-unchanged",400,()->{verifyBook("after-replay");shot("replay-return");});
+    }
+    private java.util.concurrent.CompletableFuture<Integer> serverAwards;
+    private void readServerAwards(){
+        var server=mc.getSingleplayerServer();var uuid=mc.player.getUUID();
+        serverAwards=server.submit(()->{
+            var progress=server.getPlayerList().getPlayer(uuid).getAdvancements();int done=0;
+            for(int[] ids:TrustBook.BRANCHES)for(int id:ids){
+                var key=net.minecraft.resources.Identifier.fromNamespaceAndPath("humanverification","trust/award_"+id);
+                var holder=java.util.Objects.requireNonNull(server.getAdvancements().get(key));
+                if(progress.getOrStartProgress(holder).isDone())done++;
+            }
+            return done;
+        });
+    }
+    private long hvAwards(){
+        return mc.getConnection().getAdvancements().progress().entrySet().stream()
+            .filter(e->e.getKey().id().getNamespace().equals("humanverification")&&e.getValue().isDone()).count();
     }
     private boolean loaded(){return mc.level!=null&&mc.player!=null&&mc.gui.screen()==null&&mc.gui.overlay()==null&&mc.options.getEffectiveRenderDistance()==32;}
     private Object key;
-    private Object cache(String name,boolean on,boolean guard,boolean dynamic)throws Exception{
+    private Object cache(String name,boolean on,boolean still,boolean dynamic)throws Exception{
         var p=panel();var filter=field(p.blur,"filter");
         Object cached=filter==null?null:field(filter,"cached");
-        log(name+" guard="+p.draft.performanceGuard+" blur="+p.draft.settings[7]+" visual="+p.visual+" key="+cached);
-        check(!(boolean)field(p.blur,"failed")&&p.draft.performanceGuard==guard&&
-              (boolean)field(p.shell,"protection")==guard&&p.visual.mode()==HvShell.Mode.FULL,name);
-        if(!guard)check(p.visual.quality()==HvShell.Quality.FULL,name+" degraded");
-        if(on)check(cached!=null&&(long)field(cached,"revision")== (dynamic?Long.MIN_VALUE:0L),name+" revision");
-        else check(filter==null,name+" filter allocated");
+        var mode=still?HvShell.Mode.OFF:HvShell.Mode.FULL;
+        log(name+" blur="+p.draft.settings[7]+" visual="+p.visual+" key="+cached);
+        check(!(boolean)field(p.blur,"failed")&&p.visual.mode()==mode&&p.ui.enabled==!still,name+" mode");
+        check(p.draft.settings[7]==(on?5:0),name+" blur setting");
+        if(on){
+            check(cached!=null&&(long)field(cached,"revision")== (dynamic?Long.MIN_VALUE:0L),name+" revision");
+            check((int)field(cached,"passes")==5,name+" expected five blur passes");
+        }else check(filter==null,name+" filter allocated");
         return cached;
     }
-    private void kawase(boolean dynamic,boolean on,boolean guard){
-        String name="kawase-"+(dynamic?"dynamic":"static")+(on?"-on":"-off")+(guard?"-guard":"-unguarded");
+    private void kawase(boolean dynamic,boolean on,boolean still){
+        String name="kawase-"+(dynamic?"dynamic":"static")+(on?"-on":"-off")+(still?"-still":"-animated");
         step(name+"-open",350,()->{
             var parent=mc.gui.screen();
             check(dynamic?parent instanceof TitleScreen:loaded(),name+" parent");
             var s=new VerificationScreen(parent,-1,-1,null);
-            s.panel.draft.settings[7]=on?2:0;s.panel.draft.performanceGuard=guard;
+            VerificationScreen.p.settings[7]=s.panel.draft.settings[7]=on?5:0;
+            VerificationScreen.p.settings[9]=s.panel.draft.settings[9]=still?0:1;
             mc.gui.setScreen(s);
         });
-        step(name+"-warm",950,()->key=cache(name,on,guard,dynamic));
+        step(name+"-warm",950,()->key=cache(name,on,still,dynamic));
         sample(name,200,4000);
         step(name+"-check",0,()->{
-            Object next=cache(name+"-end",on,guard,dynamic);
+            Object next=cache(name+"-end",on,still,dynamic);
             // HvFilter replaces the key only when it actually recomputes the passes.
-            if(on&&!guard)check(dynamic?key!=next:key==next,name+" cache identity");
+            if(on)check(dynamic?key!=next:key==next,name+" cache identity");
             shot(name);
         });
         step(name+"-close",100,()->screen().onClose());
-        until(name+"-closed",0,()->dynamic?mc.gui.screen() instanceof TitleScreen:loaded(),()->key=null);
+        until(name+"-closed",0,()->dynamic?mc.gui.screen() instanceof TitleScreen:loaded(),()->{key=null;VerificationScreen.p.settings[7]=5;VerificationScreen.p.settings[9]=1;});
     }
     private void modes(){
-        step("appearance",150,()->{click(90,296);check(panel().tab==5,"appearance");});
-        for(var mode:List.of(HvShell.Mode.REDUCED,HvShell.Mode.OFF,HvShell.Mode.FULL)){
-            step("switch-"+mode,250,()->click(400,159));
+        step("appearance",150,()->{consoleTab(5);});
+        for(var mode:List.of(HvShell.Mode.OFF,HvShell.Mode.FULL)){
+            step("switch-"+mode,600,()->click(646,ConsoleLayout.row(false,1).midY()));
             step("motion-"+mode,450,()->{
                 var p=panel();log("mode="+mode+" actual="+p.visual);
                 check(p.visual.mode()==mode&&p.ui.enabled==(mode!=HvShell.Mode.OFF),"motion "+mode);
+                check(p.draft.settings[7]==5&&(int)field(field(field(p.blur,"filter"),"cached"),"passes")==5,"motion changed blur");
                 shot("motion-"+mode);
             });
         }
     }
+    private void seedCheckbox(){
+        // Simulate only on a disposable policy. The actual attempt must pass through ask and Draws.
+        var live=VerificationScreen.p;
+        for(int seed=0;seed<4096;seed++){
+            var copy=LocalData.copy(live);
+            copy.pending=live.pending;
+            var random=new Random(seed);
+            int brand=copy.request(0,VerificationScreen.now(),random);
+            if(brand==0&&new Challenge.Draws().draw(brand,0,random)==0){
+                VerificationScreen.rng.setSeed(seed);return;
+            }
+        }
+        throw new IllegalStateException("No checkbox seed for world entry");
+    }
     private void official(){
-        step("leave-replay",300,()->{click(90,463);});
-        step("leave-trust",320,()->click(90,463));
-        step("leave-dashboard",320,()->{trust(-1);screen().onClose();});
-        var seen=new HashSet<Integer>();
+        step("leave-trust",600,()->click(685,32));
+        until("archive-closed",0,this::loaded,()->{});
         for(int i=1;i<=45;i++){
-            int n=i, service=new int[]{1,4,5}[(i-1)%3];
+            int n=i, service=(i-1)%4;
             until("official-"+n,0,this::loaded,()->{
                 var policy=VerificationScreen.p;
                 if(n==5||n==19||n==34){
@@ -516,8 +670,7 @@ public final class Probe {
                 Arrays.fill(policy.weights[6],0);policy.weights[6][service]=100;
                 check(VerificationScreen.ask(6,null),"official trigger");
                 int kind=panel().kind;
-                check(Challenge.service(kind)==service&&(kind>=15)==(n%5==0),"cadence "+n+" kind="+kind);
-                if(kind>=15)check(seen.add(kind),"premature repeat "+kind);
+                check(Challenge.provider(kind)==service,"provider "+service+" kind="+kind);
             });
             if(n%5==0)step("official-shot-"+n,330,()->shot("official-"+n));
             step("official-close-"+n,250,()->screen().onClose());
@@ -542,12 +695,45 @@ public final class Probe {
     }
     private Probe(Minecraft m,Path path)throws Exception{
         mc=m;dir=path;
+        if(Files.exists(dir.resolve("expansion-pages"))){expansionPages();return;}
+        if(Files.exists(dir.resolve("blur-test"))){
+            boolean on=Files.readString(dir.resolve("blur-test")).trim().equals("on");
+            var gpu=RenderSystem.getDevice().getDeviceInfo();
+            Files.writeString(dir.resolve("device.txt"),gpu.name()+" "+gpu.backendName()+" "+m.getWindow().getWidth()+"x"+m.getWindow().getHeight()+" period="+gpu.timestampPeriod());
+            perf=new Timings(true);
+            perf.scene="startup";
+            until("title",0,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->perf.scene=null);
+            sample("menu",1200,3000);
+            step("open",200,()->{
+                VerificationScreen.p.settings[7]=on?5:0;
+                mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
+                perf.scene="cold-panel";
+            });
+            step("warm",650,()->{perf.scene=null;key=cache("panel",on,false,true);});
+            sample("panel",500,5000);
+            step("practice",100,()->consoleTab(3));
+            step("image",850,()->{
+                check(panel().photos.isEmpty(),"preloaded photos");
+                VerificationScreen.rng.setSeed(263);
+                practice(1);expect(1,0);perf.scene="first-image";
+            });
+            step("loaded",650,()->{
+                perf.scene=null;
+                log("photos="+panel().photos.keySet());
+                check(!panel().photos.isEmpty(),"no photos");
+                if(on)check(key!=cache("image",true,false,true),"stale blur");
+                else cache("image",false,false,true);
+            });
+            sample("image",500,5000);
+            step("verify",100,()->{expect(1,0);cache("end",on,false,true);shot("image");});
+            finish();return;
+        }
         if(Files.exists(dir.resolve("practice-pages"))){
             until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
                 perf=new Timings(false);
                 mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
             });
-            step("practice",750,()->click(80,212));
+            step("practice",750,()->consoleTab(3));
             step("entries",850,()->{check(panel().tab==3,"practice tab");shot("practice");});
             for(int id:new int[]{15,27})for(var theme:new Puzzle.Theme[]{id==15?Puzzle.Theme.CAVE:Puzzle.Theme.COPPER,Puzzle.Theme.CLASSIC}){
                 String name=id+"-"+theme;
@@ -557,7 +743,7 @@ public final class Probe {
                 until("return-"+name,0,()->panel().kind==-1,()->expect(-1,0));
             }
             for(int id:new int[]{16,25,29,30})row(id);
-            step("bedrock",500,()->click(387,70));
+            step("bedrock",500,()->center(ConsoleLayout.tab(true,1)));
             step("bedrock-menu",800,()->{check(panel().brand==1,"brand");shot("bedrock");});
             for(var theme:new Puzzle.Theme[]{Puzzle.Theme.CLASSIC,Puzzle.Theme.WATERLOGGED,Puzzle.Theme.VERTICAL}){
                 String name="35-"+theme;
@@ -578,7 +764,7 @@ public final class Probe {
                 check(mc.level==null,"world loaded");perf=new Timings(false);
                 mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
             });
-            step("practice",750,()->click(80,212));
+            step("practice",750,()->consoleTab(3));
             step("open-gaze",750,()->{practice(32);expect(32,0);});
             until("gaze",750,()->panel().enderman.ready(),()->{
                 var gaze=panel().game.q.gesture;
@@ -600,7 +786,7 @@ public final class Probe {
             step("dashboard",750,()->{
                 check(((Map<?,?>)field(panel(),"previews")).isEmpty(),"test previews on dashboard");shot("dashboard");
             });
-            step("practice",100,()->click(80,212));
+            step("practice",100,()->consoleTab(3));
             step("open-pigs",750,()->{practice(37);expect(37,0);});
             until("pigs",750,()->panel().pigs.ready(),()->{
                 var pigs=panel().pigs;
@@ -672,25 +858,39 @@ public final class Probe {
             until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
                 perf=new Timings(false);
                 var console=new VerificationScreen(mc.gui.screen(),-1,-1,null);
-                console.panel.draft.performanceGuard=false;
                 mc.gui.setScreen(console);
             });
-            step("tests",700,()->click(80,212));
+            step("slider-tab",700,()->{defaults();consoleTab(2);});
+            step("animated-slider",65,()->{
+                var bounds=ConsoleLayout.row(false,4);
+                int x=550;
+                while(x>490&&Math.round((panel().page.dragX(bounds,x)-411)/1.55f)==Math.round((x-411)/1.55f))x--;
+                var point=event(x,bounds.midY()+3);
+                check(panel().page.options<1,"expected entering slider");
+                screen().mouseClicked(point,false);
+                int before=panel().draft.settings[0];
+                int raw=Math.round((x-411)/1.55f);
+                check(before!=raw&&before==Math.round((panel().page.dragX(bounds,x)-411)/1.55f),"slider test must distinguish raw and painted coordinates");
+                log("slider raw="+raw+" painted="+before);
+                screen().mouseReleased(point);
+                check(panel().draft.settings[0]==before,"value jumped on release");
+                screen().mouseClicked(point,false);
+                screen().mouseDragged(event(710,44),279,-80);
+                check(panel().draft.settings[0]==100,"outside right clamp");
+                screen().mouseReleased(event(710,44));
+            });
+            step("slider-keys",200,()->{
+                int[] keys={KEY_HOME,KEY_RIGHT,KEY_RIGHT,KEY_LEFT,KEY_END};
+                int[] codes={KEYCODE_HOME,KEYCODE_RIGHT,KEYCODE_RIGHT,KEYCODE_LEFT,KEYCODE_END},expected={0,1,11,10,100};
+                for(int i=0;i<keys.length;i++){
+                    screen().keyPressed(new net.minecraft.client.input.KeyEvent(keys[i],codes[i],i==2?MOD_SHIFT:0));
+                    check(panel().draft.settings[0]==expected[i],"keyboard slider "+i);
+                }
+            });
+            step("tests",700,()->consoleTab(3));
             rapid(false);
             trustPages();
-            step("enable-guard",100,()->{
-                check(panel().visual.quality()==HvShell.Quality.FULL,"full quality not exercised");
-                panel().draft.performanceGuard=true;
-            });
-            step("sample-overruns",100,()->{
-                var p=panel();
-                check(p.draft.performanceGuard,"guard off");
-                for(int i=0;i<3*HvTokens.PERFORMANCE_WINDOWS*HvTokens.PERFORMANCE_WINDOW;i++)p.shell.sample(3,1.5);
-                shotPrefix="guard-";
-            });
-            step("merged",300,()->check(panel().visual.quality()==HvShell.Quality.MERGED,"not merged"));
-            trustPages();
-            rapid(false);
+            modes();
             finish();return;
         }
         if(Files.exists(dir.resolve("scale-pages"))){
@@ -708,10 +908,10 @@ public final class Probe {
                     var w=mc.getWindow();
                     log(name+" actual="+w.getGuiScale()+" screen="+screen().width+"x"+screen().height+" pixels="+w.getWidth()+"x"+w.getHeight());
                     check(screen().width==w.getGuiScaledWidth()&&screen().height==w.getGuiScaledHeight(),name);
-                    click(80,86);check(panel().tab==0,"first tab");
+                    consoleTab(1);
                 });
                 step(name+"-capture",800,()->shot(name));
-                step(name+"-tests",100,()->{shotPrefix=name+"-";click(80,212);});
+                step(name+"-tests",100,()->{shotPrefix=name+"-";consoleTab(3);});
                 row(5);
                 step(name+"-done",0,()->shotPrefix="");
             }
@@ -722,8 +922,8 @@ public final class Probe {
                 perf=new Timings(false);
                 mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
             });
-            for(int tab:new int[]{0,1,2,4,5,6,3}){
-                step("console-open-"+tab,350,()->click(80,86+42*tab));
+            for(int tab:new int[]{1,2,5,3}){
+                step("console-open-"+tab,350,()->consoleTab(tab));
                 if(tab==2||tab==4||tab==3)step("footer-edge-"+tab,35,()->{
                     for(int x:new int[]{410,620})check(panel().page.hitY(x,453)==453,"footer intercepted: "+tab);
                 });
@@ -731,21 +931,16 @@ public final class Probe {
                     check(panel().tab==tab,"console tab "+tab);shot(tab==3?"practice":"console-"+tab);
                 });
                 if(tab==2){
-                    step("service-last-tab",100,()->{click(651,96);check(panel().actionIndex==9,"last service tab");});
-                    step("service-last-row",740,()->{click(620,429);check(panel().editingNumber(),"last field");});
+                    step("service-last-row",740,()->{click(620,ConsoleLayout.row(false,7).midY());check(panel().editingNumber(),"last field");});
                     step("service-edit",220,()->{shot("edit-last");panel().finishNumber(false);});
                 }
             }
-            step("layout-trust",100,()->{click(90,458);trust(0);});
-            for(int tab:new int[]{0,1,2,3,4,6}){
-                step("trust-open-"+tab,350,()->{click(90,91+46*tab);trust(tab);});
+            archiveCycle();
+            for(int tab:new int[]{0,1,2}){
+                step("trust-open-"+tab,350,()->{archiveTab(tab);});
                 step("trust-view-"+tab,700,()->shot("trust-"+tab));
             }
-            step("layout-files",650,()->{click(90,321);trust(5);});
-            step("layout-candidate",700,()->{click(450,316);check((int)field(panel().trust,"detail")==5,"candidate");});
-            step("layout-caption",750,()->shot("candidate"));
-            step("layout-back",100,()->click(90,463));
-            step("layout-exit",700,()->{click(90,463);trust(-1);});
+            returnToTests();
             step("layout-check",700,()->{practice(0);expect(0,0);});
             for(int i:new int[]{1,2}){
                 step("layout-link-"+i,650,()->{click(i==1?256:322,278);check(panel().legal==i,"legal");});
@@ -769,6 +964,24 @@ public final class Probe {
             var settings=new LevelSettings(world,GameType.CREATIVE,new LevelSettings.DifficultySettings(Difficulty.PEACEFUL,false,false),false,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel(world,settings,new WorldOptions(263L,true,false),WorldPresets::createNormalWorldDimensions,mc.gui.screen());
         });
+        if(Files.exists(dir.resolve("welcome-test"))){
+            until("interrupt",0,()->mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null&&v.panel.welcome.remaining()<4300,()->{
+                check(!panel().welcome.ready(),"already acknowledged");
+                mc.gui.setScreen(null);
+            });
+        }
+        until("welcome",0,()->mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null&&v.panel.rendered&&v.panel.welcome.remaining()<5000,()->shot("welcome"));
+        step("welcome-locked",450,()->{
+            var notice=screen();
+            check(!panel().welcome.ready(),"early unlock");
+            click(180,436);
+            for(var event:List.of(new KeyEvent(KEY_RETURN,KEYCODE_RETURN,0),new KeyEvent(KEY_ESCAPE,27,0),new KeyEvent(KEY_H,'h',0)))notice.keyPressed(event);
+            check(mc.gui.screen()==notice&&!notice.closing,"early dismissal");
+        });
+        step("welcome-half",1950,()->shot("half"));
+        until("welcome-ready",0,()->panel().welcome.ready(),()->check(panel().welcome.remaining()==0,"timer"));
+        step("welcome-enabled",150,()->shot("enabled"));
+        step("welcome-close",100,()->click(180,436));
         until("ready",0,this::loaded,()->{
             // Frame is the only installed probe. Submit is required for GPU samples.
             perf=new Timings(false);
@@ -777,6 +990,102 @@ public final class Probe {
             Files.writeString(dir.resolve("device.txt"),gpu.name()+" "+gpu.backendName()+" "+mc.getWindow().getWidth()+"x"+mc.getWindow().getHeight()+" chunks="+mc.options.getEffectiveRenderDistance());
         });
         // Defer constructing the gameplay action queue until world loading is over.
+        if(Files.exists(dir.resolve("welcome-test"))){
+            step("h",500,()->KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard.h")));
+            until("archive",0,()->mc.gui.screen() instanceof VerificationScreen,()->trust(0));
+            step("archive-shot",750,()->shot("archive"));
+            rapid(true);
+            for(int tab:new int[]{0,1,2}){
+                step("archive-tab-"+tab,150,()->archiveTab(tab));
+                step("archive-view-"+tab,700,()->{trust(tab);shot("archive-"+tab);});
+            }
+            step("archive-close",100,()->click(685,32));
+            until("command",250,this::loaded,()->mc.getConnection().sendCommand("hv"));
+            until("console",0,()->mc.gui.screen() instanceof VerificationScreen,()->trust(-1));
+            step("console-shot",750,()->{defaults();shot("console");});
+            for(int tab:new int[]{1,2,5,3}){
+                step("console-tab-"+tab,150,()->consoleTab(tab));
+                step("console-view-"+tab,700,()->shot("console-"+tab));
+            }
+            rapid(false);
+            step("settings",150,()->consoleTab(2));
+            step("change-provider",700,()->{click(660,ConsoleLayout.row(false,0).midY());check(panel().draft.enabled[0]==0,"toggle");screen().onClose();check(panel().confirm,"pending");});
+            step("changes",700,()->shot("changes"));
+            step("cancel-changes",100,()->{click(360,290);check(!panel().confirm&&panel().draft.enabled[0]==0,"cancel");screen().onClose();});
+            step("discard-reverse",700,()->{click(210,290);check(screen().closing&&panel().draft.enabled[0]==1,"discard");screen().onClose();});
+            step("followup-slider",750,()->{click(489,ConsoleLayout.row(false,4).midY());check(panel().draft.settings[0]==50,"slider");screen().onClose();check(panel().confirm,"reverse close");});
+            step("save-exit",700,()->{click(510,290);check(screen().closing&&LocalData.load().config.settings[0]==50,"save");});
+            until("disconnect",500,this::loaded,()->{
+                mc.level.disconnect(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+                mc.disconnectWithSavingScreen();mc.gui.setScreen(new TitleScreen());
+            });
+            until("reload",1000,()->mc.level==null&&mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                seedCheckbox();
+                mc.createWorldOpenFlows().openWorld(world,()->mc.gui.setScreen(new TitleScreen()));
+                expect(0,0);
+            });
+            step("verify-world",700,()->{VerificationScreen.rng.setSeed(0);click(36,250);expect(0,1);});
+            until("rejoin",0,this::loaded,()->{});
+            step("no-repeat",2000,()->check(loaded(),"notice repeated"));
+            replay();
+            step("leave-first",600,()->click(685,32));
+            String other=world+"-other";
+            for(String destination:List.of(other,world)){
+                boolean fresh=destination.equals(other);
+                until("switch-disconnect",500,this::loaded,()->{
+                    mc.level.disconnect(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+                    mc.disconnectWithSavingScreen();mc.gui.setScreen(new TitleScreen());
+                });
+                until("switch-open",1000,()->mc.level==null&&mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                    if(fresh){
+                        var settings=new LevelSettings(other,GameType.CREATIVE,new LevelSettings.DifficultySettings(Difficulty.PEACEFUL,false,false),false,WorldDataConfiguration.DEFAULT);
+                        mc.createWorldOpenFlows().createFreshLevel(other,settings,new WorldOptions(264L,true,false),WorldPresets::createNormalWorldDimensions,mc.gui.screen());
+                    }else{
+                        seedCheckbox();mc.createWorldOpenFlows().openWorld(world,()->mc.gui.setScreen(new TitleScreen()));expect(0,0);
+                    }
+                });
+                if(fresh)until("second-notice",0,()->mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null&&v.panel.welcome.ready(),()->click(180,436));
+                else step("first-checkbox",700,()->{VerificationScreen.rng.setSeed(0);click(36,250);expect(0,1);});
+                until("switch-ready",0,this::loaded,()->mc.gui.setScreen(VerificationScreen.archive(null)));
+                step("switch-check",750,()->{
+                    trust(0);var t=panel().trust;
+                    check(((Path)field(t,"file")).toString().contains(destination),"wrong archive path");
+                    if(fresh){check(((TrustBook)field(t,"book")).sum(-1).seen()==0,"second world not empty");click(685,32);}
+                    else verifyBook("first-world-restored");
+                });
+            }
+            // Exercise the real payload, server awards and client advancement tree in the isolated world.
+            step("sync-all",300,()->{
+                var sample=new TrustBook(new long[7]);int count=0;
+                for(int[] branch:TrustBook.BRANCHES)for(int id:branch){check(sample.claimAchievement(id),"duplicate id");count++;}
+                check(count==27,"HV advancement count");HvAdvancements.sync(sample);
+                click(685,32);
+            });
+            until("all-granted",0,()->loaded()&&hvAwards()==27,this::readServerAwards);
+            until("server-granted",0,()->serverAwards.isDone(),()->{
+                check(serverAwards.join()==27,"server grant mismatch");mc.gui.setScreen(VerificationScreen.archive(null));
+            });
+            step("archive-options",600,()->click(634,27));
+            step("clear-ask",700,()->{trust(5);click(550,469);});
+            step("clear-confirm",500,()->{check((boolean)field(panel().trust,"confirm"),"confirm");click(550,469);});
+            step("clear-disk",400,()->{
+                var clearedFile=(Path)field(panel().trust,"file");
+                check(TrustBook.load(clearedFile,new long[7]).sum(-1).seen()==0,"archive not cleared");
+                click(685,32);
+            });
+            until("clear-advancements",0,()->{
+                var list=mc.getConnection().getAdvancements();
+                // Vanilla retains progress entries when it removes nodes from the visible tree.
+                for(int[] ids:TrustBook.BRANCHES)for(int id:ids){
+                    var key=net.minecraft.resources.Identifier.fromNamespaceAndPath("humanverification","trust/award_"+id);
+                    if(list.get(key)!=null)return false;
+                }
+                return true;
+            },this::readServerAwards);
+            until("server-cleared",0,()->serverAwards.isDone(),()->check(serverAwards.join()==0,"server revoke mismatch"));
+            until("catalog-closed",0,this::loaded,()->{});
+            finish();return;
+        }
         step("schedule",0,()->scheduleWorld(world));
     }
     private void scheduleWorld(String world){
@@ -789,12 +1098,13 @@ public final class Probe {
         kawase(false,false,false);
         kawase(false,true,false);
         kawase(false,true,true);
+        kawase(false,false,true);
         step("panel",100,()->{check(loaded(),"world");mc.gui.setScreen(new VerificationScreen(null,-1,-1,null));});
         sample("panel",750,4000);
         step("dashboard-before",100,()->shot("dashboard-before"));
         if(!BASELINE){
             modes();
-            step("tests",100,()->click(80,212));
+            step("tests",100,()->consoleTab(3));
             step("console-mid",110,()->shot("console-mid"));
             step("tab",400,()->{check(panel().tab==3,"test tab");shot("tests");});
             rapid(false);
@@ -816,9 +1126,11 @@ public final class Probe {
         until("title",1000,()->mc.level==null&&mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{});
         kawase(true,false,false);
         kawase(true,true,false);
+        kawase(true,true,true);
+        kawase(true,false,true);
         if(BASELINE){finish();return;}
         until("open",1000,()->mc.level==null&&mc.gui.screen() instanceof TitleScreen,()->{
-            VerificationScreen.rng.setSeed(0);
+            seedCheckbox();
             mc.createWorldOpenFlows().openWorld(world,()->mc.gui.setScreen(new TitleScreen()));
             expect(0,0);check(screen().action==0,"open");
         });

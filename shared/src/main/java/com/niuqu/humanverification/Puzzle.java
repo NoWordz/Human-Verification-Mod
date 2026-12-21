@@ -8,6 +8,7 @@ final class Puzzle {
         String base(){return deep?(diamond?"deepslate_diamond_ore":"deepslate"):(diamond?"diamond_ore":"stone");}
     }
     final Theme theme;
+    final PuzzleExpansion expansion;
     final MemeRound gesture;
     static final String[] CUT={"exposed_cut_copper","weathered_cut_copper","oxidized_cut_copper"};
     static final String[] SHAPE={"","_slab","_stairs"};
@@ -52,6 +53,7 @@ final class Puzzle {
     }
     Puzzle(int k,Random r,long now,Practice practice){
         this.k=k;a=r.nextInt(6)+1;b=r.nextInt(6)+1;
+        expansion=k>=38&&k<=49?new PuzzleExpansion(k,r):null;
         gesture=k==32||k==33?new MemeRound(r):null;
         theme=practice!=null?practice.theme():switch(k){
             case 15 -> r.nextBoolean()?Theme.CAVE:Theme.CLASSIC;
@@ -62,8 +64,11 @@ final class Puzzle {
         rocks=theme==Theme.CAVE?cave(r):List.of();
         // The answer is generated per puzzle; the joke is a skin, not a fixed answer.
         goal=switch(k){case 34->1;case 17->3;case 26->a+b;case 35->r.nextInt(theme==Theme.WATERLOGGED?6:9);case 19->8;case 31->24;case 20->1+r.nextInt(3);default->r.nextInt(9);};
-        for(int i=0;i<(k==31?25:9);i++)cells.add(i);
-        Collections.shuffle(cells,r);
+        if(expansion!=null)cells.addAll(expansion.slots);
+        else {
+            for(int i=0;i<(k==31?25:9);i++)cells.add(i);
+            Collections.shuffle(cells,r);
+        }
         switch(k){
             case 15 -> {if(theme==Theme.CLASSIC)for(int i=0;i<9;i++)cells.set(i,cells.get(i)+1);}
             case 16,25,30 -> {path.addAll(cells.subList(0,3));Collections.shuffle(cells,r);}
@@ -117,6 +122,7 @@ final class Puzzle {
         started=now;missedAt=-1000;rang=false;
         if(gesture!=null)gesture.reset();
         until=k==18?now+4000:k==25?now+3500:0;
+        if(k==49)until=now+4*PuzzleExpansion.SAVE_STEP;
         if(k==19||k==31)picks.add(0);
     }
     long idleSince(long last){
@@ -126,6 +132,7 @@ final class Puzzle {
     }
     void advance(long now){if(gesture!=null)gesture.advance(now);if(second>=0&&now>=until)first=second=-1;}
     boolean correct(){
+        if(expansion!=null)return expansion.correct(picks);
         return switch(k){
             case 15 -> {
                 for(int i=0;i<cells.size();i++)if(picks.contains(i)!=target(i))yield false;
@@ -149,6 +156,7 @@ final class Puzzle {
     void select(int i,long now){
         advance(now);
         if(i<0||i>=cells.size()||now<until)return;
+        if(expansion!=null){expansion.select(picks,i);return;}
         switch(k){
             case 17 -> {
                 if(i/3!=crossingRow())return;

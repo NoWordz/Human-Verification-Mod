@@ -1,0 +1,22 @@
+{
+  "parent": "humanverification:trust/award_18",
+  "display": {
+    "icon": {
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "screen.humanverification.award4"
+    },
+    "description": {
+      "translate": "screen.humanverification.goal4"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

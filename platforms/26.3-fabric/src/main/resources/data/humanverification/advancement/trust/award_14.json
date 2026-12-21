@@ -1,0 +1,22 @@
+{
+  "parent": "humanverification:trust/award_13",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "screen.humanverification.award14"
+    },
+    "description": {
+      "translate": "screen.humanverification.goal14"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

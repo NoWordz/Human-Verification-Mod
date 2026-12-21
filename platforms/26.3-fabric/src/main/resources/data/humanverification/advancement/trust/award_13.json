@@ -1,0 +1,22 @@
+{
+  "parent": "humanverification:trust/award_12",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "screen.humanverification.award13"
+    },
+    "description": {
+      "translate": "screen.humanverification.goal13"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

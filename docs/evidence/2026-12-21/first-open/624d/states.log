@@ -1,0 +1,7 @@
+menu cap=60 reason=OUT_OF_LEVEL_MENU
+panel guard=false blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=6, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=-9223372036854775808]
+panel cap=60 reason=OUT_OF_LEVEL_MENU
+photos=[208, 129, 292, 72, 140, 300, 173, 45, 222]
+image guard=false blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=6, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=-9223372036854775808]
+image cap=60 reason=OUT_OF_LEVEL_MENU
+end guard=false blur=2 visual=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] key=Key[source=6, width=1920, height=1080, divisor=2, passes=5, radius=1.0, revision=-9223372036854775808]

@@ -43,10 +43,10 @@ class HvFilterGlTest {
                 assertEquals(77,pixels.get(edge+3));
                 assertEquals(0,filter.render(texture,64,64,full,1));
                 assertEquals(full.passes(),filter.render(texture,64,64,full,2));
-                var low = shell.frame(1001,HvShell.Mode.REDUCED);
-                assertEquals(low.passes(),filter.render(texture,64,64,low,2));
+                var low = shell.frame(1001,HvShell.Mode.OFF);
+                assertEquals(0,filter.render(texture,64,64,low,2));
                 for (int i=0;i<2;i++) assertEquals(low.passes(),filter.render(texture,64,64,low,HvKawase.DYNAMIC));
-                assertEquals(0,filter.render(texture,64,64,shell.frame(1002,HvShell.Mode.OFF),2));
+                assertEquals(full.passes(),filter.render(texture,64,64,shell.frame(1002,HvShell.Mode.OFF),2));
                 glDisable(GL_SCISSOR_TEST);
                 for (int height : new int[]{720,1080,1440,2160}) {
                     int width = height*16/9;

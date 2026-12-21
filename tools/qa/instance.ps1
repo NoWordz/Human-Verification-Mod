@@ -1,6 +1,7 @@
 #requires -Version 7
-param([ValidateSet('26.3-Fabric 0.19.5','26.3-Fabriv','26.3-Fabric')][string]$Instance='26.3-Fabriv',[string]$VersionJson,[string]$GameVersionDir,[string[]]$ExtraMod,[string]$Candidate,[switch]$Launch,[switch]$Baseline,[switch]$PracticePages,[switch]$GazePage,[switch]$PigPage,[switch]$EntityPages,[switch]$MemePages,[switch]$TraceCrash,[switch]$StackPreTouch,[switch]$ScalePages,[switch]$RapidPages,[string]$RuntimeJava,[ValidateSet('zh_cn','en_us')][string]$UiLanguage='zh_cn')
+param([switch]$ExpansionPages,[switch]$WelcomeTest,[ValidateSet("off","on")][string]$BlurTest,[ValidateSet('26.3-Fabric 0.19.5','26.3-Fabriv','26.3-Fabric')][string]$Instance='26.3-Fabriv',[string]$VersionJson,[string]$GameVersionDir,[string[]]$ExtraMod,[string]$Candidate,[switch]$Launch,[switch]$Baseline,[switch]$PracticePages,[switch]$GazePage,[switch]$PigPage,[switch]$EntityPages,[switch]$MemePages,[switch]$TraceCrash,[switch]$StackPreTouch,[switch]$ScalePages,[switch]$RapidPages,[string]$RuntimeJava,[ValidateSet('zh_cn','en_us')][string]$UiLanguage='zh_cn')
 $ErrorActionPreference='Stop'
+if($ExpansionPages -and ($WelcomeTest -or $BlurTest -or $Baseline -or $PracticePages -or $GazePage -or $PigPage -or $EntityPages -or $MemePages -or $RapidPages -or $ScalePages)){throw 'ExpansionPages requires a separate run'}
 if($PracticePages -and ($GazePage -or $PigPage -or $EntityPages -or $MemePages -or $RapidPages -or $ScalePages -or $Baseline)){throw 'PracticePages requires a separate run'}
 if($GazePage -and ($PigPage -or $EntityPages -or $MemePages -or $RapidPages -or $ScalePages -or $Baseline)){throw 'GazePage requires a separate run'}
 if($PigPage -and ($EntityPages -or $MemePages -or $RapidPages -or $ScalePages -or $Baseline)){throw 'PigPage requires a separate run'}
@@ -66,6 +67,14 @@ $null=New-Item -ItemType Directory -Force $classes
 & "$bin/javac.exe" -proc:none -encoding UTF-8 --release 25 -cp "$cp;$($hv[0].FullName)" -d $classes @((Get-ChildItem $PSScriptRoot/*.java).FullName)
 if($LASTEXITCODE){throw 'Probe compilation failed'}
 Copy-Item "$PSScriptRoot/*.json" $classes
+if($WelcomeTest -and ($BlurTest -or $Baseline -or ($PSBoundParameters.Keys -like "*Page*"))){throw "Run WelcomeTest separately"}
+if($BlurTest){
+    if($Baseline -or $TraceCrash -or ($PSBoundParameters.Keys -like '*Page*')){throw 'Run BlurTest separately'}
+    $config=Get-Content "$classes/hvqa.mixins.json" -Raw | ConvertFrom-Json
+    $config.client=@('Frame','Submit')
+    $config | ConvertTo-Json | Set-Content "$classes/hvqa.mixins.json" -Encoding utf8NoBOM
+    Set-Content "$out/blur-test" $BlurTest
+}
 if($Baseline){
     $config=Get-Content "$classes/hvqa.mixins.json" -Raw | ConvertFrom-Json
     $config.client=@('Frame')
@@ -76,6 +85,8 @@ if($LASTEXITCODE){throw 'Probe packaging failed'}
 Write-Host "$Instance $($loader[0]); $($libs.Count) libraries; $($mods.Count) mods; $out"
 if(!$Launch){return}
 $run="$out/game"
+if($ExpansionPages){New-Item -ItemType File "$out/expansion-pages" | Out-Null}
+if($WelcomeTest){New-Item -ItemType File "$out/welcome-test" | Out-Null}
 if($RapidPages){New-Item -ItemType File "$out/rapid-pages" | Out-Null}
 if($ScalePages){New-Item -ItemType File "$out/scale-pages" | Out-Null}
 if($PracticePages){New-Item -ItemType File "$out/practice-pages" | Out-Null}
@@ -90,7 +101,7 @@ $mods.FullName | Set-Content "$out/mods.txt"
 Push-Location $run
 try {
     $started=[DateTimeOffset]::UtcNow
-    [IO.File]::WriteAllText("$out/run.json",(@{id=$id;instance=$Instance;versionJson=$versionFile;loader=$loader[0];candidate=$hv.FullName;candidateSha256=(Get-FileHash -LiteralPath $hv.FullName -Algorithm SHA256).Hash;startedUtc=$started.ToString('o');java=$runtime;mods=@($mods.FullName);hashes=@(Get-FileHash -LiteralPath @($mods.FullName + @($libs | Where-Object {$_ -like '*fabric-loader-*.jar'})) | Select-Object Path,Hash);baseline=$Baseline.IsPresent;practicePages=$PracticePages.IsPresent;gazePage=$GazePage.IsPresent;pigPage=$PigPage.IsPresent;entityPages=$EntityPages.IsPresent;memePages=$MemePages.IsPresent;scalePages=$ScalePages.IsPresent;rapidPages=$RapidPages.IsPresent;traceCrash=$TraceCrash.IsPresent;stackPreTouch=$StackPreTouch.IsPresent} | ConvertTo-Json -Depth 5))
+    [IO.File]::WriteAllText("$out/run.json",(@{id=$id;instance=$Instance;versionJson=$versionFile;loader=$loader[0];candidate=$hv.FullName;candidateSha256=(Get-FileHash -LiteralPath $hv.FullName -Algorithm SHA256).Hash;startedUtc=$started.ToString('o');java=$runtime;mods=@($mods.FullName);hashes=@(Get-FileHash -LiteralPath @($mods.FullName + @($libs | Where-Object {$_ -like '*fabric-loader-*.jar'})) | Select-Object Path,Hash);baseline=$Baseline.IsPresent;expansionPages=$ExpansionPages.IsPresent;welcomeTest=$WelcomeTest.IsPresent;practicePages=$PracticePages.IsPresent;gazePage=$GazePage.IsPresent;pigPage=$PigPage.IsPresent;entityPages=$EntityPages.IsPresent;memePages=$MemePages.IsPresent;scalePages=$ScalePages.IsPresent;rapidPages=$RapidPages.IsPresent;traceCrash=$TraceCrash.IsPresent;stackPreTouch=$StackPreTouch.IsPresent} | ConvertTo-Json -Depth 5))
     $javaArgs=@('-Xmx6G','-XX:+HeapDumpOnOutOfMemoryError',"-XX:HeapDumpPath=$out", "-XX:ErrorFile=$out/hs_err_pid%p.log",'--enable-native-access=ALL-UNNAMED',"-Dfabric.addMods=$($mods.FullName -join ';')","-Dhv.qa=$id","-Dhv.qa.baseline=$($Baseline.IsPresent)",'-cp',$cp,$v.mainClass,'--gameDir',$run,'--version','26.3','--assetsDir',"$mc/assets",'--assetIndex','34','--username','HVLocalQA','--uuid','7a56043318514a06b12a13049be90131','--accessToken','0','--width','1920','--height','1080','--disableMultiplayer','--disableChat')
     if($TraceCrash){
         # Keep closed recording chunks on abnormal exit, even without a JVM fatal log.

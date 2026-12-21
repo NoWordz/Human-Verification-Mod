@@ -1,0 +1,22 @@
+{
+  "parent": "humanverification:trust/award_7",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "screen.humanverification.award8"
+    },
+    "description": {
+      "translate": "screen.humanverification.goal8"
+    },
+    "frame": "challenge",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+slider raw=90 painted=92
+rapid-console first=30921240 paint=30921240 mode=FULL
+rapid-console before=2 frame=Frame[progress=1.0, mode=FULL, closed=false] firstPaint=30921240 paint=30921306 options=0.10909091 opacity=0.43579346,0.0
+rapid-console options=0.10909091 shell=1.0 y=0.0
+rapid-console first=30921326 paint=30921326 mode=FULL
+rapid-console before=5 frame=Frame[progress=1.0, mode=FULL, closed=false] firstPaint=30921326 paint=30921389 options=0.104132235 opacity=0.4194669,0.0
+rapid-console options=0.104132235 shell=1.0 y=0.0
+rapid-console first=30921408 paint=30921408 mode=FULL
+rapid-console before=3 frame=Frame[progress=1.0, mode=FULL, closed=false] firstPaint=30921408 paint=30921472 options=0.105785124 opacity=0.4249435,0.0
+rapid-console options=0.105785124 shell=1.0 y=0.0
+rapid-console settled paintMs=617 options=1.0
+rapid-trust first=30923595 paint=30923595 mode=FULL
+rapid-trust before=2 frame=Frame[progress=1.0, mode=FULL, closed=false] firstPaint=30923595 paint=30923660 options=0.10743801 opacity=0.4303857,0.0
+rapid-trust options=0.10743801 shell=1.0 y=0.0
+rapid-trust first=30923680 paint=30923680 mode=FULL
+rapid-trust before=0 frame=Frame[progress=1.0, mode=FULL, closed=false] firstPaint=30923680 paint=30923744 options=0.105785124 opacity=0.4249435,0.0
+rapid-trust options=0.105785124 shell=1.0 y=0.0
+rapid-trust first=30923763 paint=30923763 mode=FULL
+rapid-trust before=2 frame=Frame[progress=1.0, mode=FULL, closed=false] firstPaint=30923763 paint=30923828 options=0.10743801 opacity=0.4303857,0.0
+rapid-trust options=0.10743801 shell=1.0 y=0.0
+rapid-trust settled paintMs=614 options=1.0
+mode=OFF actual=Frame[progress=1.0, mode=OFF, closed=false]
+mode=FULL actual=Frame[progress=1.0, mode=FULL, closed=false]

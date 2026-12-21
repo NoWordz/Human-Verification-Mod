@@ -1,0 +1,40 @@
+rapid-console first=5302303 paint=5302303 quality=FULL
+rapid-console before=2 guard=false frame=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] firstPaint=5302303 paint=5302399 options=0.15867768 opacity=0.58255017,0.0
+rapid-console options=0.15867768 shell=1.0 y=0.0
+rapid-console first=5302421 paint=5302421 quality=FULL
+rapid-console before=4 guard=false frame=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] firstPaint=5302421 paint=5302498 options=0.12727273 opacity=0.4930361,0.0
+rapid-console options=0.12727273 shell=1.0 y=0.0
+rapid-console first=5302525 paint=5302525 quality=FULL
+rapid-console before=3 guard=false frame=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] firstPaint=5302525 paint=5302592 options=0.1107438 opacity=0.44116676,0.0
+rapid-console options=0.1107438 shell=1.0 y=0.0
+rapid-console settled paintMs=619 options=1.0
+rapid-trust first=5304741 paint=5304741 quality=FULL
+rapid-trust before=2 guard=false frame=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] firstPaint=5304741 paint=5304806 options=0.10743801 opacity=0.4303857,0.0
+rapid-trust options=0.10743801 shell=1.0 y=0.0
+rapid-trust first=5304825 paint=5304825 quality=FULL
+rapid-trust before=4 guard=false frame=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] firstPaint=5304825 paint=5304891 options=0.10909091 opacity=0.43579346,0.0
+rapid-trust options=0.10909091 shell=1.0 y=0.0
+rapid-trust first=5304909 paint=5304909 quality=FULL
+rapid-trust before=3 guard=false frame=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] firstPaint=5304909 paint=5304974 options=0.10743801 opacity=0.4303857,0.0
+rapid-trust options=0.10743801 shell=1.0 y=0.0
+rapid-trust settled paintMs=611 options=1.0
+rapid-console first=5313961 paint=5313961 quality=MERGED
+rapid-console before=2 guard=true frame=Frame[progress=1.0, mode=FULL, quality=MERGED, closed=false] firstPaint=5313961 paint=5314026 options=1.0 opacity=1.0,1.0
+rapid-console options=1.0 shell=1.0 y=0.0
+rapid-console first=5314045 paint=5314045 quality=MERGED
+rapid-console before=4 guard=true frame=Frame[progress=1.0, mode=FULL, quality=MERGED, closed=false] firstPaint=5314045 paint=5314110 options=1.0 opacity=1.0,1.0
+rapid-console options=1.0 shell=1.0 y=0.0
+rapid-console first=5314129 paint=5314129 quality=MERGED
+rapid-console before=3 guard=true frame=Frame[progress=1.0, mode=FULL, quality=MERGED, closed=false] firstPaint=5314129 paint=5314194 options=1.0 opacity=1.0,1.0
+rapid-console options=1.0 shell=1.0 y=0.0
+rapid-console settled paintMs=607 options=1.0
+rapid-trust first=5316307 paint=5316307 quality=FULL
+rapid-trust before=2 guard=true frame=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] firstPaint=5316307 paint=5316373 options=0.10909091 opacity=0.43579346,0.0
+rapid-trust options=0.10909091 shell=1.0 y=0.0
+rapid-trust first=5316392 paint=5316392 quality=FULL
+rapid-trust before=4 guard=true frame=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] firstPaint=5316392 paint=5316456 options=0.105785124 opacity=0.4249435,0.0
+rapid-trust options=0.105785124 shell=1.0 y=0.0
+rapid-trust first=5316475 paint=5316475 quality=FULL
+rapid-trust before=3 guard=true frame=Frame[progress=1.0, mode=FULL, quality=FULL, closed=false] firstPaint=5316475 paint=5316540 options=0.10743801 opacity=0.4303857,0.0
+rapid-trust options=0.10743801 shell=1.0 y=0.0
+rapid-trust settled paintMs=617 options=1.0
