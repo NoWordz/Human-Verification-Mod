@@ -55,9 +55,15 @@ tasks.register('hvGlTest', Test) {
 }
 java { toolchain.languageVersion = JavaLanguageVersion.of(t.java) }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+def json = groovy.json.JsonOutput
 def fields = [id:mod.mod_id, name:mod.mod_name, version:version, mc:t.minecraft, loader:t.loader_min,
+              authors:json.toJson(mod.mod_authors.split(' & ')),
+              description:json.toJson(mod.mod_description + '\n\nCredits: ' + mod.mod_credits),
+              license:json.toJson(mod.mod_license), repository:json.toJson(mod.mod_repository_url),
+              issues:json.toJson(mod.mod_repository_url + '/issues'),
               api:t.fabric_api_min, lib:mod.atomlib_min_version, jdk:t.java]
 processResources {
+    filteringCharset = 'UTF-8'
     inputs.properties fields
     // Only ship photos accepted into the current deck, even after an incremental build.
     def photoRoot = 'assets/humanverification/photos/'
@@ -67,5 +73,6 @@ processResources {
     filesMatching('fabric.mod.json') { expand(fields) }
 }
 jar {
+    from('../../LICENSE', '../../THIRD_PARTY_NOTICES.md')
     archiveFileName = "${mod.mod_name}-$t.loader-$t.minecraft-v${project.version}.jar"
 }

@@ -3,6 +3,15 @@
   "id": "$id",
   "name": "$name",
   "version": "$version",
+  "description": $description,
+  "authors": $authors,
+  "license": $license,
+  "icon": "assets/humanverification/mod_logo.png",
+  "contact": {
+    "homepage": $repository,
+    "sources": $repository,
+    "issues": $issues
+  },
   "environment": "*",
   "entrypoints": {
     "main": ["com.niuqu.humanverification.HvAdvancementServer"],
