@@ -55,9 +55,8 @@ final class Suspension {
                 line("sender",92,14,grey,15);
                 line("suspended",136,25,rust,55);
                 int signature=APPEAL.y()-HvTokens.LAYOUT_GAP-59;
-                String join=p.t("letter1").endsWith("。")?"":" ";
                 p.prose(26,163,308,signature-HvTokens.LAYOUT_GAP,16,(int)(255*reveal(100))<<24|(dark&0xffffff),false,
-                    p.t("dear"),p.t("letter1")+join+p.t("letter2"),p.t("letter3")+join+p.t("letter4"));
+                    p.t("dear"),p.t("letter1"),p.t("letter2"));
                 p.box(24,signature,312,59,0xfff4eee5);
                 line("signature",signature+17,15,dark,205);line("case",signature+41,14,grey,225);
                 action(12,APPEAL,p.t("appeal"),true);

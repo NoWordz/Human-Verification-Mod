@@ -182,7 +182,7 @@ public final class Probe {
     private void trustPages(){
         archiveCycle();
         rapid(true);
-        for(int i:new int[]{1,0,2}){
+        for(int i:new int[]{1,0,2,3}){
             step("trust-tab-"+i,150,()->{archiveTab(i);});
             if(i==1)step("trust-mid",110,()->shot("trust-mid"));
             step("trust-shot-"+i,450,()->{trust(i);shot("trust-"+i);});
@@ -198,6 +198,13 @@ public final class Probe {
                 step("light-"+slot,70,()->{if((panel().required&(1<<slot))!=0)click(72+108*(slot%3),155+108*(slot/3));});
             }
         }else if(i<=9){
+            step("sequence-footer-"+i,150,()->{
+                click(72,185);check(challenge().order.size()==1,"first pick");
+                click(120,460);check(challenge().order.isEmpty(),"undo hit");
+                click(72,185);click(180,185);check(challenge().order.size()==2,"two picks");
+                click(195,460);check(challenge().order.size()==2,"counter acted as button");
+                click(50,460);check(challenge().order.isEmpty(),"reset hit");
+            });
             for(int n=0;n<(i==8?3:2);n++){
                 int id=n;
                 step("select-"+id,150,()->{
@@ -205,6 +212,7 @@ public final class Probe {
                     click(72+108*(slot%3),185+148*(slot/3));
                     check(challenge().order.get(id)==id,"order");
                 });
+                if(id==0)step("sequence-progress-"+i,120,()->shot("sequence-"+i));
             }
         }else{
             step("pickup",100,()->screen().mouseClicked(event(180,372),false));
@@ -280,6 +288,16 @@ public final class Probe {
         check(p.kind==kind && p.phase!=2,"legacy failed "+kind);
         if(p.phase==3)return true;
         if(p.phase==1 || p.fade>=0 || !p.rendered)return false;
+        if(p.sliding()){
+            if(capturedRound!=p.round&&VerificationScreen.now()-p.slideAt>=75){
+                shot(kind==4?"rotation-mid":"slide-"+kind+"-"+p.round);capturedRound=p.round;
+                int round=p.round;
+                if(kind==5){center(Hit.HANDLE);check(!p.dragging,"slider activated during transition");}
+                else {center(Hit.SEND);check(p.phase==0&&p.round==round,"input leaked during transition");}
+                observedSlides++;
+            }
+            return false;
+        }
         switch(kind){
             case 0,6 -> {VerificationScreen.rng.setSeed(0);click(36,250);}
             case 1,2,3 -> {
@@ -292,12 +310,11 @@ public final class Probe {
                 }
             }
             case 4 -> {
-                if(p.sliding()){if(!sliding&&VerificationScreen.now()-p.slideAt>=85){shot("rotation-mid");sliding=true;}return false;}
                 int angle=Math.floorMod(p.rotation,12);
                 if(angle==0)click(290,460);else click(angle>6?264:92,384);
             }
             case 5 -> {
-                var from=event(51,377);var to=event(51+p.hole,377);
+                var from=event(51,393);var to=event(51+p.hole,393);
                 screen().mouseClicked(from,false);
                 screen().mouseDragged(to,to.x()-from.x(),0);
                 screen().mouseReleased(to);
@@ -319,7 +336,12 @@ public final class Probe {
         }
         check(slot>=0,"missing practice "+kind);
         var hit=panel().practiceCell(slot);
-        check(hit.y()+hit.h()<=450,"practice overlaps footer "+kind);
+        if(hit.bottom()>ConsoleLayout.BOTTOM||hit.y()<ConsoleLayout.PRACTICE_TOP){
+            int y=hit.y()<ConsoleLayout.PRACTICE_TOP?ConsoleLayout.PRACTICE_TOP:ConsoleLayout.PRACTICE_TOP+ConsoleLayout.LIST_HEIGHT-1;
+            click(ConsoleLayout.RIGHT-6,y);
+            hit=panel().practiceCell(slot);
+        }
+        check(hit.y()>=ConsoleLayout.PRACTICE_TOP&&hit.bottom()<=ConsoleLayout.BOTTOM,"practice overlaps footer "+kind);
         click(hit.x()+hit.w()/2,hit.y()+hit.h()/2);
     }
     private void tile(int i){var g=panel().game;click(g.x(i),g.y(i));}
@@ -361,6 +383,54 @@ public final class Probe {
         });
         step("console",750,()->{defaults();shot("console");});
         step("practice",150,()->consoleTab(3));
+        step("jeetest",700,()->center(ConsoleLayout.tab(true,2)));
+        step("transparent-row",0,()->{
+            check(panel().page.optionOpacity(15)==0,"missing initial transparent frame");
+            center(panel().practiceCell(15));expect(-1,0);
+        });
+        step("scroll-start",750,()->{
+            shot("list-top");
+        });
+        step("scroll-wheel",200,()->{
+            check(panel().ui.enabled,"animation disabled");check(panel().practiceCell(0).y()==ConsoleLayout.PRACTICE_TOP,"list top");
+            screen().mouseScrolled(0,0,0,-1);
+        });
+        step("scroll-mid",65,()->{
+            int dy=ConsoleLayout.PRACTICE_TOP-panel().practiceCell(0).y();
+            check(dy>0&&dy<ConsoleLayout.PITCH,"not smooth: "+dy);shot("list-mid");
+        });
+        step("scroll-end",300,()->{
+            check(panel().practiceCell(2).y()==ConsoleLayout.PRACTICE_TOP,"one row");shot("list-next");
+            var a=event(698,ConsoleLayout.PRACTICE_TOP+90);var b=event(698,470);
+            screen().mouseClicked(a,false);screen().mouseDragged(b,0,b.y()-a.y());screen().mouseReleased(b);
+        });
+        step("scroll-bottom",350,()->{
+            int last=Panel.PRACTICE[2].length-1;
+            check(panel().practiceCell(last).bottom()<=ConsoleLayout.BOTTOM,"end of rail");shot("list-bottom");
+            center(panel().practiceCell(last));expect(70,0);
+        });
+        step("scroll-back",550,()->screen().onClose());
+        step("scroll-preserved",650,()->{expect(-1,0);check(panel().practiceCell(Panel.PRACTICE[2].length-1).bottom()<=ConsoleLayout.BOTTOM,"list reset");});
+        for(int variant:new int[]{0,1}){
+            step("animals-open-"+variant,700,()->{
+                practice(28);expect(28,0);
+                for(int seed=0;seed<100&&panel().game.q.a%4!=variant;seed++){
+                    VerificationScreen.rng.setSeed(seed);panel().reset();
+                }
+                check(panel().game.q.a%4==variant,"missing feeding variant");
+            });
+            until("animals-ready-"+variant,650,()->panel().game.animalsReady(),()->shot("animals-"+variant));
+            step("animals-pair-"+variant,250,()->{
+                var q=panel().game.q;dragTile(0,q.cells.lastIndexOf(q.cells.get(0)));
+                check(q.matched.size()==2,"animal pair");
+            });
+            step("animals-linked-"+variant,350,()->shot("animals-linked-"+variant));
+            step("animals-solve-"+variant,200,()->puzzle(28));
+            until("animals-back-"+variant,0,()->panel().kind==-1,()->check(((Map<?,?>)field(panel(),"previews")).isEmpty(),"animal leak"));
+        }
+        row(2);
+        for(int k:new int[]{9,15,20,21,22,24,26,28})row(k);
+        for(int k=50;k<Challenge.COUNT;k++)row(k);
         row(11);int[][] groups={{43,44,45,46},{38,39,40,41},{42,47,48},{49}};
         for(int index=0;index<groups.length;index++){
             int brand=index;
@@ -394,10 +464,42 @@ public final class Probe {
         }
         finish();
     }
+    // Solve from the generated clues, independently of the production answer list.
+    private void survival(Puzzle q){
+        var s=q.survival;var cells=q.cells;
+        if(q.k==54){
+            for(int v:new int[][]{{6,3,4,1,2},{0,1,4,5,8},{2,5,4,7,6},{8,7,4,3,0}}[s.variant])tile(v);
+            return;
+        }
+        if(q.k==57){for(int i=0;i<3;i++)tile(cells.indexOf(i));return;}
+        for(int i=0;i<cells.size();i++){
+            int v=cells.get(i);
+            boolean pick=switch(q.k){
+                case 50,52,53,55,58,60,61 -> v==s.variant;
+                case 51 -> s.light(v)==0;
+                case 56 -> {
+                    int x=s.portal(v),start=s.origin();
+                    yield Math.abs(x*8-start)<32&&Math.abs(x*8-start)<Math.abs(x*8-s.rival());
+                }
+                case 59 -> v%2==0;
+                case 62 -> v<3||v==3&&(s.variant==1||s.variant==3);
+                case 63 -> v==(s.variant==0||s.variant==2?0:1);
+                case 64 -> {
+                    var wet=new java.util.HashSet<Integer>();wet.add(s.variant);
+                    for(int n=0;n<2;n++)for(int a:List.copyOf(wet))for(int b=0;b<9;b++)
+                        if(b!=s.wall()&&Math.abs(a%3-b%3)+Math.abs(a/3-b/3)==1)wet.add(b);
+                    yield v!=s.variant&&wet.contains(v);
+                }
+                case 65 -> v==3||v==s.variant;
+                default -> throw new AssertionError(q.k);
+            };
+            if(pick)tile(i);
+        }
+    }
     private void puzzle(int k){
         var g=panel().game;var q=g.q;var c=q.cells;
         switch(k){
-            case 15 -> {for(int j=0;j<9;j++)if(q.theme==Puzzle.Theme.CAVE?q.rocks.get(c.get(j)).base().endsWith("diamond_ore"):c.get(j)%2==0)tile(j);}
+            case 15 -> {for(int j=0;j<9;j++)if(q.theme==Puzzle.Theme.CAVE?q.rocks.get(c.get(j)).base().endsWith("diamond_ore"):java.util.Set.of("coal","charcoal","stick","blaze_rod").contains(Puzzle.MATERIALS.get(c.get(j))))tile(j);}
             case 30 -> {for(int j=q.picks.size();j<3;j++)tile(q.path.get(j));}
             case 25 -> q.path.forEach(i->tile(c.indexOf(q.wall.get(i))));
             case 16,19,31 -> q.path.forEach(this::tile);
@@ -408,10 +510,10 @@ public final class Probe {
                 }
             }
             case 18 -> tile(q.goal);
-            case 26 -> tile(c.indexOf(q.a+q.b));
+            case 26 -> tile(c.indexOf(q.a+1));
             case 29 -> tile(c.indexOf(q.goal));
             case 20 -> {for(int j=0;j<q.goal;j++)tile(1);}
-            case 21 -> {for(int j=0;j<9;j++)if(java.util.Collections.frequency(c,c.get(j))==2)tile(j);}
+            case 21 -> {for(int j=0;j<9;j++)if(c.get(j)==q.b%4)tile(j);}
             case 22 -> {
                 var e=event(g.x(0),g.y(0));screen().mouseClicked(e,false);
                 for(int j:q.path){var to=event(g.x(j),g.y(j));screen().mouseDragged(to,to.x()-e.x(),to.y()-e.y());e=to;}
@@ -430,17 +532,37 @@ public final class Probe {
             case 34 -> tile(c.indexOf(1));
             case 35,36,37 -> tile(c.indexOf(q.goal));
             case 38,39,40,41,42,43,44,45,46,47,48,49 -> expansion(k);
+            case 66 -> {int first=c.indexOf(0);var e=event(g.x(first),g.y(first));screen().mouseClicked(e,false);
+                var boots=event(46,131);screen().mouseDragged(boots,boots.x()-e.x(),boots.y()-e.y());screen().mouseReleased(boots);tile((first+1)%3);tile((first+2)%3);}
+            case 67 -> {tile(q.workshop.side(7));tile(q.workshop.side(2));}
+            case 68 -> {int d=c.get(q.workshop.side(11))==4?1:-1;for(int j:new int[]{7,7+d,12+d,17+d,17,22})tile(q.workshop.side(j));}
+            case 69 -> {int water=c.get(5)==0?0:3;dragTile(8,water);dragTile(9,3-water);}
+            case 70 -> {
+                for(int type=0;type<4;type++){
+                    int first=-1;
+                    for(int j=0;j<9;j++)if(c.get(j)>0&&c.get(j)/100==type){if(first<0)first=j;else dragTile(first,j);}
+                }
+            }
+            default -> survival(q);
         }
         click(288,460);expect(k,3);
     }
-    private boolean sliding;
+    private int capturedRound,observedSlides;
     private void row(int i){
         if(i==14)mailBranches();
         step("row-"+i,350,()->{
             expect(-1,0);check(panel().tab==3,"tab");
-            int previous=VerificationScreen.p.low[3];
-            if(i==4)VerificationScreen.p.low[3]=2;
-            try{practice(i);}finally{VerificationScreen.p.low[3]=previous;}
+            capturedRound=observedSlides=0;
+            var policy=VerificationScreen.p;
+            int slot=i==1||i==3||i==4||i==5?i-1:-1;
+            if(i==15&&Files.exists(dir.resolve("expansion-pages")))practice(i,Puzzle.Theme.CLASSIC);
+            else if(slot<0)practice(i);
+            else{
+                int low=policy.low[slot],high=policy.high[slot],count=i==1?3:2;
+                policy.low[slot]=policy.high[slot]=count;
+                try{practice(i);}finally{policy.low[slot]=low;policy.high[slot]=high;}
+                check(panel().total==count&&panel().round==1,"round start "+i);
+            }
             expect(i,i==6?1:0);perf.scene="open-"+i;
             if((i==15||i==27)&&Files.exists(dir.resolve("meme-pages")))
                 check(panel().game.q.theme==(i==15?Puzzle.Theme.CAVE:Puzzle.Theme.COPPER),"missing MC theme "+i);
@@ -448,6 +570,11 @@ public final class Probe {
         });
         step("opened-"+i,250,()->perf.scene=null);
         if(i==1)sample("image",550,4000);
+        if(i==61)step("mining-progress-format",0,()->{
+            String progress=panel().t("sunit_3").replace("{}","47");
+            check(progress.contains("47%")&&!progress.contains("%%")&&!progress.contains("Format error"),progress);
+        });
+        if(i==28)until("feeding-loaded",0,()->panel().game.animalsReady(),()->{});
         step("capture-"+i,300,()->{expect(i,i==6?1:0);shot("row-"+i);});
         if(i==13){
             step("main",0,()->{click(36,219);expect(13,0);check((int)field(field(panel().variant,"q"),"attempts")>0,"attempt");});
@@ -464,6 +591,7 @@ public final class Probe {
             step("appeal-again",0,()->{click(265,450);mail("APPEAL");});
             step("proof",450,()->{mail("APPEAL");click(262,365);expect(14,3);});
         }else if(i>=15){
+            if(i==50)until("sheep-rendered",0,()->panel().sheep.ready(),()->shot("flock"));
             if(i==18)step("theft",4000,()->shot("stolen"));
             if(i==29){
                 step("listen",50,()->{
@@ -477,6 +605,10 @@ public final class Probe {
                 });
                 step("sound-clue",450,()->{click(250,125);check(panel().game.q.hint,"sound clue");});
                 step("sound-text",350,()->shot("sound-text"));
+            }
+            if(i==24){
+                step("ore-pair",150,()->{var c=panel().game.q.cells;tile(c.indexOf(0));tile(c.lastIndexOf(0));});
+                step("ore-visible",300,()->{check(panel().game.q.matched.size()==2,"ore pair");shot("ore-pair");});
             }
             if(i==25)step("after-blast",3800,()->shot("after-blast"));
             if(i==30){
@@ -499,7 +631,12 @@ public final class Probe {
         }else if(i>=7)solve(i);
         else until("solve-"+i,0,()->playLegacy(i),()->expect(i,3));
         {
-            step("pass-"+i,220,()->{expect(i,3);shot("pass-"+i);});
+            step("pass-"+i,220,()->{
+                expect(i,3);
+                if(i<=5&&panel().total>1&&panel().ui.enabled)
+                    check(observedSlides==panel().total-1,"missed round transition "+i);
+                shot("pass-"+i);
+            });
             until("return-"+i,0,()->panel().kind==-1,()->expect(-1,0));
         }
     }
@@ -538,6 +675,21 @@ public final class Probe {
         byte[] bytes=Files.readAllBytes(path);
         if(archive==null)archive=bytes;else check(Arrays.equals(archive,bytes),"replay changed archive");
     }
+    private void milestone(TrustBook.Event event,String name){
+        until(name+"-open",0,()->mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null&&v.panel.rendered,()->{
+            check(panel().welcome.events==event.bit(),"unexpected milestone "+panel().welcome.events);
+            check(panel().welcome.ready()&&panel().welcome.remaining()==0,"milestone locked");
+        });
+        step(name+"-shot",500,()->shot(name));
+        if(event==TrustBook.Event.FIRST&&name.equals("first-pass"))step("happy",700,()->shot("happy"));
+        if(event==TrustBook.Event.TRICK){
+            step("glitch",480,()->shot("glitch"));
+            step("shock",500,()->shot("shock"));
+        }
+        if(event==TrustBook.Event.ALL)step("proud",1450,()->shot("proud"));
+        step(name+"-close",150,()->{check(TrustPanel.currentBook().pendingEvents()==0,"event not acknowledged");click(180,436);});
+        until(name+"-return",0,this::loaded,()->{});
+    }
     private void replay(){
         step("world-only",500,()->{
             check(loaded(),"world not loaded");
@@ -551,8 +703,14 @@ public final class Probe {
             check(VerificationScreen.ask(6,null),"in-world check");expect(0,0);
         });
         step("official-checkbox",700,()->{VerificationScreen.rng.setSeed(0);click(36,250);expect(0,1);});
+        milestone(TrustBook.Event.FIRST,"first-pass");
         until("official-complete",0,this::loaded,()->{});
-        step("award-toast",700,()->shot("award-toast"));
+        step("award-toast",700,()->{
+            var f=TrustPanel.class.getDeclaredField("book");f.setAccessible(true);var book=(TrustBook)f.get(null);
+            for(int[] branch:TrustBook.BRANCHES)for(int id:branch)
+                check(book.earned(id)==(id==0),"unexpected first utility award "+id);
+            shot("award-toast");
+        });
         step("vanilla-advancements",3500,()->{
             var list=mc.getConnection().getAdvancements();
             var root=list.get(net.minecraft.resources.Identifier.fromNamespaceAndPath("humanverification","trust/award_0"));
@@ -566,13 +724,20 @@ public final class Probe {
         step("recorded-open",700,()->{trust(0);verifyBook("recorded");});
         step("catalog",300,()->{archiveTab(1);});
         step("catalog-shot",400,()->shot("catalog-recorded"));
-        step("replay",350,()->{click(280,115);expect(0,0);check(screen().action<0,"replay action");});
+        step("gallery-unknown",350,()->{click(449,115);trust(1);check((int)field(panel().trust,"detail")==-1,"unknown opened");});
+        step("gallery-detail",150,()->{click(280,115);trust(1);check((int)field(panel().trust,"detail")==0,"wrong detail");});
+        step("gallery-note",750,()->shot("note-0"));
+        step("replay",350,()->{click(628,472);expect(0,0);check(screen().action<0,"replay action");});
         step("replay-shot",400,()->shot("replay"));
         step("replay-check",0,()->{VerificationScreen.rng.setSeed(0);click(36,250);expect(0,1);});
         until("replay-success",0,()->panel().phase!=1,()->expect(0,3));
         step("replay-pass",200,()->{expect(0,3);shot("replay-success");});
-        until("replay-return",0,()->panel().kind==-1,()->{trust(1);check((int)field(panel().trust,"scroll")==0,"replay scroll");});
+        until("replay-return",0,()->panel().kind==-1,()->{trust(1);check(panel().trust.gallery.row()==0,"replay scroll");});
         step("replay-unchanged",400,()->{verifyBook("after-replay");shot("replay-return");});
+        step("gallery-back",350,()->{
+            check((int)field(panel().trust,"detail")==0,"lost detail on replay");
+            click(276,472);trust(1);check((int)field(panel().trust,"detail")==-1,"back to list");
+        });
     }
     private java.util.concurrent.CompletableFuture<Integer> serverAwards;
     private void readServerAwards(){
@@ -735,6 +900,7 @@ public final class Probe {
             });
             step("practice",750,()->consoleTab(3));
             step("entries",850,()->{check(panel().tab==3,"practice tab");shot("practice");});
+            for(int id:new int[]{1,2,3,7,5,4,8,9})row(id);
             for(int id:new int[]{15,27})for(var theme:new Puzzle.Theme[]{id==15?Puzzle.Theme.CAVE:Puzzle.Theme.COPPER,Puzzle.Theme.CLASSIC}){
                 String name=id+"-"+theme;
                 step("open-"+name,600,()->{practice(id,theme);expect(id,0);});
@@ -887,6 +1053,24 @@ public final class Probe {
                     check(panel().draft.settings[0]==expected[i],"keyboard slider "+i);
                 }
             });
+            step("material-drag",700,()->{
+                int y=ConsoleLayout.row(false,8).midY();
+                screen().mouseClicked(event(411,y),false);
+                check(panel().draft.realPercent==0,"material slider minimum");
+                screen().mouseDragged(event(566,y),155,0);screen().mouseReleased(event(566,y));
+                check(panel().draft.realPercent==100,"material slider maximum");
+                screen().keyPressed(new KeyEvent(KEY_LEFT,KEYCODE_LEFT,MOD_SHIFT));
+                check(panel().draft.realPercent==90&&VerificationScreen.p.realPercent==30,"draft isolation");
+                click(620,y);panel().typeDigit('4');panel().typeDigit('2');panel().finishNumber(true);
+                check(panel().draft.realPercent==42,"material editor");
+                center(Hit.SAVE);check(LocalData.load().config.realPercent==42,"material save");
+            });
+            step("material-default",300,()->{
+                check(panel().t("realPercentHint").contains("0%")&&!panel().t("realPercentHint").contains("Format error"),"material hint formatting");
+                center(Hit.RESTORE);check(panel().draft.realPercent==30,"material default");
+                click(464,470);check(panel().draft.realPercent==42,"material cancel");
+                shot("materials");
+            });
             step("tests",700,()->consoleTab(3));
             rapid(false);
             trustPages();
@@ -948,9 +1132,7 @@ public final class Probe {
                 step("layout-close-"+i,100,()->screen().onClose());
             }
             step("layout-return",650,()->{screen().onClose();expect(-1,0);});
-            for(int i:new int[]{15,27})row(i);
-            for(int i=32;i<Challenge.COUNT;i++)row(i);
-            for(int i:new int[]{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,23,31})row(i);
+            for(int i=0;i<Challenge.COUNT;i++)row(i);
             step("finish-pages",600,()->{
                 Files.writeString(dir.resolve("complete.txt"),"Meme pages only");done=true;mc.stop();
             });
@@ -973,6 +1155,7 @@ public final class Probe {
         until("welcome",0,()->mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null&&v.panel.rendered&&v.panel.welcome.remaining()<5000,()->shot("welcome"));
         step("welcome-locked",450,()->{
             var notice=screen();
+            check(field(panel().welcome,"eye") instanceof Eye&&field(panel().welcome,"milestoneEye")==null,"wrong welcome eye");
             check(!panel().welcome.ready(),"early unlock");
             click(180,436);
             for(var event:List.of(new KeyEvent(KEY_RETURN,KEYCODE_RETURN,0),new KeyEvent(KEY_ESCAPE,27,0),new KeyEvent(KEY_H,'h',0)))notice.keyPressed(event);
@@ -995,7 +1178,7 @@ public final class Probe {
             until("archive",0,()->mc.gui.screen() instanceof VerificationScreen,()->trust(0));
             step("archive-shot",750,()->shot("archive"));
             rapid(true);
-            for(int tab:new int[]{0,1,2}){
+            for(int tab:new int[]{0,1,2,3}){
                 step("archive-tab-"+tab,150,()->archiveTab(tab));
                 step("archive-view-"+tab,700,()->{trust(tab);shot("archive-"+tab);});
             }
@@ -1084,6 +1267,158 @@ public final class Probe {
             },this::readServerAwards);
             until("server-cleared",0,()->serverAwards.isDone(),()->check(serverAwards.join()==0,"server revoke mismatch"));
             until("catalog-closed",0,this::loaded,()->{});
+            for(int id=20;id<Challenge.COUNT;id++){
+                if(id<50&&id!=20&&id!=21&&id!=37)continue;
+                int kind=id;
+                step("survival-official-"+kind,250,()->{
+                    var policy=VerificationScreen.p;
+                    if(kind<50){
+                        policy.low[3]=policy.high[3]=2;
+                        policy.settings[9]=kind==20?0:1;
+                    }
+                    policy.chance[9]=100;
+                    long seed=0;
+                    for(;seed<100000;seed++){
+                        var random=new Random(seed);
+                        random.nextDouble(100);
+                        int brand=policy.pick(policy.weights[9],0,random);
+                        if(new Challenge.Draws().draw(brand,9,random)==kind)break;
+                    }
+                    check(seed<100000,"unreachable "+kind);
+                    VerificationScreen.data.draws=new Challenge.Draws();
+                    VerificationScreen.rng.setSeed(seed);
+                    check(VerificationScreen.ask(9,null),"official request");expect(kind,0);
+                });
+                if(kind<50){
+                    step("formal-first-"+kind,550,()->shot("formal-first-"+kind));
+                    until("round-one-"+kind,650,()->kind!=37||panel().pigs.ready(),()->{
+                        var p=panel();check(p.round==1&&p.total==2,"formal round count");
+                        var q=p.game.q;
+                        if(kind==20)for(int j=0;j<q.goal;j++)tile(1);
+                        else if(kind==37)tile(q.cells.indexOf(q.goal));
+                        else for(int j=0;j<9;j++)if(q.cells.get(j)==q.b%4)tile(j);
+                        center(Hit.SEND);expect(kind,0);
+                        check(p.round==2&&p.sliding()==(kind!=20),"round motion mode");
+                        if(p.sliding()){
+                            tile(0);p.submit();check(p.game.q.picks.isEmpty()&&p.phase==0,"round input lock");
+                        }
+                    });
+                    if(kind!=20)step("formal-mid-"+kind,70,()->shot("formal-mid-"+kind));
+                    until("formal-next-"+kind,320,()->!panel().sliding()&&(kind!=37||panel().pigs.ready()),()->shot("formal-next-"+kind));
+                }
+                until("survival-answer-"+kind,650,()->kind!=50||panel().sheep.ready(),()->puzzle(kind));
+                if(kind==20)milestone(TrustBook.Event.FIRST,"first-after-clear");
+                until("survival-return-"+kind,0,this::loaded,()->{});
+            }
+            step("survival-archive",200,()->mc.gui.setScreen(VerificationScreen.archive(null)));
+            step("survival-gallery",650,()->{
+                var file=(Path)field(panel().trust,"file");
+                var saved=TrustBook.load(file,new long[7]);
+                for(int id:new int[]{20,21,37})check(saved.get(id).passed()==1&&saved.get(id).seen()==1,"duplicate round record "+id);
+                for(int id=50;id<Challenge.COUNT;id++)check(saved.get(id).passed()==1,"missing official row "+id);
+                archiveTab(1);
+            });
+            step("gallery-wheel",650,()->screen().mouseScrolled(0,0,0,-1));
+            step("gallery-rolling",65,()->{
+                int dy=panel().trust.gallery.offset(126);check(dy>0&&dy<126,"gallery movement "+dy);
+            });
+            step("gallery-one-row",300,()->{
+                check(panel().trust.gallery.offset(126)==126,"gallery row");
+                var a=event(704,96);var b=event(704,450);
+                screen().mouseClicked(a,false);screen().mouseDragged(b,0,b.y()-a.y());screen().mouseReleased(b);
+            });
+            step("gallery-drag",350,()->{
+                check(panel().trust.gallery.offset(126)==21*126,"gallery thumb");panel().trust.wheel(-3);
+            });
+            step("survival-gallery-first",600,()->shot("gallery-first"));
+            step("survival-gallery-scroll",300,()->panel().trust.wheel(3));
+            step("survival-gallery-last",400,()->shot("gallery-last"));
+            step("gallery-detail-last",250,()->{
+                click(449,368);trust(1);check((int)field(panel().trust,"detail")==70,"wrong last detail");
+                panel().trust.wheel(-3);check(panel().trust.gallery.row()==21,"scroll leaked");
+            });
+            step("gallery-note-last",750,()->shot("note-70"));
+            step("gallery-escape",200,()->{
+                screen().onClose();trust(1);check((int)field(panel().trust,"detail")==-1&&!screen().closing,"escape lost list");
+            });
+            step("gallery-reopen",750,()->click(449,368));
+            step("survival-replay",750,()->{click(628,472);expect(70,0);check(screen().action<0,"official replay");});
+            step("survival-replay-answer",650,()->puzzle(70));
+            until("survival-back",0,()->panel().kind==-1,()->{});
+            step("survival-close",650,()->{
+                var file=(Path)field(panel().trust,"file");
+                check(TrustBook.load(file,new long[7]).get(70).passed()==1,"replay recorded");click(685,32);
+            });
+            until("survival-closed",0,this::loaded,()->{});
+            step("official-trick",350,()->{
+                var policy=VerificationScreen.p;
+                for(int seed=0;seed<10000;seed++){
+                    var random=new Random(seed);random.nextDouble(100);
+                    int b=policy.pick(policy.weights[9],0,random);
+                    if(new Challenge.Draws().draw(b,9,random)!=Challenge.TROLL)continue;
+                    VerificationScreen.data.draws=new Challenge.Draws();VerificationScreen.rng.setSeed(seed);
+                    check(VerificationScreen.ask(9,null),"trick request");expect(13,0);return;
+                }
+                throw new AssertionError("unreachable trick");
+            });
+            step("trick-select",650,()->click(30,264));
+            step("trick-counter",300,()->{click(215,310);expect(13,3);});
+            milestone(TrustBook.Event.TRICK,"suspicious");
+            // Seed all but the last goal in the disposable test world, then settle it normally.
+            step("gallery-fixture",350,()->{
+                var b=TrustPanel.currentBook();
+                for(int k=1;k<Challenge.COUNT;k++)if(!b.known(k))b.record(k,5,false,20,false,4,false);
+                check(b.discovered()==Challenge.COUNT-1,"gallery fixture");
+                TrustPanel.record(0,1,false,20,false,4,false,-1);
+                var f=VerificationScreen.class.getDeclaredField("retry");f.setAccessible(true);
+                ((RetryGate)f.get(null)).arm(new RetryGate.Target(4,"block",()->mc.gui.screen()==null));
+            });
+            step("defer-for-retry",400,()->{
+                var f=VerificationScreen.class.getDeclaredField("retry");f.setAccessible(true);
+                var gate=(RetryGate)f.get(null);
+                check(loaded()&&gate.consume(4,"block")&&!gate.consume(4,"block"),"milestone interrupted retry");
+            });
+            milestone(TrustBook.Event.GALLERY,"gallery-complete");
+            step("notes-open",350,()->mc.gui.setScreen(VerificationScreen.archive(null)));
+            step("notes-list",750,()->archiveTab(1));
+            step("notes-locked",750,()->click(449,115));
+            step("notes-locked-shot",750,()->{
+                trust(1);check((int)field(panel().trust,"detail")==1&&TrustPanel.currentBook().get(1).passed()==0,"unpassed note");
+                shot("note-locked");
+            });
+            step("notes-return",200,()->{click(276,472);panel().trust.wheel(16);});
+            step("notes-sheep",750,()->click(618,115));
+            step("notes-sheep-shot",750,()->{trust(1);check((int)field(panel().trust,"detail")==50,"sheep note");shot("note-50");});
+            step("notes-close",200,()->{
+                click(685,32);check(screen().closing&&(int)field(panel().trust,"detail")==50,"detail changed during exit");
+                screen().onClose();check(!screen().closing&&(int)field(panel().trust,"detail")==50,"lost detail on reverse");
+            });
+            step("notes-exit",350,()->click(685,32));
+            until("notes-closed",0,this::loaded,()->{});
+            step("all-fixture",350,()->{
+                var b=TrustPanel.currentBook();
+                for(int[] branch:TrustBook.BRANCHES)for(int id:branch)if(id!=24)b.claimAchievement(id);
+                check(!b.earned(24),"all fixture");
+                TrustPanel.record(0,6,false,20,false,4,false,-1);
+            });
+            milestone(TrustBook.Event.ALL,"all-complete");
+            step("rebuild-disconnect",500,()->{
+                mc.level.disconnect(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+                mc.disconnectWithSavingScreen();mc.gui.setScreen(new TitleScreen());
+            });
+            until("rebuild-same-path",1000,()->mc.level==null&&mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                Files.move(dir.resolve("game/saves/"+world),dir.resolve("original-world"));
+                var settings=new LevelSettings(world,GameType.CREATIVE,new LevelSettings.DifficultySettings(Difficulty.PEACEFUL,false,false),false,WorldDataConfiguration.DEFAULT);
+                mc.createWorldOpenFlows().createFreshLevel(world,settings,new WorldOptions(263L,true,false),WorldPresets::createNormalWorldDimensions,mc.gui.screen());
+            });
+            until("rebuilt-joined",0,()->loaded()||mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null,()->{});
+            step("rebuilt-notice",2500,()->{
+                var root=mc.getSingleplayerServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT);
+                check(Files.isSameFile(root,dir.resolve("game/saves/"+world)),"rebuild used a different save path");
+                log("rebuilt loaded="+loaded()+" screen="+mc.gui.screen());
+                check(mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null&&v.panel.rendered,"missing notice after same-path rebuild");
+                shot("rebuilt");
+            });
             finish();return;
         }
         step("schedule",0,()->scheduleWorld(world));

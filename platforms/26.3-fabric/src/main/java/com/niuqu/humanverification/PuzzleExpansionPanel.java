@@ -19,25 +19,27 @@ final class PuzzleExpansionPanel {
     }
     Hit tile(int i){
         return switch(q.k){
-            case 38 -> new Hit(24+i*79,165,75,249);
-            case 39 -> new Hit(22+i%3*106,290+i/3*65,102,61);
-            case 40 -> new Hit(24,163+i*65,312,61);
+            case 38 -> ChallengeLayout.grid(i,4,1,ChallengeLayout.SHORT);
+            case 39 -> ChallengeLayout.grid(i,3,2,186);
+            case 40 -> ChallengeLayout.grid(i,1,4,0);
             case 41 -> new Hit(27+i*102,224,102,102);
-            case 42 -> new Hit(19+i%3*108,161+i/3*168,105,95);
-            case 47 -> new Hit(36+i%2*146,162+i/2*131,142,127);
+            case 42 -> ChallengeLayout.pair(i);
+            case 47 -> ChallengeLayout.grid(i,2,2,0);
             case 48 -> {
                 int cell=q.cells.get(i);
-                yield i==0?new Hit(22,232,82,90):new Hit(124+cell%4*52,162+cell/4*52,52,52);
+                yield i==0?new Hit(18,204,76,120):new Hit(102+cell%4*60,114+cell/4*60,60,60);
             }
-            case 49 -> new Hit(23+i*160,342,154,62);
-            default -> new Hit(21+i%3*107,162+i/3*88,104,85);
+            case 49 -> ChallengeLayout.grid(i,2,1,238);
+            case 43 -> ChallengeLayout.grid(i,3,3,0);
+            case 45 -> ChallengeLayout.grid(i,3,3,ChallengeLayout.TALL);
+            default -> ChallengeLayout.grid(i,3,3,ChallengeLayout.SHORT);
         };
     }
     private void block(String id,int x,int y,int size){p.variant.image("block/"+id,x,y,size);}
     private void item(String id,int x,int y,int size){p.variant.image("item/"+id,x,y,size);}
-    private void hint(String key){p.prose(23,98,314,159,16,dark,true,p.t(key));}
+    private void hint(String key){p.prose(18,94,324,144,16,dark,true,p.t(key));}
     void draw(){
-        p.page.begin(HvShell.Group.CONTENT,0,20,98,320,q.k==39?185:q.k==49?214:60);
+        p.page.begin(HvShell.Group.CONTENT,0,18,94,324,q.k==39?189:q.k==49?218:board.tiles[0].y()-94);
         switch(q.k){
             case 39 -> recipe();
             case 45 -> {
@@ -45,12 +47,12 @@ final class PuzzleExpansionPanel {
                 p.prose(98,98,236,157,17,dark,true,p.t("oreHint"+e.variant));
             }
             case 49 -> progress();
-            default -> hint("clue"+q.k);
+            case 38,41,44,46 -> hint("clue"+q.k);
         }
         p.page.end();
         if(q.k==42)for(int pair:q.picks){
             int a=pair/6,b=pair%6;
-            p.line(board.x(a),256,board.x(b),329,4,0xff007d75);
+            p.line(board.x(a),board.tiles[a].bottom(),board.x(b),board.tiles[b].y(),4,0xff007d75);
         }
         for(int i=0;i<board.tiles.length;i++){
             Hit h=board.tiles[i];
@@ -58,7 +60,7 @@ final class PuzzleExpansionPanel {
             boolean selected=q.picks.contains(i);
             float hot=p.ui.interaction(i,p.phase==0&&p.ui.time>=q.until&&h.has(p.ui.x,p.ui.y));
             float sel=p.ui.tween(96+i,selected,155);
-            p.page.begin(HvShell.Group.CONTENT,1+(h.y()-150)/64,h.x(),h.y(),h.w(),h.h());
+            p.page.begin(HvShell.Group.CONTENT,1+(h.y()-ChallengeLayout.TOP)/64,h.x(),h.y(),h.w(),h.h());
             p.box(h.x(),h.y(),h.w(),h.h(),HvTokens.BUTTON_HOVER);
             p.box(h.x(),h.y(),h.w(),h.h(),((int)(hot*42+sel*85)<<24)|(blue&0xffffff));
             content(i,q.cells.get(i),x,y,selected);
@@ -91,7 +93,7 @@ final class PuzzleExpansionPanel {
     }
     private void progress(){
         int step=(int)Math.clamp((p.ui.time-q.started)/SAVE_STEP,0L,4L);
-        hint(step<4?"saveCheck":"clue49");
+        if(step<4)hint("saveCheck");
         p.box(35,192,290,14,0xffdde5ef);
         p.box(35,192,2.9f*e.trace[step],14,0xffef8426);
         for(int i=0;i<=step;i++){
@@ -103,9 +105,9 @@ final class PuzzleExpansionPanel {
     private void content(int i,int v,int x,int y,boolean selected){
         switch(q.k){
             case 38 -> {
-                item("iron_pickaxe",x,190,34);
+                item("iron_pickaxe",x,y-109,34);
                 for(int row=0;row<4;row++){
-                    int cy=236+row*50;
+                    int cy=y-55+row*50;
                     if(row==v&&v!=0){
                         p.box(x-25,cy-25,50,50,0xffef540d);
                         for(int j=0;j<4;j++)p.box(x-22+(j*13+e.variant*5)%29,cy-20+j*11,15,6,0xffffba21);
@@ -161,7 +163,7 @@ final class PuzzleExpansionPanel {
             }
             case 48 -> {
                 if(i==0){block("obsidian",x,y-10,46);board.label("× "+(2-q.picks.size()),x,y+25,16);}
-                else if(!e.answer.contains(i)||selected)block("obsidian",x,y,50);
+                else if(!e.answer.contains(i)||selected)block("obsidian",x,y,58);
                 else p.text("+",x,y,44,24,blue,true);
             }
             case 49 -> p.text(p.t(i==0?"saveNormal":"saveRollback"),x,y,142,16,p.ui.time<q.until?grey:dark,true);

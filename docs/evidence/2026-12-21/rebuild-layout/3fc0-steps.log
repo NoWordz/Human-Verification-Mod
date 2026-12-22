@@ -1,0 +1,102 @@
+1797862559883 create
+1797862565278 interrupt
+1797862565545 welcome action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862566000 welcome-locked action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862567960 welcome-half action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862570543 welcome-ready action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862570695 welcome-enabled action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862570897 welcome-close action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862571133 ready
+1797862571638 h
+1797862571714 archive action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862572468 archive-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862572838 rapid-trust-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862572855 rapid-trust-paint-before-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862572938 rapid-trust-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862572966 rapid-trust-paint-before-0 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862573031 rapid-trust-0 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862573041 rapid-trust-paint-before-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862573129 rapid-trust-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862573151 rapid-trust-early action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862573755 rapid-trust-settled action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862574048 archive-tab-0 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862574756 archive-view-0 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862575032 archive-tab-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862575737 archive-view-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862576028 archive-tab-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862576731 archive-view-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862576924 archive-close action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862577187 command
+1797862577245 console action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862577998 console-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862578179 console-tab-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862578883 console-view-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862579084 console-tab-2 action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797862579789 console-view-2 action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797862580050 console-tab-5 action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797862580754 console-view-5 action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797862580937 console-tab-3 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797862581644 console-view-3 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797862581997 rapid-console-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862582002 rapid-console-paint-before-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862582069 rapid-console-2 action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797862582075 rapid-console-paint-before-5 action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797862582138 rapid-console-5 action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797862582142 rapid-console-paint-before-3 action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797862582207 rapid-console-3 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797862582223 rapid-console-early action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797862582819 rapid-console-settled action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797862582988 settings action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797862583693 change-provider action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797862584399 changes action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797862584578 cancel-changes action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797862585299 discard-reverse action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797862586053 followup-slider action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797862586761 save-exit action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797862594752 disconnect
+1797862595771 reload action=0 tab=1 kind=0 phase=0 legal=0 round=1/1
+1797862596473 verify-world action=0 tab=1 kind=0 phase=1 legal=0 round=1/1
+1797862599382 rejoin
+1797862601383 no-repeat
+1797862601896 world-only action=6 tab=1 kind=0 phase=0 legal=0 round=1/1
+1797862602597 official-checkbox action=6 tab=1 kind=0 phase=1 legal=0 round=1/1
+1797862604323 official-complete
+1797862605026 award-toast
+1797862608571 vanilla-advancements
+1797862609372 vanilla-shot
+1797862609557 vanilla-close
+1797862610062 recorded action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862610783 recorded-open action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862611087 catalog action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862611494 catalog-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862611845 replay action=-1 tab=1 kind=0 phase=0 legal=0 round=1/1
+1797862612248 replay-shot action=-1 tab=1 kind=0 phase=0 legal=0 round=1/1
+1797862612466 replay-check action=-1 tab=1 kind=0 phase=1 legal=0 round=1/1
+1797862613131 replay-success action=-1 tab=1 kind=0 phase=3 legal=0 round=1/1
+1797862613333 replay-pass action=-1 tab=1 kind=0 phase=3 legal=0 round=1/1
+1797862613907 replay-return action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862614313 replay-unchanged action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862614922 leave-first action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862620755 switch-disconnect
+1797862622388 switch-open
+1797862629300 second-notice action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862629559 switch-ready action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862630313 switch-check action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862634543 switch-disconnect
+1797862635549 switch-open action=0 tab=1 kind=0 phase=0 legal=0 round=1/1
+1797862636251 first-checkbox action=0 tab=1 kind=0 phase=1 legal=0 round=1/1
+1797862639057 switch-ready action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862639811 switch-check action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862640114 sync-all action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862640419 all-granted
+1797862640510 server-granted action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862641117 archive-options action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862641819 clear-ask action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862642327 clear-confirm action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862642731 clear-disk action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797862643002 clear-advancements
+1797862643060 server-cleared
+1797862643191 catalog-closed
+1797862648139 rebuild-disconnect
+1797862649937 rebuild-same-path
+1797862651447 rebuilt-joined

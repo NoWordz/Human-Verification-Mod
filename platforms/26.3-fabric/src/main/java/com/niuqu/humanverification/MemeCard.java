@@ -23,28 +23,30 @@ final class MemeCard {
             default -> -1;
         };
     }
-    private void capture(int top,int crop,int width,int height){
+    private void capture(int top,int width,int height){
         var src=p.img(scene);
-        float scale=src.getWidth()/(float)width;
-        p.c.drawImageRect(src,Rect.makeXYWH(0,crop*scale,src.getWidth(),height*scale),
+        float scale=Math.min(src.getWidth()/(float)width,src.getHeight()/(float)height);
+        p.c.drawImageRect(src,Rect.makeXYWH((src.getWidth()-width*scale)/2,(src.getHeight()-height*scale)/2,width*scale,height*scale),
                 Rect.makeXYWH((360-width)/2f,top,width,height));
     }
     private void image(String path,int x,int y,int size){p.variant.image(path,x,y,size);}
-    private void hint(String key){p.prose(25,104,310,158,18,dark,true,p.t(key));}
+    private void hint(String key){
+        p.box(28,ChallengeLayout.TOP,304,50,0xe6ffffff);
+        p.prose(31,ChallengeLayout.TOP,298,ChallengeLayout.TOP+50,16,dark,true,p.t(key));
+    }
     void draw(){
         switch(q.k){
             case 32 -> {gaze();return;}
             case 33 -> {falling();return;}
             case 35 -> {
-                if(q.theme==Puzzle.Theme.VERTICAL)hint("creativeClue");
-                else {
+                if(q.theme!=Puzzle.Theme.VERTICAL){
                     String name=I18n.get(q.copperKey());
                     if(q.theme==Puzzle.Theme.WATERLOGGED)name=I18n.get("screen.humanverification.wetName",name);
                     p.prose(25,104,310,160,19,dark,true,name);
                 }
             }
             case 36 -> {landscape(135,true);landscape(292,false);return;}
-            default -> hint("clue"+q.k);
+            default -> {}
         }
         for(int i=0;i<9;i++){
             Hit h=g.tiles[i];int x=g.x(i),y=g.y(i),v=q.cells.get(i);
@@ -74,9 +76,10 @@ final class MemeCard {
     }
     private void gaze(){
         var m=q.gesture;
-        hint(m.done?"safeLook":m.miss?"seen":"clue32");
-        capture(165,46,318,256);
+        capture(ChallengeLayout.TOP,318,421-ChallengeLayout.TOP);
         p.box(21,165,318,256,0x30368f91);
+        p.box(21,163,318,2,0x99ffffff);
+        if(m.done||m.miss)hint(m.done?"safeLook":"seen");
         // Keep the eyes on the original hit circle. Scale to the space below it.
         int size=(421-m.eyeY)*256/216;
         int top=m.eyeY-Math.round(size*40f/256);
@@ -99,9 +102,9 @@ final class MemeCard {
     private void falling(){
         var m=q.gesture;long time=p.ui.time;
         boolean ready=m.fallingAt<0;
-        hint(m.done?"landed":m.miss?"splat":"clue33");
-        p.box(28,164,304,186,0xffbce5ff);
-        p.box(52,189,90,10,white);p.box(70,181,42,9,white);p.box(238,219,72,12,white);
+        p.box(28,ChallengeLayout.TOP,304,350-ChallengeLayout.TOP,0xffbce5ff);
+        p.box(52,138,90,10,white);p.box(70,130,42,9,white);p.box(238,178,72,12,white);
+        if(m.done||m.miss)hint(m.done?"landed":"splat");
         p.box(28,265,304,60,0xff82dabb);
         for(int j=0;j<12;j++)image("block/stone",41+j*25,337,25);
         double t=m.fall(time);

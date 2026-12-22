@@ -1,10 +1,57 @@
 # Human Verification / 人机验证 · 项目状态
 
-## 2026-12-21 · 26.3-Fabric 本地已部署
+## 2026-12-22 · v1.0.0 Demo（已部署，未公开发布）
+
+- Minecraft 26.3 Fabric，Java 25，71 个图鉴题型、75 个练习入口、27 项进度。完成[代码和触发审计](DEMO-AUDIT.md)、[一百万次策略模拟](distribution-v1.txt)、[中英文更新记录](../CHANGELOG.md)和[路线图整理](DESIGN-ROADMAP.md)。未更改触发策略或添加新入口。
+- 09:16 UTC 已核对 26.3-Fabric 实例中仅一份 Human Verification-Fabric-26.3-v1.0.0.jar，SHA-256 为 17B31955B144EAE9BB513A96370BA42EDDC482A1D1FC3134E0EA79FBA0398F9E，旧包备份 humanverification-rollback/A8B5F9EE.jar。未启动玩家实例。档案 v9，旧版不能读取 v9。
+- 平台目录执行 ./gradlew.bat --offline "-PatomlibMavenRepo=../../build/atomlib-0.11.2-maven" build hvGlTest，71 单测和 1 GL 测试通过，无跳过。核对包内 Fabric 版本、27 份进度、637 个中文和 728 个英文键、各 71 条独立手记及共用键的格式参数。中文档案部分内联，未使用的两个中文旧键没有英文对照。
+- 隔离 26.3-Fabric，Fabric API + AtomLib + 候选包，tools/qa/instance.ps1 -Launch -TraceCrash -StackPreTouch。09:10–09:11 UTC，08BEAF24 的 -MemePages [中文](evidence/2026-12-22/demo/zh-all-steps.log)和[英文](evidence/2026-12-22/demo/en-all-steps.log)均完成 71 题操作。截图发现[进度错误](evidence/2026-12-22/demo/zh-all-row-61.png)，自动解题不能代替文案核验。
+- 仅修正第 54 和 61 题语言资源及相应 QA 断言后，09:15 UTC 最终包 -ExpansionPages [中文](evidence/2026-12-22/demo/zh-final-steps.log)、[英文](evidence/2026-12-22/demo/en-final-steps.log)各通过 43 题，四次均 complete=true、退出 0。核对[第 54 题](evidence/2026-12-22/demo/zh-final-row-54.png)、[中文进度](evidence/2026-12-22/demo/zh-final-row-61.png)、[英文进度](evidence/2026-12-22/demo/en-final-row-61.png)和[申诉信](evidence/2026-12-22/demo/zh-all-suspension.png)。没有逐一跑完所有随机组合、真实十种操作、多人和第三方模组矩阵。旧版截图和动画保留为历史记录。
+- 仍需讨论主副手恢复、保存失败后的同步、短超时拖动、成就边界与第三方适配，详见审计。历史原生异常尚无根因结论。
+
+## 2026-12-22 · 列表滚动与动物配对（已部署）
+
+08:49 UTC 部署至 D:/Myworld/.minecraft/versions/26.3-Fabric。安装包 SHA-256 A8B5F9EE81579602C9F1699235C680C25F6DEA8DF03A121FD3D27453F778102D，旧包 humanverification-rollback/D20C18E7.jar，均已核对。恢复动态选图提示，测试验证和图鉴按行平滑滚动、支持拖动滑块；开饭了使用原版牛、猪、鸡、猫模型。[练习记录](evidence/2026-12-22/scroll/practice-steps.log)。
+
+08:50 UTC 使用同一安装包运行隔离 WelcomeTest，[五种弹窗实录](evidence/2026-12-22/popups/all-popups.mp4)，[步骤](evidence/2026-12-22/popups/steps.log)。仅录制时延后自动关闭，集齐图鉴和全成就预置至最后一项。
+
+## 2026-12-22 · 生存题与旧题改造（已部署）
+
+08:19 UTC 已部署至 D:/Myworld/.minecraft/versions/26.3-Fabric。安装包 SHA-256 D20C18E751DCC08C1555C16A1B23879516C71216D93453043FF6B76AFBE7C5D4，旧包保存在 humanverification-rollback/48676F25.jar，两者均已核对。未启动玩家实例，未修改配置。旧版无法读取 v9 档案。
+
+D20C18E7，71 个图鉴题型、75 个练习入口。新增 66–70，改造 9、15、20、21、22、24、26、28。档案 v9。离线 build hvGlTest：71 单测、1 GL 通过。08:13 UTC 中文隔离 [ExpansionPages](evidence/2026-12-22/workshop/practice-steps.log) 和 08:14 [WelcomeTest](evidence/2026-12-22/workshop/world-steps.log) 均完整退出 0，覆盖新增题正式验证、练习、末页手记与回放。首次回归的羊手记滚动坐标已修正。未测多人和英文实机。
+
+## 2026-12-22 · 图鉴详情与进度位置（未部署）
+
+2B02E5CD，离线 build hvGlTest 通过（67 单测、1 GL）。包内中英文各 66 条独立手记。首次欢迎 Eye.class 与部署包 48676F25 逐字节一致，保留原 5 秒等待和独立的特殊事件动画。07:42 UTC 中文隔离 [WelcomeTest](evidence/2026-12-22/gallery/steps.log) 和 [PracticePages](evidence/2026-12-22/gallery/practice-steps.log) 均退出 0。覆盖未发现、未通过和已通过详情、图鉴重玩不记档、原列表位置、关闭动画反转、底部轮次与点选进度。未逐页实测全部语言和缩放。
+
+## 2026-12-22 · 特殊事件弹窗（未部署）
+
+CF7289CE，首次欢迎沿用原 Eye.java 和 5 秒等待；[四个特殊事件](TRUST.md#特殊事件弹窗)使用独立动画。离线 build hvGlTest 通过（67 单测、1 GL）。07:20 UTC，26.3 Fabric 最小组合 WelcomeTest，启用 TraceCrash 和 StackPreTouch，[步骤](evidence/2026-12-22/milestones/steps.log)、[退出 0](evidence/2026-12-22/milestones/finished.json)。首次通过和反制走正式验证，图鉴及全成就在隔离档预置到最后一项再结算。重试延后使用模拟目标，未实测多人。v8 存储待展示事件，旧版不能读回。
+
+## 2026-12-22 · 题面间距与多轮切换（未部署）
+
+候选 9EE87D26，离线 build hvGlTest 通过，65 单测、1 GL。无说明的网格直接使用横幅下方空间，多轮显示当前轮次，换轮时平移答题区。单轮不显示计数，补图不增加轮次。
+
+06:37 UTC [中文布局 66 题](evidence/2026-12-22/rounds/layout-steps.log)（46AD0D1B，加入多轮动效前），06:39 [中文多轮练习](evidence/2026-12-22/rounds/zh-steps.log)（DF21DEBA）。打包与英文测试同时占用开发包导致一次失败，重建后以最终包复测：[英文 66 题](evidence/2026-12-22/rounds/en-steps.log)、[中文单人正式验证](evidence/2026-12-22/rounds/world-steps.log)退出 0。隔离脚本指定轮次及种子，检查切换期间输入、关闭动效、配对和猪题换轮、每场只记一次。未覆盖多人及所有缩放组合。
+
+## 2026-12-22 · 成就条件调整（未部署）
+
+候选 4F512B15，[27 项条件核对](TRUST.md)，调整 6 项。26.3 Fabric 离线 build hvGlTest 通过，65 单测和 1 GL 无跳过。旧代码首场功能方块无误通过触发 0、1、26，新版只授予 0。05:30 UTC 隔离 WelcomeTest 固定触发普通功能方块验证，逐项检查成就标志，[实机截图](evidence/2026-12-22/awards/award-toast.png)和[步骤](evidence/2026-12-22/awards/steps.log)，[退出 0](evidence/2026-12-22/awards/finished.json)。连续三夜、断档与 v6 迁移由单测验证，未在多人或实际连续三夜中实测。
+
+## 2026-12-21 23:15 UTC+8 · 26.3-Fabric 本地已部署
+
+实例 mods 内 JAR 与已验收构建 SHA-256 一致：48676F25E383E6A0D56DF9D5D3F55CA9DD5EAED50936280B765620DEA93C2A0E。旧包已核验，保存在实例 humanverification-rollback/D98D1861.jar。部署后回读触发率为 100/85/65/100/1/1/10/5/10/30%。未启动玩家实例，未公开发布。
+
+48676F25：[新增 16 道生存与社区梗题](evidence/2026-12-21/survival/README.md)，现有 66 个图鉴题型、70 个练习入口。60 单测、1 GL、中英文练习和单人隔离正式抽题通过。档案升至 v6，兼容读取 v1–v5；旧版不能读回 v6。保留触发配置、服务商权重及去重规则，池内新增候选会改变题型占比。
+
+[开屏复现与布局验证](evidence/2026-12-21/rebuild-layout/README.md) · [默认概率及逐题审计](ROUND-AUDIT.md)。单人已读标记改存档内，旧档升级后会再提示一次。多人地址规则不变。候选 171B3A82 调低创建、加入、挖掘、放置默认概率，离线 build hvGlTest 通过（57 单测、1 GL），模拟百万次请求。题库、抽题权重、去重及已部署 JAR 未变。已有配置优先，本机单独重置了十项触发率，尚未实机复测触发频率。
+
+## 2026-12-21 · 上一版部署记录
 
 已核对实例 mods 目录中的 Human Verification-Fabric-26.3-v0.0.0-dev.jar 与构建产物，SHA-256 均为 D98D18614C912D667E7ECF803EF89363ADF096F9775E1672E126873C92834E5D。上一版 DD7E3EEF 保留用于回滚。未公开发布。
 
-当前四个服务商、50 个图鉴题型、54 个练习入口。玩家反馈新存档未弹首次提示，隔离测试通过不能排除此问题。当前按玩家和存档绝对路径或服务器地址判重，显示满 5 秒即记已读；同路径重建是待验证的可能原因。概率是否失衡尚无结论。[下一轮](DESIGN-ROADMAP.md#下一轮玩家反馈未实施)还包括 reCRAFTCHA 蓝底布局对比、题库扩充与 MC 梗改造。
+部署包有四个服务商、50 个图鉴题型、54 个练习入口。按玩家和存档绝对路径或服务器地址判重，显示满 5 秒即记已读；已复现同路径重建漏弹。[下一轮](DESIGN-ROADMAP.md#下一轮玩家反馈)。
 
 ## 2026-12-21 · 键盘与进度回归（当前部署包）
 

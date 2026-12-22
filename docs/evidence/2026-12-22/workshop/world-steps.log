@@ -1,0 +1,247 @@
+1797927059725 create
+1797927073868 interrupt
+1797927074157 welcome action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927074636 welcome-locked action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927076633 welcome-half action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927079151 welcome-ready action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927079558 welcome-enabled action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927079736 welcome-close action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927079979 ready
+1797927080489 h
+1797927081288 archive action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927082055 archive-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927082413 rapid-trust-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927082443 rapid-trust-paint-before-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927082628 rapid-trust-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927082993 rapid-trust-paint-before-0 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927083097 rapid-trust-0 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927083157 rapid-trust-paint-before-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927083237 rapid-trust-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927083267 rapid-trust-early action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927084059 rapid-trust-settled action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927084335 archive-tab-0 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927085069 archive-view-0 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927085393 archive-tab-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927086133 archive-view-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927086362 archive-tab-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927087071 archive-view-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927087227 archive-tab-3 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927087935 archive-view-3 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927088131 archive-close action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927088506 command
+1797927089024 console action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927089921 console-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927090386 console-tab-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927091208 console-view-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927091666 console-tab-2 action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797927092419 console-view-2 action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797927092666 console-tab-5 action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797927093372 console-view-5 action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797927093533 console-tab-3 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797927094298 console-view-3 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797927094674 rapid-console-1 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927094689 rapid-console-paint-before-2 action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927094764 rapid-console-2 action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797927094771 rapid-console-paint-before-5 action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797927094838 rapid-console-5 action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797927094843 rapid-console-paint-before-3 action=-1 tab=5 kind=-1 phase=0 legal=0 round=1/1
+1797927094933 rapid-console-3 action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797927094952 rapid-console-early action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797927095556 rapid-console-settled action=-1 tab=3 kind=-1 phase=0 legal=0 round=1/1
+1797927095714 settings action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797927096421 change-provider action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797927097124 changes action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797927097290 cancel-changes action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797927097996 discard-reverse action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797927098751 followup-slider action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797927099461 save-exit action=-1 tab=2 kind=-1 phase=0 legal=0 round=1/1
+1797927109316 disconnect
+1797927110319 reload action=0 tab=1 kind=0 phase=0 legal=0 round=1/1
+1797927111020 verify-world action=0 tab=1 kind=0 phase=1 legal=0 round=1/1
+1797927115505 rejoin
+1797927117506 no-repeat
+1797927118043 world-only action=6 tab=1 kind=0 phase=0 legal=0 round=1/1
+1797927118762 official-checkbox action=6 tab=1 kind=0 phase=1 legal=0 round=1/1
+1797927120735 first-pass-open action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927121239 first-pass-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927121941 happy action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927122100 first-pass-close action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927122320 first-pass-return
+1797927122330 official-complete
+1797927123196 award-toast
+1797927126773 vanilla-advancements
+1797927127576 vanilla-shot
+1797927127811 vanilla-close
+1797927128319 recorded action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927129031 recorded-open action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927129337 catalog action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927129738 catalog-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927130091 gallery-unknown action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927130244 gallery-detail action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927130997 gallery-note action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927131353 replay action=-1 tab=1 kind=0 phase=0 legal=0 round=1/1
+1797927131755 replay-shot action=-1 tab=1 kind=0 phase=0 legal=0 round=1/1
+1797927131938 replay-check action=-1 tab=1 kind=0 phase=1 legal=0 round=1/1
+1797927132619 replay-success action=-1 tab=1 kind=0 phase=3 legal=0 round=1/1
+1797927132823 replay-pass action=-1 tab=1 kind=0 phase=3 legal=0 round=1/1
+1797927133418 replay-return action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927133824 replay-unchanged action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927134187 gallery-back action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927134789 leave-first action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927142829 switch-disconnect
+1797927144941 switch-open
+1797927151817 second-notice action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927152076 switch-ready action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927152836 switch-check action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927158606 switch-disconnect
+1797927159618 switch-open action=0 tab=1 kind=0 phase=0 legal=0 round=1/1
+1797927160322 first-checkbox action=0 tab=1 kind=0 phase=1 legal=0 round=1/1
+1797927163250 switch-ready action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927164008 switch-check action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927164311 sync-all action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927164628 all-granted
+1797927164668 server-granted action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927165279 archive-options action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927165982 clear-ask action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927166487 clear-confirm action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927166893 clear-disk action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927167163 clear-advancements
+1797927167188 server-cleared
+1797927167294 catalog-closed
+1797927167561 survival-official-20 action=9 tab=1 kind=20 phase=0 legal=0 round=1/2
+1797927168115 formal-first-20 action=9 tab=1 kind=20 phase=0 legal=0 round=1/2
+1797927168768 round-one-20 action=9 tab=1 kind=20 phase=0 legal=0 round=2/2
+1797927169090 formal-next-20 action=9 tab=1 kind=20 phase=0 legal=0 round=2/2
+1797927169743 survival-answer-20 action=9 tab=1 kind=20 phase=3 legal=0 round=2/2
+1797927170566 first-after-clear-open action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927171073 first-after-clear-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927171249 first-after-clear-close action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927171254 first-after-clear-return
+1797927171257 survival-return-20
+1797927171512 survival-official-21 action=9 tab=1 kind=21 phase=0 legal=0 round=1/2
+1797927172090 formal-first-21 action=9 tab=1 kind=21 phase=0 legal=0 round=1/2
+1797927172744 round-one-21 action=9 tab=1 kind=21 phase=0 legal=0 round=2/2
+1797927172816 formal-mid-21 action=9 tab=1 kind=21 phase=0 legal=0 round=2/2
+1797927173138 formal-next-21 action=9 tab=1 kind=21 phase=0 legal=0 round=2/2
+1797927173789 survival-answer-21 action=9 tab=1 kind=21 phase=3 legal=0 round=2/2
+1797927174803 survival-return-21
+1797927175072 survival-official-37 action=9 tab=1 kind=37 phase=0 legal=0 round=1/2
+1797927175626 formal-first-37 action=9 tab=1 kind=37 phase=0 legal=0 round=1/2
+1797927176281 round-one-37 action=9 tab=1 kind=37 phase=0 legal=0 round=2/2
+1797927176353 formal-mid-37 action=9 tab=1 kind=37 phase=0 legal=0 round=2/2
+1797927176677 formal-next-37 action=9 tab=1 kind=37 phase=0 legal=0 round=2/2
+1797927177331 survival-answer-37 action=9 tab=1 kind=37 phase=3 legal=0 round=2/2
+1797927178373 survival-return-37
+1797927178649 survival-official-50 action=9 tab=1 kind=50 phase=0 legal=0 round=1/1
+1797927179302 survival-answer-50 action=9 tab=1 kind=50 phase=3 legal=0 round=1/1
+1797927180271 survival-return-50
+1797927180524 survival-official-51 action=9 tab=1 kind=51 phase=0 legal=0 round=1/1
+1797927181177 survival-answer-51 action=9 tab=1 kind=51 phase=3 legal=0 round=1/1
+1797927182138 survival-return-51
+1797927182393 survival-official-52 action=9 tab=1 kind=52 phase=0 legal=0 round=1/1
+1797927183059 survival-answer-52 action=9 tab=1 kind=52 phase=3 legal=0 round=1/1
+1797927184054 survival-return-52
+1797927184307 survival-official-53 action=9 tab=1 kind=53 phase=0 legal=0 round=1/1
+1797927184961 survival-answer-53 action=9 tab=1 kind=53 phase=3 legal=0 round=1/1
+1797927185944 survival-return-53
+1797927186197 survival-official-54 action=9 tab=1 kind=54 phase=0 legal=0 round=1/1
+1797927186853 survival-answer-54 action=9 tab=1 kind=54 phase=3 legal=0 round=1/1
+1797927187826 survival-return-54
+1797927188078 survival-official-55 action=9 tab=1 kind=55 phase=0 legal=0 round=1/1
+1797927188733 survival-answer-55 action=9 tab=1 kind=55 phase=3 legal=0 round=1/1
+1797927189750 survival-return-55
+1797927190001 survival-official-56 action=9 tab=1 kind=56 phase=0 legal=0 round=1/1
+1797927190653 survival-answer-56 action=9 tab=1 kind=56 phase=3 legal=0 round=1/1
+1797927191619 survival-return-56
+1797927191871 survival-official-57 action=9 tab=1 kind=57 phase=0 legal=0 round=1/1
+1797927192522 survival-answer-57 action=9 tab=1 kind=57 phase=3 legal=0 round=1/1
+1797927193526 survival-return-57
+1797927193778 survival-official-58 action=9 tab=1 kind=58 phase=0 legal=0 round=1/1
+1797927194431 survival-answer-58 action=9 tab=1 kind=58 phase=3 legal=0 round=1/1
+1797927195427 survival-return-58
+1797927195679 survival-official-59 action=9 tab=1 kind=59 phase=0 legal=0 round=1/1
+1797927196332 survival-answer-59 action=9 tab=1 kind=59 phase=3 legal=0 round=1/1
+1797927197319 survival-return-59
+1797927197570 survival-official-60 action=9 tab=1 kind=60 phase=0 legal=0 round=1/1
+1797927198223 survival-answer-60 action=9 tab=1 kind=60 phase=3 legal=0 round=1/1
+1797927199207 survival-return-60
+1797927199459 survival-official-61 action=9 tab=1 kind=61 phase=0 legal=0 round=1/1
+1797927200111 survival-answer-61 action=9 tab=1 kind=61 phase=3 legal=0 round=1/1
+1797927201087 survival-return-61
+1797927201339 survival-official-62 action=9 tab=1 kind=62 phase=0 legal=0 round=1/1
+1797927201990 survival-answer-62 action=9 tab=1 kind=62 phase=3 legal=0 round=1/1
+1797927202959 survival-return-62
+1797927203210 survival-official-63 action=9 tab=1 kind=63 phase=0 legal=0 round=1/1
+1797927203861 survival-answer-63 action=9 tab=1 kind=63 phase=3 legal=0 round=1/1
+1797927204824 survival-return-63
+1797927205075 survival-official-64 action=9 tab=1 kind=64 phase=0 legal=0 round=1/1
+1797927205728 survival-answer-64 action=9 tab=1 kind=64 phase=3 legal=0 round=1/1
+1797927206734 survival-return-64
+1797927206986 survival-official-65 action=9 tab=1 kind=65 phase=0 legal=0 round=1/1
+1797927207638 survival-answer-65 action=9 tab=1 kind=65 phase=3 legal=0 round=1/1
+1797927208637 survival-return-65
+1797927208890 survival-official-66 action=9 tab=1 kind=66 phase=0 legal=0 round=1/1
+1797927209541 survival-answer-66 action=9 tab=1 kind=66 phase=3 legal=0 round=1/1
+1797927210533 survival-return-66
+1797927210785 survival-official-67 action=9 tab=1 kind=67 phase=0 legal=0 round=1/1
+1797927211437 survival-answer-67 action=9 tab=1 kind=67 phase=3 legal=0 round=1/1
+1797927212420 survival-return-67
+1797927212671 survival-official-68 action=9 tab=1 kind=68 phase=0 legal=0 round=1/1
+1797927213324 survival-answer-68 action=9 tab=1 kind=68 phase=3 legal=0 round=1/1
+1797927214303 survival-return-68
+1797927214555 survival-official-69 action=9 tab=1 kind=69 phase=0 legal=0 round=1/1
+1797927215207 survival-answer-69 action=9 tab=1 kind=69 phase=3 legal=0 round=1/1
+1797927216177 survival-return-69
+1797927216429 survival-official-70 action=9 tab=1 kind=70 phase=0 legal=0 round=1/1
+1797927217081 survival-answer-70 action=9 tab=1 kind=70 phase=3 legal=0 round=1/1
+1797927218045 survival-return-70
+1797927218248 survival-archive action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927218904 survival-gallery action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927219506 survival-gallery-first action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927219808 survival-gallery-scroll action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927220210 survival-gallery-last action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927220463 gallery-detail-last action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927221215 gallery-note-last action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927221416 gallery-escape action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927222168 gallery-reopen action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927222920 survival-replay action=-1 tab=1 kind=70 phase=0 legal=0 round=1/1
+1797927223573 survival-replay-answer action=-1 tab=1 kind=70 phase=3 legal=0 round=1/1
+1797927224356 survival-back action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927225009 survival-close action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927225257 survival-closed
+1797927225608 official-trick action=9 tab=1 kind=13 phase=0 legal=0 round=1/1
+1797927226259 trick-select action=9 tab=1 kind=13 phase=0 legal=0 round=1/1
+1797927226561 trick-counter action=9 tab=1 kind=13 phase=3 legal=0 round=1/1
+1797927227568 suspicious-open action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927228070 suspicious-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927228551 glitch action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927229054 shock action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927229207 suspicious-close action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927229413 suspicious-return
+1797927229769 gallery-fixture
+1797927230170 defer-for-retry
+1797927230218 gallery-complete-open action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927230718 gallery-complete-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927230871 gallery-complete-close action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927231113 gallery-complete-return
+1797927231465 notes-open action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927232218 notes-list action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927232972 notes-locked action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927233724 notes-locked-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927233925 notes-return action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927234677 notes-sheep action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927235429 notes-sheep-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927235632 notes-close action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927235985 notes-exit action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927236215 notes-closed
+1797927236567 all-fixture
+1797927236617 all-complete-open action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927237121 all-complete-shot action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927238575 proud action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927238727 all-complete-close action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927238962 all-complete-return
+1797927243913 rebuild-disconnect
+1797927245707 rebuild-same-path
+1797927247165 rebuilt-joined action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927249669 rebuilt-notice action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1
+1797927250173 finish action=-1 tab=1 kind=-1 phase=0 legal=0 round=1/1

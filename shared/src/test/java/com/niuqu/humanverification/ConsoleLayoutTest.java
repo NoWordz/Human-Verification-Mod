@@ -17,22 +17,27 @@ class ConsoleLayoutTest {
     @Test void allPracticeEntriesClearFooterAndDoNotOverlap(){
         for(int brand=0;brand<4;brand++){
             int count=Practice.entries(brand).size();
-            for(int i=0;i<count;i++){
-                Hit r=practice(i,count);
-                assertTrue(r.y()>=tab(true,0).bottom()+HvTokens.LAYOUT_GAP);
-                assertTrue(r.bottom()<=Hit.SAVE.y()-HvTokens.LAYOUT_GAP);
-                assertTrue(r.right()<=RIGHT);
-                for(int j=0;j<i;j++){
-                    Hit other=practice(j,count);
-                    assertTrue(other.bottom()<=r.y()||other.right()<=r.x());
+            var seen=new java.util.HashSet<Integer>();
+            for(int top=0;top<=Math.max(0,(count+1)/2-VISIBLE);top++){
+                for(int i=top*2;i<Math.min(count,(top+VISIBLE)*2);i++){
+                    Hit r=practice(i,count,top*PITCH);seen.add(i);
+                    assertTrue(r.y()>=tab(true,0).bottom()+HvTokens.LAYOUT_GAP);
+                    assertTrue(r.bottom()<=Hit.SAVE.y()-HvTokens.LAYOUT_GAP);
+                    assertTrue(r.right()<=RIGHT-(count>VISIBLE*2?12:0));
+                    assertTrue(r.h()>=35);
+                    for(int j=top*2;j<i;j++){
+                        Hit other=practice(j,count,top*PITCH);
+                        assertTrue(other.bottom()<=r.y()||other.right()<=r.x());
+                    }
                 }
             }
+            assertEquals(count,seen.size());
         }
     }
     @Test void practiceChoicesStayDistinctAcrossRetries(){
         var entries=java.util.stream.IntStream.range(0,4).boxed().flatMap(b->Practice.entries(b).stream()).toList();
-        assertEquals(54,entries.size());
-        assertEquals(54,entries.stream().map(Practice::label).distinct().count());
+        assertEquals(75,entries.size());
+        assertEquals(75,entries.stream().map(Practice::label).distinct().count());
         assertEquals(Challenge.COUNT,entries.stream().map(Practice::kind).distinct().count());
         var random=new java.util.Random(73);
         for(int k:new int[]{15,27}){

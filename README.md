@@ -22,15 +22,17 @@
 - **熟悉的验证，熟悉的坑。** 在九宫格里找钻石矿，按氧化程度排列铜块，或者找出那个「会限制玩家创造力」的方块。
 - **不只点图片。** 绕开末影人的视线、落地前放水、听声音辨认来源，或记住苦力怕炸掉了哪三种方块。听声题可切换文字线索。
 - **自己决定什么时候被打断。** 分别调整十种操作的触发概率，开关四家服务商，设置冷却时间和动效。
-- **54 个练习入口，50 个图鉴题型。** 同一玩法的不同题面可以单独练习。身份信任中心按存档或服务器记录世界内正式验证，练习不计入。单人及装有 HV 的服务器可在原版 L 中查看进度。
+- **75 个练习入口，71 个图鉴题型。** 同一玩法的不同题面可以单独练习。身份信任中心按存档或服务器记录世界内正式验证，练习不计入。单人及装有 HV 的服务器可在原版 L 中查看进度。
 
 ## 兼容性
 
 | Minecraft | 加载器 | Java | 安装侧 | 必需前置 |
 | --- | --- | --- | --- | --- |
-| 26.3 | [Fabric Loader](https://fabricmc.net/use/installer/) ≥ 0.19.5 | ≥ 25 | 仅客户端 | [Fabric API](https://modrinth.com/mod/fabric-api) ≥ 0.166.2+26.3 · [AtomLib](https://github.com/NoWordz/AtomLib-Mod/releases) ≥ 0.8.3 |
+| 26.3 | [Fabric Loader](https://fabricmc.net/use/installer/) ≥ 0.19.5 | ≥ 25 | 客户端，进度同步可选装服务端 | [Fabric API](https://modrinth.com/mod/fabric-api) ≥ 0.166.2+26.3 · [AtomLib](https://github.com/NoWordz/AtomLib-Mod/releases) ≥ 0.8.3 |
 
-目前仅有开发构建，尚未发布正式版。安装 Fabric 后，将 Human Verification、Fabric API 和 AtomLib 对应 26.3 Fabric 的三个 JAR 放入同一客户端实例的 `mods` 目录，再启动游戏。
+当前为 **v1.0.0 Demo**，尚未公开发布。[触发条件、联机与兼容性审计](docs/DEMO-AUDIT.md) · [更新记录](CHANGELOG.md)
+
+安装 Fabric 后，将 Human Verification、Fabric API 和 AtomLib 对应 26.3 Fabric 的三个 JAR 放入同一客户端实例的 `mods` 目录，再启动游戏。
 
 ### 可选联动
 

@@ -9,11 +9,16 @@ import static com.niuqu.humanverification.Panel.*;
 import static com.niuqu.humanverification.VerificationScreen.*;
 
 final class PuzzlePanel {
+    static final int[] DX={0,1,0,-1},DY={-1,0,1,0};
+    static final String[] ORES={"coal","diamond","emerald","iron","gold","copper"};
+    static final String[] FOOD={"wheat","carrot","wheat_seeds","cod"};
     final Panel p;
     final Puzzle q;
     final int k;
     final Hit[] tiles;
+    private final EntityPreview[] animals;
     private final MemeCard meme;
+    private final SurvivalPanel survival;
     private final PuzzleExpansionPanel extra;
     static final Hit RESET=new Hit(18,437,96,47),PLAY=new Hit(22,104,148,50),VISUAL=new Hit(190,104,148,50);
     static final String[] ITEMS={"apple","diamond","emerald","cookie","carrot","gold_ingot","coal","stick","book"};
@@ -21,19 +26,31 @@ final class PuzzlePanel {
         p=panel;k=p.kind;q=new Puzzle(k,rng,now(),practice);
         // The repair puzzle uses vanilla blocks and does not need a bundled photo.
         meme=k>=32&&k<=37?new MemeCard(this):null;
+        survival=q.survival==null?null:new SurvivalPanel(this);
         extra=q.expansion==null?null:new PuzzleExpansionPanel(this);
         tiles=new Hit[q.gesture!=null?0:k==20?2:q.cells.size()];
-        for(int i=0;i<tiles.length;i++)tiles[i]=extra!=null?extra.tile(i):switch(k){
-            case 25 -> new Hit(21+i%3*107,232+i/3*65,104,62);
+        for(int i=0;i<tiles.length;i++)tiles[i]=q.workshop!=null?WorkshopPanel.tile(k,i):survival!=null?survival.tile(i):extra!=null?extra.tile(i):switch(k){
+            case 25 -> ChallengeLayout.grid(i,3,3,128);
             case 36 -> new Hit(24+i%3*104,292+i/3*44,104,44);
-            case 31 -> new Hit(21+i%5*64,105+i/5*64,61,61);
-            case 20 -> new Hit(22+i*170,356,146,60);
-            case 23,27 -> new Hit(55+i%2*126,170+i/2*126,124,124);
-            case 24,28 -> new Hit(21+i%3*107,132+i/3*180,104,86);
-            default -> new Hit(21+i%3*107,170+i/3*85,104,82);
+            case 31 -> ChallengeLayout.grid(i,5,5,0);
+            case 20 -> ChallengeLayout.grid(i,2,1,244);
+            case 23 -> new Hit(55+i%2*126,174+i/2*126,124,124);
+            case 27 -> ChallengeLayout.grid(i,2,2,0);
+            case 24 -> ChallengeLayout.grid(i,3,2,0);
+            case 28 -> ChallengeLayout.pair(i);
+            case 15,19,21,22,34,37 -> ChallengeLayout.grid(i,3,3,0);
+            case 35 -> ChallengeLayout.grid(i,3,3,q.theme==Puzzle.Theme.VERTICAL?0:ChallengeLayout.TALL);
+            default -> ChallengeLayout.grid(i,3,3,ChallengeLayout.TALL);
         };
+        animals=k==28?new EntityPreview[3]:null;
+        if(animals!=null)for(int i=0;i<3;i++){
+            int pair=(q.cells.get(i)+q.a)%4;
+            animals[i]=p.preview(animalBounds(i),FeedingPreview.view(pair),256);
+        }
     }
-    private boolean ready(){return switch(k){case 32->p.enderman.ready();case 37->p.pigs.ready();default->true;};}
+    private Hit animalBounds(int i){return new Hit(x(i)-49,y(i)-49,98,98);}
+    boolean animalsReady(){return animals[0].ready()&&animals[1].ready()&&animals[2].ready();}
+    private boolean ready(){return switch(k){case 28->animalsReady();case 32->p.enderman.ready();case 37->p.pigs.ready();case 50->p.sheep.ready();default->true;};}
     void submit(){if(ready()&&now()>=q.until&&q.held<0)p.result(q.correct());}
     int at(int x,int y){for(int i=0;i<tiles.length;i++)if(tiles[i].has(x,y))return i;return -1;}
     void click(int x,int y){
@@ -54,6 +71,7 @@ final class PuzzlePanel {
         }
         int i=at(x,y);if(i<0)return;
         if(extra!=null&&q.expansion.source(i)){q.held=i;return;}
+        if(k==66||k==69||k==70){q.held=i;return;}
         if(k==22)q.picks.clear();
         q.select(i,now());
         if(k==22||k==23||k==28||k==31)q.held=i;
@@ -62,6 +80,20 @@ final class PuzzlePanel {
         if(k==32){if(ready())q.gesture.move(x,y,release);else q.gesture.reset();return;}
         if(q.held<0)return;
         int i=at(x,y);
+        if(k==66||k==69||k==70){
+            if(release){
+                int from=q.held;q.held=-1;
+                if(k==66){
+                    if(i==from||WorkshopPanel.BOOTS.has(x,y))q.select(from,now());
+                    return;
+                }
+                if(i<0)return;
+                if(i!=from)q.picks.clear();
+                q.select(from,now());
+                if(i!=from)q.select(i,now());
+            }
+            return;
+        }
         if(extra!=null){
             if(release){q.expansion.drop(q.picks,q.held,i);q.held=-1;}
             return;
@@ -108,7 +140,7 @@ final class PuzzlePanel {
     }
     private void village(int i,int x,int y,boolean active){
         if(!q.open.contains(i)){
-            p.box(x-51,y-40,102,80,0xffc8e2bc);
+            Hit h=tiles[i];p.box(h.x()+2,h.y()+2,h.w()-4,h.h()-4,0xffc8e2bc);
             p.variant.image((i+q.a)%2==0?"block/poppy":"block/oak_sapling",x,y,42);
             return;
         }
@@ -164,11 +196,6 @@ final class PuzzlePanel {
         p.variant.rune('A'+(value+q.a*3)%26,x+4,y,44);
     }
     void clue(){
-        if(q.theme==Puzzle.Theme.CAVE){
-            p.variant.image("item/iron_pickaxe",48,130,40);banner("caveClue");
-        }else if(q.theme==Puzzle.Theme.COPPER){
-            p.variant.image("item/honeycomb",48,130,40);banner("copperClue");
-        }
         switch(k){
             case 16 -> {
                 p.variant.image("block/enchanting_table_side",51,130,44);
@@ -192,7 +219,7 @@ final class PuzzlePanel {
             }
             case 17 -> {
                 p.variant.head(ZOMBIE,48,130,40);
-                banner(q.correct()?"crossed":p.ui.time-q.missedAt<850?"trafficMiss":"puzzle17clue");
+                if(q.correct()||p.ui.time-q.missedAt<850)banner(q.correct()?"crossed":"trafficMiss");
                 p.box(21,158,318,4,0xffd1ddec);
                 if(!q.correct())p.box(21,158,318*(1-(p.ui.time-q.started)%2200/2200f),4,blue);
             }
@@ -205,25 +232,21 @@ final class PuzzlePanel {
                     p.prose(131,104,202,158,17,dark,true,p.t("stolen"));
                 }
             }
-            case 19 -> {p.variant.image("item/bell",48,130,39);banner(q.rang?"rang":"toBell");}
             case 20 -> {
-                label("→  "+q.cells.get(q.goal),180,127,23);
-                for(int i=0;i<102;i++){
-                    int dy=i/3;
-                    p.box(78+i,180-dy,1.5f,115,blue);
-                    p.box(281-i,180-dy,1.5f,115,0xff49399c);
-                    p.box(78+i,180-dy,1.5f,2*dy,0xff8bbcff);
-                    p.box(281-i,180-dy,1.5f,2*dy,0xff8bbcff);
+                for(int i=0;i<4;i++){
+                    int x=180+94*DX[i],y=226+81*DY[i];
+                    p.variant.image(i==q.goal?"block/slime_block":"block/obsidian",x,y,66);
                 }
-                p.text(""+q.cells.get(q.position),128,258,86,36,white,true);
-                p.text(""+q.cells.get((q.position+1)%4),232,258,86,36,white,true);
+                p.variant.image("block/piston_top",180,226,77);
+                int d=q.position;
+                p.line(180,226,180+50*DX[d],226+50*DY[d],6,white);
+                for(int sign:new int[]{-1,1})p.line(180+50*DX[d],226+50*DY[d],180+35*DX[d]+sign*13*DY[d],226+35*DY[d]+sign*13*DX[d],5,white);
             }
             case 23 -> {p.variant.head(CREEPER,48,130,40);p.prose(78,104,180,158,16,dark,true,p.t("puzzle23clue"));house(268,100,64);}
             case 26 -> {
-                int d=q.picks.isEmpty()?9:Integer.compare(q.goal,q.cells.get(q.picks.getFirst()))*9;
-                p.line(80,143+d,280,143-d,4,blue);p.line(180,143,180,164,5,dark);
-                label(q.a+" + "+q.b,104,122+d,22);
-                label(q.picks.isEmpty()?"?":""+q.cells.get(q.picks.getFirst()),256,122-d,22);
+                p.variant.image("item/raw_iron",72,133,44);label("× "+(q.a*8+q.b),122,133,19);
+                p.variant.image("block/furnace_front",182,133,49);
+                p.variant.image("item/coal",240,133,42);label(q.picks.isEmpty()?"?":"× "+q.cells.get(q.picks.getFirst()),282,133,19);
             }
             case 29 -> {
                 p.button(22,22,104,148,50,p.t("listen"),true);
@@ -240,9 +263,9 @@ final class PuzzlePanel {
             case CLASSIC,WATERLOGGED -> "task"+k;
         };
         p.banner(brand,p.t(task));
-        if(meme!=null||extra!=null){
-            if(extra!=null)extra.draw();else meme.draw();
-            p.button(21,18,437,96,47,p.t("resetPuzzle"),false);
+        if(q.workshop!=null||survival!=null||meme!=null||extra!=null){
+            if(q.workshop!=null)WorkshopPanel.draw(this);else if(survival!=null)survival.draw();else if(extra!=null)extra.draw();else meme.draw();
+            p.button(21,RESET,p.t("resetPuzzle"),false);
             return;
         }
         clue();
@@ -257,7 +280,7 @@ final class PuzzlePanel {
             switch(k){
                 case 15 -> {
                     if(q.theme==Puzzle.Theme.CAVE)caveTile(q.rocks.get(v),x,y,active);
-                    else label(""+v,x,y,30);
+                    else p.variant.image("item/"+Puzzle.MATERIALS.get(v),x,y,52);
                 }
                 case 16 -> rune(v,x,y);
                 case 25 -> {
@@ -283,8 +306,24 @@ final class PuzzlePanel {
                     if(active)p.variant.head(ZOMBIE,i==q.goal?x-13:x,y,i==q.goal?24:40);
                 }
                 case 20 -> p.arrow(x,y,i==0?-18:18,dark);
-                case 21,24,28 -> {if(k==24&&!active)label("?",x,y,32);else p.variant.image("item/"+ITEMS[(v+q.a)%9],x,y,48+hot*6);}
-                case 22 -> {if(q.path.contains(i)){dot(x,y,23,white);label(""+(1+q.path.indexOf(i)),x,y,24);}}
+                case 21 -> {
+                    p.variant.image("item/"+ITEMS[(v+q.a)%9],x,y-5,48);
+                    label(""+q.stack(i),x+28,y+29,17);
+                }
+                case 28 -> {
+                    int pair=(v+q.a)%4;
+                    if(i<3)animals[i].draw(p,animalBounds(i));
+                    else p.variant.image("item/"+FOOD[pair],x,y,48);
+                }
+                case 24 -> {
+                    if(!active)label("?",x,y,32);
+                    else {
+                        int pair=(v+q.a)%ORES.length;
+                        String ore=ORES[pair];
+                        p.variant.image(q.cells.indexOf(v)==i?"block/"+ore+"_ore":"item/"+(pair>=3?"raw_":"")+ore,x,y,48+hot*6);
+                    }
+                }
+                case 22 -> {if(!q.open.contains(i)||i==0||i==8||active)p.variant.image(i==0?"block/redstone_block":i==8?"block/redstone_lamp":active?"item/redstone":"block/bedrock",x,y,58);}
                 case 23 -> piece(v,x,y,sel*6+hot*2);
                 case 27 -> {
                     if(q.theme==Puzzle.Theme.COPPER)p.variant.image("block/"+COPPER[v],x,y,92);
@@ -301,7 +340,11 @@ final class PuzzlePanel {
         }
         if(k==22)for(int j=1;j<q.picks.size();j++)join(q.picks.get(j-1),q.picks.get(j));
         if(k==28)for(int i=0;i<3;i++)if(q.matched.contains(i))join(i,q.cells.lastIndexOf(q.cells.get(i)));
-        p.button(21,18,437,96,47,p.t("resetPuzzle"),false);
+        if(k==19&&q.rang)p.caption(p.t("rang"),114,437,124,47,13,dark,true);
+        p.button(21,RESET,p.t("resetPuzzle"),false);
     }
-    void join(int i,int j){p.line(x(i),y(i)+23,x(j),y(j)+(k==28?-23:23),3,blue);}
+    void join(int i,int j){
+        if(k==28)p.line(x(i),tiles[i].bottom(),x(j),tiles[j].y(),3,blue);
+        else p.line(x(i),y(i),x(j),y(j),4,0xffc62a19);
+    }
 }

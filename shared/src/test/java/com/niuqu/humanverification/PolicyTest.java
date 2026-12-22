@@ -83,18 +83,34 @@ class PolicyTest {
     }
     @Test void disabledAndZero(){
         p.enabled[0]=0;
+        p.chance[1]=100;
         assertEquals(3,p.request(0,100,rng));
         for(int i=1;i<100;i++)assertEquals(3,p.request(1,i*100,rng));
         p.chance[1]=0;
         assertEquals(-1,p.request(1,10000,rng));
+    }
+    @Test void defaultRatesGateEachActionBeforeProviderSelection(){
+        int[] expected={100,85,65,100,5,5,10,5,10,30};
+        for(int a=0;a<expected.length;a++){
+            for(int i=0;i<100;i++){
+                int slot=i;
+                var random=new Random(263){@Override public double nextDouble(double bound){return slot*bound/100;}};
+                assertEquals(i<expected[a],p.request(a,10000L*(i+1),random)>=0,"action "+a+" slot "+i);
+            }
+        }
     }
     @Test void eachMenuUsesTheSameFixedDistribution(){
         for(int a=0;a<4;a++){
             int[] counts=new int[15];
             for(int i=0;i<100;i++){
                 int slot=i;
-                var random=new Random(){@Override public int nextInt(int n){return slot%n;}};
-                counts[new Challenge.Draws().draw(p.request(a,100,random),a,random)]++;
+                var random=new Random(){
+                    @Override public double nextDouble(double bound){return 0;}
+                    @Override public int nextInt(int n){return slot%n;}
+                };
+                int brand=p.request(a,100,random);
+                assertTrue(brand>=0);
+                counts[new Challenge.Draws().draw(brand,a,random)]++;
             }
             assertEquals(85,counts[0]);assertEquals(12,counts[6]);assertEquals(3,counts[14]);
         }

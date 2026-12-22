@@ -6,14 +6,14 @@ import java.util.random.RandomGenerator;
 /** Variants are not new indices into the seven legacy configuration arrays. */
 final class Challenge {
     static final int LIGHTS=7, WORDS=8, NUMBERS=9, COOKIE=10, COPPER=11, CAT=12, TROLL=13, MAIL=14;
-    static final int COUNT=50;
+    static final int COUNT=71;
     // Physical interaction determines the provider, independently of the underlying round timer.
     static int provider(int k){
         if(k<0||k>=COUNT)throw new IllegalArgumentException("Unknown challenge "+k);
         return switch(k){
-            case 0,1,2,3,7,13,15,25,29,34,36,43,44,45,46 -> 0;
-            case 4,16,18,20,21,24,26,35,37,38,39,40,41 -> 1;
-            case 6,14,49 -> 3;
+            case 0,1,2,3,7,13,15,25,29,34,36,43,44,45,46,50,51,59,62,64 -> 0;
+            case 4,16,18,20,21,24,26,35,37,38,39,40,41,52,55,56,61,63,67 -> 1;
+            case 6,14,49,53,58 -> 3;
             default -> 2;
         };
     }
@@ -59,12 +59,18 @@ final class Challenge {
     boolean counter;
     Challenge(int kind, RandomGenerator rng) {
         this.kind=kind;
-        if(kind==NUMBERS||kind==WORDS){
+        if(kind==WORDS){
             var bag=new ArrayList<String>();
-            for(int i=0;i<(kind==WORDS?6:10);i++)bag.add((kind==WORDS?"word":"")+i);
+            for(int i=0;i<6;i++)bag.add("word"+i);
             Collections.shuffle(bag,rng);
             for(int i=0;i<6;i++)labels[i]=bag.get(i);
-            if(kind==NUMBERS){labels[2]=labels[0]+labels[1];labels[3]=labels[1]+labels[0];}
+        }else if(kind==NUMBERS){
+            var small=new ArrayList<>(List.of("ender_pearl","snowball","egg","bucket"));
+            var normal=new ArrayList<>(List.of("diamond","emerald","apple","iron_ingot","stick","carrot"));
+            Collections.shuffle(small,rng);Collections.shuffle(normal,rng);
+            boolean ascending=rng.nextBoolean();
+            labels[ascending?0:1]=small.getFirst();labels[ascending?1:0]=normal.getFirst();
+            labels[2]="water_bucket";labels[3]="iron_pickaxe";labels[4]="bow";labels[5]="shears";
         }
         int size=switch(kind){case WORDS,NUMBERS -> 6; case COPPER -> 3; default -> 0;};
         for(int i=0;i<size;i++)tiles.add(i);

@@ -20,7 +20,7 @@ public final class VerificationScreen extends Screen {
  final long opened=now();boolean missed,ended;
  void answer(boolean ok){if(action>=4&&!ok)missed=true;}
  void end(int reason){if(action<4||ended)return;ended=true;
-    TrustPanel.record(panel.kind,reason,missed,now()-opened,panel.mail.appealed(),action,panel.variant.directCounter());}
+    TrustPanel.record(panel.kind,reason,missed,now()-opened,panel.mail.appealed(),action,panel.variant.directCounter(),night);}
  static final Random rng=new Random();
  static int bypass=-1;
  static BlockPos lastBlock;
@@ -109,10 +109,14 @@ public final class VerificationScreen extends Screen {
  void restore(){restoring=true;minecraft.gui.setScreen(parent);}
  final Screen parent; final int action; final Runnable resume;
  final Object world,owner;int damage;
+ final long night;
  final Panel panel=new Panel(this);
  VerificationScreen(Screen from,int a,int kind,Runnable run){
     super(Component.translatable("screen.humanverification.title"));parent=from;action=a;resume=run;
     world=minecraft.level;owner=minecraft.player;damage=owner==null?0:minecraft.player.hurtTime;
+    var level=minecraft.level;
+    night=a==9&&level!=null&&level.dimension()==net.minecraft.world.level.Level.OVERWORLD
+        ?TrustBook.bedNight(level.getOverworldClockTime(),level.isDarkOutside()):-1;
     panel.start(kind);panel.shell.open(now());
  }
  static VerificationScreen archive(Screen parent){
@@ -143,12 +147,14 @@ public final class VerificationScreen extends Screen {
         bypass=action;try{resume.run();}finally{bypass=-1;}
     }
  }
- @Override public void onClose(){
+ @Override public void onClose(){requestClose(false);}
+ void requestClose(boolean exitDetail){
     if(panel.welcome!=null&&!panel.welcome.ready())return;
+    if(panel.welcome!=null)panel.welcome.dismiss();
     if(ended||passed||action>=0&&panel.phase==3)return;
     if(closing){closing=false;panel.shell.open(now());return;}
     if(panel.editingNumber())panel.finishNumber(true);
-    if(panel.back())return;
+    if(!exitDetail&&panel.back())return;
     closing=true;panel.shell.close(now());
  }
  @Override public void removed(){
@@ -165,7 +171,7 @@ public final class VerificationScreen extends Screen {
  @Override public boolean mouseClicked(MouseButtonEvent e,boolean twice){if(!closing&&e.button()==InputConstants.MOUSE_BUTTON_LEFT)panel.click(e.x(),e.y());return true;}
  @Override public boolean mouseDragged(MouseButtonEvent e,double dx,double dy){if(!closing&&e.button()==InputConstants.MOUSE_BUTTON_LEFT)panel.drag(e.x(),e.y(),false);return true;}
  @Override public boolean mouseReleased(MouseButtonEvent e){if(!closing&&e.button()==InputConstants.MOUSE_BUTTON_LEFT)panel.drag(e.x(),e.y(),true);return true;}
- @Override public boolean mouseScrolled(double x,double y,double dx,double dy){if(!closing)panel.turn(dy>0?-1:1);return true;}
+ @Override public boolean mouseScrolled(double x,double y,double dx,double dy){if(!closing&&dy!=0)panel.turn(dy>0?-1:1);return true;}
  @Override public boolean charTyped(CharacterEvent e){
     if(!panel.editingNumber())return super.charTyped(e);
     panel.typeDigit(e.codepoint());return true;
@@ -174,7 +180,7 @@ public final class VerificationScreen extends Screen {
     if(closing&&e.key()!=InputConstants.KEY_ESCAPE)return true;
     if(panel.welcome!=null){
         if(!panel.welcome.ready())return true;
-        if(HumanVerificationClient.archive.matches(e))minecraft.gui.setScreen(archive(parent));
+        if(HumanVerificationClient.archive.matches(e)){panel.welcome.dismiss();minecraft.gui.setScreen(archive(parent));}
         else if(e.shortcutKey()==InputConstants.KEYCODE_RETURN)onClose();
         else return super.keyPressed(e);
         return true;

@@ -22,15 +22,17 @@ Human Verification is a playful client-side Minecraft mod. Creating a world, joi
 - **Familiar puzzles with a Minecraft twist.** Pick diamond ore out of a grid, sort copper by oxidation or find the block that “limits player creativity.”
 - **More than image grids.** Avoid eye contact, time a water bucket clutch, identify a sound or remember which three blocks a creeper blew up. Sound challenges also offer text clues.
 - **Choose when to be interrupted.** Set the chance for ten actions independently and choose which providers to enable. Adjust difficulty, cooldowns and motion.
-- **54 practice choices across 50 challenge types.** Try individual variants directly. The Trust Center tracks in-world checks per save or server. Vanilla advancements are available in singleplayer and on servers running HV. Practice doesn’t affect your record.
+- **75 practice choices across 71 challenge types.** Try individual variants directly. The Trust Center tracks in-world checks per save or server. Vanilla advancements are available in singleplayer and on servers running HV. Practice doesn’t affect your record.
 
 ## Compatibility
 
 | Minecraft | Loader | Java | Install on | Required mods |
 | --- | --- | --- | --- | --- |
-| 26.3 | [Fabric Loader](https://fabricmc.net/use/installer/) ≥ 0.19.5 | ≥ 25 | Client only | [Fabric API](https://modrinth.com/mod/fabric-api) ≥ 0.166.2+26.3 · [AtomLib](https://github.com/NoWordz/AtomLib-Mod/releases) ≥ 0.8.3 |
+| 26.3 | [Fabric Loader](https://fabricmc.net/use/installer/) ≥ 0.19.5 | ≥ 25 | Client; server optional for advancements | [Fabric API](https://modrinth.com/mod/fabric-api) ≥ 0.166.2+26.3 · [AtomLib](https://github.com/NoWordz/AtomLib-Mod/releases) ≥ 0.8.3 |
 
-Only development builds are available so far. Install Fabric, then place the 26.3 Fabric JARs for Human Verification, Fabric API and AtomLib in the same client instance’s `mods` folder and launch Minecraft.
+**v1.0.0 Demo** has not been published as a release. [Changelog](CHANGELOG.md)
+
+Install Fabric, then place the 26.3 Fabric JARs for Human Verification, Fabric API and AtomLib in the same client instance’s `mods` folder and launch Minecraft.
 
 ### Optional integrations
 

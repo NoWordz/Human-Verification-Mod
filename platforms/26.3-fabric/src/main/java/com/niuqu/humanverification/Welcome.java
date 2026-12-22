@@ -9,6 +9,7 @@ import java.util.UUID;
 import net.minecraft.client.Minecraft;
 
 import net.minecraft.world.level.storage.LevelResource;
+import com.niuqu.humanverification.TrustBook.Event;
 
 final class Welcome {
     static final Hit OK=new Hit(32,410,296,54);
@@ -17,16 +18,32 @@ final class Welcome {
     void tick(Minecraft mc){
         TrustPanel.bind(mc);var connection=mc.getConnection();
         if(connection==null){checked=null;return;}
-        if(checked==connection || mc.level==null || mc.player==null || !mc.player.isAlive()
+        if(mc.level==null || mc.player==null || !mc.player.isAlive()
             || mc.player.hurtTime>0 || mc.gui.screen()!=null || mc.gui.overlay()!=null)return;
+        if(checked==connection){
+            // Opening a screen invalidates a pending block retry. Let the player use it first.
+            if(VerificationScreen.waitingFor(4)||VerificationScreen.waitingFor(5))return;
+            var book=TrustPanel.currentBook();
+            if(book!=null&&book.pendingEvents()!=0){
+                var screen=new VerificationScreen(null,-1,-1,null);
+                screen.panel.welcome=new Notice(book,connection);
+                mc.gui.setScreen(screen);
+            }
+            return;
+        }
         var local=mc.getSingleplayerServer();
         var server=mc.getCurrentServer();
         if(local==null && server==null)return;
-        String destination=local!=null?"world:"+local.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize()
-                :"server:"+server.ip.toLowerCase(Locale.ROOT);
-        String identity=mc.getUser().getProfileId()+":"+destination;
-        Path file=LocalData.path.resolveSibling("humanverification-visits")
-            .resolve(UUID.nameUUIDFromBytes(identity.getBytes(StandardCharsets.UTF_8)).toString());
+        UUID player=mc.getUser().getProfileId();
+        Path file;
+        if(local!=null){
+            // Keep the marker with the save, so reusing its directory name starts fresh.
+            file=local.getWorldPath(LevelResource.ROOT).resolve("humanverification").resolve(player+".welcome");
+        }else{
+            String identity=player+":server:"+server.ip.toLowerCase(Locale.ROOT);
+            file=LocalData.path.resolveSibling("humanverification-visits")
+                .resolve(UUID.nameUUIDFromBytes(identity.getBytes(StandardCharsets.UTF_8)).toString());
+        }
         if(Files.exists(file)){checked=connection;return;}
         var screen=new VerificationScreen(null,-1,-1,null);
         screen.panel.welcome=new Notice(file,connection);
@@ -36,12 +53,28 @@ final class Welcome {
     final class Notice {
         private static final long WAIT_MS=5000;
         private final Path file;
-        private final Eye eye=new Eye();
+        private final Eye eye;
+        private final MilestoneEye milestoneEye;
         private long deadline;
         private final Object connection;
         private boolean completed;
-        Notice(Path file,Object connection){this.file=file;this.connection=connection;}
+        private final TrustBook owner;
+        final int events;
+        Notice(Path file,Object connection){
+            this.file=file;this.connection=connection;owner=null;events=0;
+            eye=new Eye();milestoneEye=null;
+        }
+        Notice(TrustBook book,Object connection){
+            file=null;this.connection=connection;owner=book;events=book.pendingEvents();
+            eye=null;milestoneEye=new MilestoneEye();
+        }
         void visible(){
+            if(events!=0){
+                if(!completed&&Minecraft.getInstance().getConnection()==connection){
+                    TrustPanel.shown(owner,events);completed=true;
+                }
+                return;
+            }
             if(deadline==0)deadline=VerificationScreen.now()+WAIT_MS;
             if(!completed && remaining()==0){
                 remember(file);
@@ -49,10 +82,11 @@ final class Welcome {
                 eye.guide();completed=true;
             }
         }
-        long remaining(){return deadline==0?WAIT_MS:Math.max(0,deadline-VerificationScreen.now());}
-        boolean ready(){return completed;}
+        long remaining(){return events!=0?0:deadline==0?WAIT_MS:Math.max(0,deadline-VerificationScreen.now());}
+        boolean ready(){return events!=0||completed;}
+        void dismiss(){if(events!=0)visible();}
         void draw(Panel p){
-            drawNotice(p,eye);
+            if(events==0)drawNotice(p,eye);else drawMilestone(p);
             long left=remaining();
             if(left==0){p.button(23,OK,p.t("welcome.ok"),true);return;}
             float t=1-left/(float)WAIT_MS;
@@ -60,6 +94,25 @@ final class Welcome {
             p.surface(OK.x(),OK.y(),OK.w(),OK.h(),0xffdce6f4);
             p.box(OK.x(),OK.bottom()-5,OK.w()*eased,5,Panel.blue);
             p.caption(p.t("welcome.ok")+"  ("+Math.ceilDiv(left,1000)+"s)",OK.x(),OK.y(),OK.w(),OK.h()-4,17,0xff465976,true);
+        }
+        private void drawMilestone(Panel p){
+            int count=Integer.bitCount(events);
+            milestoneEye.draw(p,180,count==1?126:96,1,events);
+            int top=count==1?206:166;
+            int height=count==1?110:Math.min(84,(384-top)/count);
+            for(Event e:Event.values())if((events&e.bit())!=0){
+                String key="milestone."+e.name().toLowerCase(Locale.ROOT);
+                p.caption(p.t(key),16,top,328,count==1?48:height, count==1?24:19,Panel.dark,true);
+                if(count==1)p.prose(28,top+50,304,top+110,17,Panel.grey,true,p.t(key+".body"));
+                top+=height;
+            }
+            if((events&Event.FIRST.bit())!=0&&count<3){
+                var key=HumanVerificationClient.archive;
+                p.surface(32,337,296,48,0xffeff5ff);
+                String tip=key.isUnbound()?p.t("welcome.unbound"):net.minecraft.client.resources.language.I18n.get(
+                    "screen.humanverification.welcome.archive",key.getTranslatedKeyMessage().getString());
+                p.caption(tip,36,337,288,48,16,Panel.blue,true);
+            }
         }
     }
 

@@ -5,7 +5,7 @@ import java.util.random.RandomGenerator;
 import org.junit.jupiter.api.Test;
 
 class ChallengeTest {
-    @Test void caveAndNumberSetsRequireEveryTargetAndNothingElse(){
+    @Test void caveAndFuelSetsRequireEveryTargetAndNothingElse(){
         var r=new java.util.Random(72);
         var counts=new java.util.HashSet<Integer>();
         boolean numbers=false;
@@ -15,7 +15,7 @@ class ChallengeTest {
             for(int i=0;i<9;i++){
                 int v=q.cells.get(i);
                 boolean ore=q.theme==Puzzle.Theme.CAVE;
-                boolean match=ore?q.rocks.get(v).base().endsWith("diamond_ore"):v%2==0;
+                boolean match=ore?q.rocks.get(v).base().endsWith("diamond_ore"):java.util.Set.of("coal","charcoal","stick","blaze_rod").contains(Puzzle.MATERIALS.get(v));
                 if(match)q.select(i,0);else wrong=i;
             }
             if(q.theme==Puzzle.Theme.CAVE)counts.add(q.picks.size());
@@ -66,7 +66,7 @@ class ChallengeTest {
                 int k=draws.draw(brand,4+i%6,rng);
                 assertEquals(brand,TrustBook.brand(k));seen.add(k);
             }
-            for(int k=0;k<50;k++)assertEquals(brand==TrustBook.brand(k),seen.contains(k));
+            for(int k=0;k<Challenge.COUNT;k++)assertEquals(brand==TrustBook.brand(k),seen.contains(k));
         }
     }
     @Test void entryAndGameplayHaveSeparatePools(){

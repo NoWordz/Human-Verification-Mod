@@ -21,10 +21,12 @@ final class ConsoleLayout {
         for(int i=0;i<(practice?4:10);i++)if(tab(practice,i).has(x,y))return i;
         return -1;
     }
-    static Hit practice(int slot,int count){
-        int pitch=Math.min(37,(BOTTOM-PRACTICE_TOP+LAYOUT_CONTROL_GAP)/((count+1)/2));
-        int column=(WIDTH+LAYOUT_CONTROL_GAP)/2;
-        return new Hit(LEFT+column*(slot%2),PRACTICE_TOP+pitch*(slot/2),column-LAYOUT_CONTROL_GAP,pitch-LAYOUT_CONTROL_GAP);
+    static final int VISIBLE=8;
+    static final int PITCH=(BOTTOM-PRACTICE_TOP+LAYOUT_CONTROL_GAP)/VISIBLE;
+    static final int LIST_HEIGHT=VISIBLE*PITCH-LAYOUT_CONTROL_GAP;
+    static Hit practice(int slot,int count,int offset){
+        int column=(WIDTH+LAYOUT_CONTROL_GAP-(count>2*VISIBLE?16:0))/2;
+        return new Hit(LEFT+column*(slot%2),PRACTICE_TOP+PITCH*(slot/2)-offset,column-LAYOUT_CONTROL_GAP,PITCH-LAYOUT_CONTROL_GAP);
     }
     static Hit row(boolean weights,int index){
         int y=weights?WEIGHTS_TOP+(index-1)*ROW:TOP+index*ROW;

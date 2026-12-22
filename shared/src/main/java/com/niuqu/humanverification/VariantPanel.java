@@ -19,7 +19,7 @@ final class VariantPanel {
     private boolean grabbed, moved, armed;
     private int downX,downY;
     private long changed;
-    private String label(int id){return q.kind==WORDS?p.t(q.labels[id]):q.labels[id];}
+    private String label(int id){return q.kind==WORDS?p.t(q.labels[id]):switch(q.labels[id]){case "ender_pearl","snowball","egg","bucket"->"16";case "diamond","emerald","apple","iron_ingot","stick","carrot"->"64";default->"1";};}
     private static final String[] BLOCK={"copper_block","weathered_copper","oxidized_copper"};
     VariantPanel(Panel panel){p=panel;ui=p.ui;}
     void reset(){
@@ -38,6 +38,9 @@ final class VariantPanel {
         boolean hot(PanelMotion ui){return ui.inside(x,y,w,h);}
     }
     private static final Area SOURCE=new Area(136,326,88,92);
+    static final Hit RESET=new Hit(18,437,88,47);
+    private static final Hit SEQUENCE_RESET=new Hit(18,437,64,47),UNDO=new Hit(88,437,64,47);
+    private Hit resetButton(){return q.sequence()?SEQUENCE_RESET:RESET;}
     private static final Area HUMAN=new Area(20,203,32,32), BOT=new Area(20,254,20,20);
     private Area tile(int i){
         if(q.sequence())return new Area(21+108*(i%3),116+148*(i/3),102,138);
@@ -61,9 +64,9 @@ final class VariantPanel {
             return;
         }
         if(Hit.SEND.has(x,y)){submit();return;}
-        if(uiHit(x,y,18,437,88,47)){q.clear();armed=grabbed=false;return;}
+        if(resetButton().has(x,y)){q.clear();armed=grabbed=false;return;}
         if(q.sequence()){
-            if(uiHit(x,y,112,437,82,47))q.undo();
+            if(UNDO.has(x,y))q.undo();
             int id=at(x,y);
             if(id>=0)q.select(id);
         }else if(SOURCE.hit(x,y)&&(q.kind==COPPER||q.placed<0)){
@@ -90,7 +93,7 @@ final class VariantPanel {
     }
     void draw(){
         if(q.sequence())sequence();else dragBoard();
-        p.button(21,18,437,88,47,p.t("resetPuzzle"),false);
+        p.button(21,resetButton(),p.t("resetPuzzle"),false);
     }
     private void sequence(){
         String prompt=label(0)+" → "+label(1)+(q.kind==WORDS?" → "+label(2):"");
@@ -105,12 +108,13 @@ final class VariantPanel {
             float inset=3+7*pick;
             p.box(a.x+inset,a.y+inset,a.w-2*inset,a.h-2*inset,white);
             p.box(a.x+inset,a.y+inset,a.w-2*inset,a.h-2*inset,(int)(hot*30+pick*35)<<24|0x2878df);
-            p.text(label(id),a.x+51,a.y+69,78,36-4*pick,dark,true);
+            if(q.kind==NUMBERS)image("item/"+q.labels[id],a.x+51,a.y+69,54-4*pick);
+            else p.text(label(id),a.x+51,a.y+69,78,36-4*pick,dark,true);
             if(index>=0)badge(a.x+17,a.y+18,pick,""+(index+1));
             p.page.end();
         }
-        p.button(22,112,437,82,47,p.t("undoPick"),false);
-        p.text(q.order.size()+"/"+q.length(),216,460,38,16,grey,true);
+        p.button(22,UNDO,p.t("undoPick"),false);
+        p.footerCount(UNDO,q.order.size(),q.length());
     }
     private Image texture(String path){
         return art.computeIfAbsent(path,key->{
@@ -162,7 +166,7 @@ final class VariantPanel {
     }
     private void dragBoard(){
         p.banner(5,p.t("task"+q.kind));
-        p.box(24,95,312,218,0xfff2f6fb);
+        p.box(18,ChallengeLayout.TOP,324,313-ChallengeLayout.TOP,0xfff2f6fb);
         float progress=ui.enabled?PanelMotion.ease(ui.time-changed,280):1;
         for(int i=0;i<targets();i++){
             Area a=tile(i);
@@ -191,7 +195,7 @@ final class VariantPanel {
         }
         String key=q.placed<0?"move"+q.kind:q.kind==COPPER?"wax"+q.placed:"placed"+q.kind;
         p.region(33,287,294,313,16,grey,true,true,HvTokens.TYPE_COMPACT_LINE,p.t(key));
-        p.box(24,326,312,92,0xffe9eff6);
+        p.box(18,326,324,92,0xffe9eff6);
         if(q.placed<0||q.kind==COPPER){
             float hot=ui.interaction(4,SOURCE.hot(ui)||armed||grabbed);
             float x=grabbed?Math.clamp(ui.x,38,322):180,y=grabbed?Math.clamp(ui.y,110,406):372;

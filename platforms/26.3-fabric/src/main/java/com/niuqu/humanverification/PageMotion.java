@@ -19,10 +19,31 @@ final class PageMotion {
         return 1-tail*tail*tail;
     }
     private Picture current,previous;
+    private Picture lastRound;
+    private static final Rect BOARD=Rect.makeXYWH(12,100,336,330);
+    boolean sliding(){return lastRound!=null;}
+    void nextRound(){
+        endRound();
+        if(route!=null&&route.kind()==p.kind){lastRound=current;current=null;}
+    }
+    void endRound(){if(lastRound!=null){lastRound.close();lastRound=null;}}
+    private void drawRound(){
+        if(lastRound==null){p.c.drawPicture(current);return;}
+        float t=Math.clamp((p.ui.time-p.slideAt)/(float)MOTION_DURATION,0,1);
+        if(t>=1){endRound();p.c.drawPicture(current);return;}
+        float dx=336*HvShell.Frame.travel(t);
+        p.c.save();
+        p.c.clipRect(BOARD,io.github.humbleui.skija.ClipMode.DIFFERENCE,false);
+        p.c.drawPicture(current);p.c.restore();
+        p.c.save();p.c.clipRect(BOARD);
+        p.c.save();p.c.translate(-dx,0);p.c.clipRect(BOARD);p.c.drawPicture(lastRound);p.c.restore();
+        p.c.translate(336-dx,0);p.c.clipRect(BOARD);p.c.drawPicture(current);p.c.restore();
+    }
     private int oldWidth,width;
     private float oldScale,scale;
     private float transition;
     void close(){
+        endRound();
         if(current!=null){current.close();current=null;}
         if(previous!=null){previous.close();previous=null;}
     }
@@ -51,14 +72,19 @@ final class PageMotion {
                 try{p.paint();}finally{p.c=canvas;}
                 if(current!=null)current.close();
                 current=recorder.finishRecordingAsPicture();
-                canvas.drawPicture(current);
+                drawRound();
             }
         }finally{if(frame.alpha()<1)canvas.restore();}
     }
     HvShell.Frame frame;
     boolean inside;
     private boolean layer;
-    private record Shift(Hit area,float dy,float zoom){
+    private Hit viewport;
+    void viewport(int x,int y,int w,int h){
+        viewport=new Hit(x,y,w,h);p.c.save();p.c.clipRect(Rect.makeXYWH(x,y,w,h));
+    }
+    void endViewport(){p.c.restore();viewport=null;}
+    private record Shift(Hit area,float dy,float zoom,Hit clip,boolean visible){
         int inverse(int value,float center,float offset){return (int)Math.floor(center+(value+.5f-center-offset)/zoom);}
         int x(int x){return inverse(x,area.x()+area.w()/2f,0);}
         int y(int y){return inverse(y,area.y()+area.h()/2f,dy);}
@@ -70,8 +96,9 @@ final class PageMotion {
         boolean vacated=false;
         for(int i=shifts.size()-1;i>=0;i--){
             var shift=shifts.get(i);
+            if(shift.clip!=null&&!shift.clip.has(x,y))continue;
             int sx=shift.x(x),sy=shift.y(y);
-            if(shift.area.has(sx,sy))return vertical?sy:sx;
+            if(shift.area.has(sx,sy))return !shift.visible?-1:vertical?sy:sx;
             vacated|=shift.area.has(x,y);
         }
         return vacated?-1:vertical?y:x;
@@ -122,7 +149,13 @@ final class PageMotion {
         float dy=MOTION_LIFT*(1-u)+MOTION_OPTION_RISE*(1-reveal);
         if(p.kind<0&&(group==HvShell.Group.CONTENT||option))dy=ConsoleLayout.listOffset(dy);
         float scale=.97f+.03f*reveal;
-        Shift shift=new Shift(new Hit(x,y,w,h),dy,scale);
+        // A clipped row may already be moving under the edge. Keep its hit box in
+        // the same viewport coordinates; the scroll itself provides the movement.
+        if(viewport!=null){
+            dy=Math.min(dy,HvTokens.LAYOUT_CONTROL_GAP);
+            if(y<viewport.y()||y+h>viewport.bottom()){dy=0;scale=1;}
+        }
+        Shift shift=new Shift(new Hit(x,y,w,h),dy,scale,viewport,viewport==null||Math.round(255*opacity)>0);
         shifts.add(shift);
         p.ui.x=shift.x(pointerX);p.ui.y=shift.y(pointerY);
         p.c.translate(x+w/2f,y+h/2f+dy);

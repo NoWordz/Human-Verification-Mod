@@ -16,7 +16,7 @@ final class PigPreview implements AutoCloseable {
         new ModelAndTexture<>(PigVariant.ModelType.NORMAL,Identifier.withDefaultNamespace("entity/pig/pig_temperate")),
         new ClientAsset.ResourceTexture(Identifier.withDefaultNamespace("entity/pig/pig_temperate_baby")),
         SpawnPrioritySelectors.EMPTY);
-    private static PigRenderState state(){
+    static PigRenderState state(){
         var pig=new PigRenderState();
         pig.entityType=EntityTypes.PIG; pig.variant=TEMPERATE;
         pig.lightCoords=0xf000f0; pig.boundingBoxHeight=.9f; pig.boundingBoxWidth=.9f;
