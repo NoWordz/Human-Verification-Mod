@@ -16,13 +16,18 @@
 
 ## What it is
 
-Human Verification is a Minecraft mod made for fun. You might be asked to prove you’re human when you join a server, open a chest or try to go to bed. Only you see the challenges, and the server doesn’t need the mod.
+Human Verification brings the CAPTCHA challenges you see online into Minecraft, just for fun. Loading a world, mining a block, interacting with a villager or going to bed can all prompt you to prove you’re human.
+
+You can also play it as a collection of minigames. Pick a challenge from the practice menu whenever you like, without waiting for one to pop up.
+
+**Client-side:** Only you see the challenges. The server and other players don’t need to install the mod.
 
 ## Features
 
-- **Solve 71 types of challenges.** Spot a pink sheep in sunglasses, match animals to their food or build a cobblestone generator. All puzzles take place inside the verification screen.
-- **Choose when checks appear.** Set separate chances for ten actions, pick from four providers and adjust cooldowns, follow-up checks and the mix of Minecraft images and photographs.
-- **Build your collection.** Pass a challenge in a world to unlock its notes. Replay it from the gallery or try one of 75 practice entries without changing your stats. Track 27 achievements per world or server.
+- **Try 71 types of challenges.** Select every image with a streetlight, slide a puzzle piece into place or rotate a controller until it’s upright. Alongside familiar CAPTCHAs, you’ll find original Minecraft puzzles like matching animals to their food and wiring a redstone lamp.
+- **Choose when to verify.** Want a check when you join a server but none while you’re mining? Set a separate chance for each of ten actions, or set it to 0% to turn it off.
+- **Customize the challenges.** Choose from four providers, adjust how often a second check appears and set the mix of real photos and Minecraft screenshots for puzzles that support both.
+- **Fill your gallery.** Challenges you encounter in a world appear in your gallery. Pass one to unlock its notes, or replay it for fun. Each world or server tracks your collection and 27 achievements separately.
 
 ## Compatibility
 
@@ -39,9 +44,11 @@ Install Fabric and put the matching Human Verification, Fabric API and AtomLib J
 
 ## Getting started
 
-1. Join a world or server. On your first visit, the welcome screen unlocks after five seconds.
-2. Run `/hv` and choose **Practice → 勾验Jeetest → Feeding Time** to try a challenge.
-3. Adjust the chances under **Triggers** and providers under **Verification**, then save. Press **H** in game to open the Trust Center.
+Run `/hv` in game to open the control panel.
+
+- **Play a minigame:** Open **Practice**, choose a provider and pick a challenge. The 75 entries include different versions of some puzzles. Practice doesn’t affect your stats.
+- **Change the settings:** Set the chances under **Triggers** and choose providers under **Verification**, then save your changes.
+- **Revisit a challenge:** Press **H** to open the Trust Center. Select a gallery entry to read its notes or play it again.
 
 ## Development
 
