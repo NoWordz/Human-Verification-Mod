@@ -5,5 +5,19 @@
     "loader_min":"0.19.5", "fabric_api_min":"0.166.2",
     "gradle":"9.9.4", "mappings":"official", "buildable":true,
     "layers":["fabric"]
+  },
+  "26.2-fabric": {
+    "project":"platforms/26.2-fabric", "minecraft":"26.2", "loader":"Fabric",
+    "loader_version":"0.20.1", "fabric_api":"0.161.0+26.2", "java":25,
+    "loader_min":"0.19.5", "fabric_api_min":"0.161.0",
+    "gradle":"9.9.4", "mappings":"official", "buildable":true,
+    "layers":["fabric"]
+  },
+  "26.1.2-fabric": {
+    "project":"platforms/26.1.2-fabric", "minecraft":"26.1.2", "loader":"Fabric",
+    "loader_version":"0.20.1", "fabric_api":"0.155.3+26.1.2", "java":25,
+    "loader_min":"0.19.5", "fabric_api_min":"0.155.3",
+    "gradle":"9.9.4", "mappings":"official", "buildable":true,
+    "layers":["fabric"]
   }
 }

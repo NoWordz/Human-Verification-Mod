@@ -5,6 +5,9 @@ on:
       tag:
         type: string
         required: true
+      minecraft:
+        type: string
+        required: true
       publish:
         type: boolean
         default: false
@@ -17,6 +20,11 @@ on:
         description: Stable GitHub release tag (vX.Y.Z)
         type: string
         required: true
+      minecraft:
+        description: Minecraft version to submit
+        type: choice
+        required: true
+        options: ['26.3', '26.2', '26.1.2']
       publish:
         description: Submit to CurseForge (unchecked = preview)
         type: boolean
@@ -27,7 +35,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: curseforge-1896412-${{ inputs.tag }}
+  group: curseforge-1896412-${{ inputs.tag }}-${{ inputs.minecraft }}
   cancel-in-progress: false
 
 jobs:
@@ -35,20 +43,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
+      MC: ${{ inputs.minecraft }}
       TAG: ${{ inputs.tag }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Select receipt namespace
+        shell: bash
+        run: |
+          [[ $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          case "$MC" in
+            26.3) echo "RECEIPT=curseforge-$TAG" >> "$GITHUB_ENV" ;;
+            26.2|26.1.2) echo "RECEIPT=curseforge-$TAG-$MC" >> "$GITHUB_ENV" ;;
+            *) exit 1 ;;
+          esac
       - name: Find previous submission for this release
         if: inputs.publish
         id: previous
         shell: bash
         run: |
-          [[ $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           for phase in pending result; do
-            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=curseforge-$TAG-$phase" \
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$RECEIPT-$phase" \
               --jq '.artifacts[] | select(.expired == false) | [.id, .workflow_run.id] | @tsv'
           done > candidates.tsv
           if [[ -s candidates.tsv ]]; then
@@ -68,12 +85,12 @@ jobs:
         if: steps.previous.outputs.id != ''
         run: cp previous/receipt.json receipt.json
       - name: Preview and verify release
-        run: python3 tools/publish_curseforge.py "$TAG" --prepare
+        run: python3 tools/publish_curseforge.py "$TAG" --minecraft "$MC" --prepare
       - name: Persist pending receipt before upload
         if: inputs.publish
         uses: actions/upload-artifact@v7
         with:
-          name: curseforge-${{ inputs.tag }}-pending
+          name: ${{ env.RECEIPT }}-pending
           path: pending/receipt.json
           if-no-files-found: error
           overwrite: true
@@ -81,10 +98,10 @@ jobs:
         if: inputs.publish
         env:
           CURSEFORGE_UPLOAD_TOKEN: ${{ secrets.CURSEFORGE_UPLOAD_TOKEN }}
-        run: python3 tools/publish_curseforge.py "$TAG" --publish
+        run: python3 tools/publish_curseforge.py "$TAG" --minecraft "$MC" --publish
       - uses: actions/upload-artifact@v7
         if: always() && inputs.publish && hashFiles('receipt.json') != ''
         with:
-          name: curseforge-${{ inputs.tag }}-result
+          name: ${{ env.RECEIPT }}-result
           path: receipt.json
           overwrite: true

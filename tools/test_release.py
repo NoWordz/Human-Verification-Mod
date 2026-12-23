@@ -19,34 +19,42 @@ class ReleaseTest(unittest.TestCase):
                 if expected:
                     cf.save_receipt(receipt, expected)
                 with self.assertRaises(TimeoutError):
-                    cf.main(['v1.0.1', '--publish'])
+                    cf.main(['v1.0.1', '--publish', '--minecraft', '26.2'])
                 self.assertEqual(json.loads(receipt.read_text()), expected)
 
     def test_no_wrong_tag_or_preview_upload(self):
         with self.assertRaises(ValueError):
             release.check_tag(release.TAG + '-wrong')
         with self.assertRaises(ValueError):
-            cf.plan('v1.0.1-rc1', Path('.'))
+            cf.plan('v1.0.1-rc1', Path('.'), '26.3')
         with self.assertRaises(ValueError):
             release.english('Only one language')
 
     def test_real_jar_and_github_digest(self):
-        jar, = (release.ROOT / 'build/dist').glob('*.jar')
+        for mc in release.MINECRAFT:
+            with self.subTest(minecraft=mc):
+                self.check_asset(mc)
+
+    def check_asset(self, mc):
+        jar = release.ROOT / 'build/dist' / f'Human-Verification-Fabric-{mc}-{release.TAG}.jar'
+        with self.assertRaisesRegex(ValueError, 'Minecraft target'):
+            release.verify(jar, release.VERSION, 'wrong')
         if '-' in release.TAG:
-            release.verify(jar, release.VERSION)
+            release.verify(jar, release.VERSION, mc)
             return
         with jar.open('rb') as stream:
             asset = {'name': jar.name, 'digest': 'sha256:' + cf.file_digest(stream, 'sha256').hexdigest()}
         data = dict(assets=[asset], tagName=release.TAG, isDraft=False, isPrerelease=False, body=release.notes())
         with patch.object(cf.subprocess, 'check_output') as view, patch.object(cf.subprocess, 'run'):
             view.return_value = json.dumps(data)
-            _, _, body = cf.plan(release.TAG, jar.parent)
+            _, _, body = cf.plan(release.TAG, jar.parent, mc)
+            self.assertEqual(body['gameVersionNames'], [mc, 'Fabric', 'Client'])
             self.assertEqual(body['changelog'], data['body'].split('----')[1].strip())
             self.assertEqual({p['projectID'] for p in body['relations']['projects']}, {1790947, 306612})
             asset['digest'] = 'sha256:invalid'
             view.return_value = json.dumps(data)
             with self.assertRaisesRegex(ValueError, 'digest mismatch'):
-                cf.plan(release.TAG, jar.parent)
+                cf.plan(release.TAG, jar.parent, mc)
 
     @patch.dict(os.environ, CURSEFORGE_UPLOAD_TOKEN='test')
     @patch.object(cf, 'public_files', return_value=[])

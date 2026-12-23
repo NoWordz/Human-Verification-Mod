@@ -94,6 +94,8 @@ import org.spongepowered.asm.mixin.injection.callback.*;
  private void hv$craft(Slot slot,int i,int b,ContainerInput input,CallbackInfo c){if(VerificationScreen.craft(slot,i,b,input))c.cancel();}
 }
 @Mixin(GameRenderer.class) abstract class Render {
+ @Inject(method="render",at=@At(value="INVOKE",target="Lnet/minecraft/client/gui/render/GuiRenderer;render()V"))
+ private void hv$reserve(CallbackInfo c){if(Minecraft.getInstance().gui.screen() instanceof VerificationScreen v)v.layer().reserve();}
  @Inject(method="render",at=@At(value="INVOKE",target="Lnet/minecraft/client/gui/render/GuiRenderer;render()V",shift=At.Shift.AFTER))
- private void hv$draw(CallbackInfo c){if(Minecraft.getInstance().gui.screen() instanceof VerificationScreen v)v.draw();}
+ private void hv$draw(CallbackInfo c){if(Minecraft.getInstance().gui.screen() instanceof VerificationScreen v&&!v.layer().enabled())v.draw();}
 }

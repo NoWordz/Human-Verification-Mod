@@ -31,9 +31,12 @@ jobs:
           gh release download "v$version" -R NoWordz/AtomLib-Mod -p "$zip"
           echo "2c65d1ffd522e35cb29a3494e86f8b535b64eb4013e820851ab04890c302a186  $zip" | sha256sum -c -
           unzip -q "$zip" -d "$RUNNER_TEMP/maven"
-      - name: Build Fabric 26.3 and run tests
-        working-directory: platforms/26.3-fabric
-        run: ATOMLIB_MAVEN_REPO="$RUNNER_TEMP/maven" bash gradlew build --stacktrace
+      - name: Build Fabric targets and run tests
+        run: |
+          export ATOMLIB_MAVEN_REPO="$RUNNER_TEMP/maven"
+          for mc in 26.3 26.2 26.1.2; do
+            (cd "platforms/$mc-fabric" && bash gradlew build --stacktrace)
+          done
       - name: Verify distribution
         shell: bash
         run: |
@@ -73,6 +76,10 @@ jobs:
 
   curseforge:
     needs: release
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: ['26.3', '26.2', '26.1.2']
     if: "!contains(github.ref_name, '-')"
     permissions:
       contents: read
@@ -80,6 +87,7 @@ jobs:
     uses: ./.github/workflows/curseforge-publish.yml
     with:
       tag: ${{ github.ref_name }}
+      minecraft: ${{ matrix.minecraft }}
       publish: true
     secrets:
       CURSEFORGE_UPLOAD_TOKEN: ${{ secrets.CURSEFORGE_UPLOAD_TOKEN }}

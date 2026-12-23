@@ -155,14 +155,7 @@ final class EntityPreview implements AutoCloseable {
             mc.getEntityRenderDispatcher().submit(state,camera,0,0,0,pose,queue);
             if(!queue.base&&(!view.transforms.isEmpty()||!view.layers.isEmpty()))
                 throw new IllegalArgumentException("Renderer did not submit a transformable model: "+state.entityType);
-            var encoder=RenderSystem.getDevice().createCommandEncoder();
-            try(var features=new FeatureRenderDispatcher(mc.gameRenderer.renderBuffers(),mc.getModelManager(),mc.getAtlasManager(),mc.font,mc.gameRenderer.gameRenderState());
-                var frame=features.prepareFrame(queue);
-                var pass=encoder.createRenderPass(()->"HV preview",target.getColorTextureView(),Optional.of(new Vector4f(0,0,0,0)),
-                        target.getDepthTextureView(),OptionalDouble.of(0))){
-                RenderSystem.bindDefaultUniforms(pass);
-                FeatureRenderDispatcher.renderAllFeatures(pass,frame);
-            }
+            PreviewPass.draw(mc,queue,target);
             readback(target);
         }finally{
             queue.restore();

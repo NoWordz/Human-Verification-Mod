@@ -34,6 +34,8 @@
 | Minecraft | 加载器 | Java | 安装侧 | 必需前置 |
 | --- | --- | --- | --- | --- |
 | 26.3 | [Fabric Loader](https://fabricmc.net/use/installer/) ≥ 0.19.5 | ≥ 25 | 客户端 | [Fabric API](https://modrinth.com/mod/fabric-api) ≥ 0.166.2+26.3 · [AtomLib](https://github.com/NoWordz/AtomLib-Mod/releases) ≥ 0.8.3 |
+| 26.2 | [Fabric Loader](https://fabricmc.net/use/installer/) ≥ 0.19.5 | ≥ 25 | 客户端 | [Fabric API](https://modrinth.com/mod/fabric-api) ≥ 0.161.0+26.2 · [AtomLib](https://github.com/NoWordz/AtomLib-Mod/releases) ≥ 0.8.3 |
+| 26.1.2 | [Fabric Loader](https://fabricmc.net/use/installer/) ≥ 0.19.5 | ≥ 25 | 客户端 | [Fabric API](https://modrinth.com/mod/fabric-api) ≥ 0.155.3+26.1.2 · [AtomLib](https://github.com/NoWordz/AtomLib-Mod/releases) ≥ 0.8.3 |
 
 安装 Fabric 后，将对应版本的 Human Verification、Fabric API 和 AtomLib 三个 JAR 放入客户端实例的 `mods` 目录。
 
@@ -63,12 +65,12 @@ Fabric 配置保存在 `config/human-verification-client.json`。新文件不存
 
 ## 开发与构建
 
-所有目标共用 `main`。题库和规则在 [shared](shared)，加载器入口在 [layers](layers)，各平台在 [platforms](platforms) 独立构建。[目标矩阵](versions/targets.json) 目前只登记 26.3 Fabric。
+所有目标共用 `main`。题库和规则在 [shared](shared)，加载器入口在 [layers](layers)，各平台在 [platforms](platforms) 独立构建。[目标矩阵](versions/targets.json) 支持 26.3、26.2 和 26.1.2 Fabric，构建时切换到对应版本目录。
 
 使用 JDK 25，将 `ATOMLIB_MAVEN_REPO` 指向包含 `com/atom/lib` 的 AtomLib 0.11.2 本地 Maven 仓库。以下为 Windows 构建命令：
 
 ~~~powershell
-cd platforms/26.3-fabric
+cd platforms/26.3-fabric  # 也可换成 26.2-fabric 或 26.1.2-fabric
 ./gradlew.bat build hvGlTest
 ~~~
 

@@ -1,5 +1,4 @@
 package com.niuqu.humanverification;
-import com.atom.lib.client.render.MinecraftRenderBridge;
 import io.github.humbleui.skija.*;
 import io.github.humbleui.types.Rect;
 import java.util.*;
@@ -399,8 +398,8 @@ final class Panel {
         pigs.prepare();
         if(!ready||!pigs.ready())last=ui.time;
     }
-    if(look.settings[7]>0)blur.draw(visual,host.world!=null&&host.isPauseScreen()?0:HvKawase.DYNAMIC,look.settings[7]);
-    MinecraftRenderBridge.get().drawFrame((canvas,frame)->{
+    if(!layer.enabled()&&look.settings[7]>0)blur.draw(visual,host.world!=null&&host.isPauseScreen()?0:HvKawase.DYNAMIC,look.settings[7]);
+    layer.paint(visual,look.settings[7],(canvas,frame)->{
        c=canvas;c.save();try{
         if(font==null)initFont();
         c.scale(frame.surface().getWidth()/(float)width,frame.surface().getHeight()/(float)height);
@@ -411,6 +410,7 @@ final class Panel {
     rendered=true;
  }
  final HvShell shell=new HvShell();
+ final PanelLayer layer=new PanelLayer();
  final HvKawase blur=new HvKawase();
  HvShell.Frame visual;
  HvShell.Mode mode(){return switch((kind<0?draft:p).settings[9]){case 0->HvShell.Mode.OFF;default->HvShell.Mode.FULL;};}
@@ -539,7 +539,7 @@ final class Panel {
         }
     }
  }
- void close(){page.close();trust.close();clearPreviews();retire();blur.close();variant.close();if(sprite!=null){sprite.close();sprite=null;}layouts.clear();blocks.clear();photos.values().forEach(Image::close);photos.clear();if(font!=null){font.close();font=null;if(os!=null){os.close();os=null;}if(system!=null)system.close();ink.close();ambient.close();contact.close();primary.close();}}
+ void close(){page.close();trust.close();clearPreviews();retire();blur.close();layer.close();variant.close();if(sprite!=null){sprite.close();sprite=null;}layouts.clear();blocks.clear();photos.values().forEach(Image::close);photos.clear();if(font!=null){font.close();font=null;if(os!=null){os.close();os=null;}if(system!=null)system.close();ink.close();ambient.close();contact.close();primary.close();}}
  int tab=1,legal;long readAt;String status="";
  Policy draft=LocalData.copy(p);
  boolean back(){

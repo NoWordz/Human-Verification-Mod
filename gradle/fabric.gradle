@@ -1,0 +1,77 @@
+apply from: '../../gradle/layers.gradle'
+apply from: '../../gradle/hv-scenes.gradle'
+apply from: '../../gradle/hv-tokens.gradle'
+
+def t = targetSpec
+def repo = providers.gradleProperty('atomlibMavenRepo').orElse(providers.environmentVariable('ATOMLIB_MAVEN_REPO'))
+if (!repo.present || !file(repo.get()).isDirectory()) throw new GradleException('Set ATOMLIB_MAVEN_REPO to AtomLib test-maven')
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = file(repo.get()).toURI() } }
+        filter { includeGroup 'com.atom.lib' }
+    }
+    mavenCentral()
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:$t.minecraft"
+    implementation "net.fabricmc:fabric-loader:$t.loader_version"
+    implementation "net.fabricmc.fabric-api:fabric-api:$t.fabric_api"
+    implementation "com.atom.lib:atomlib-$projectDir.name:$mod.atomlib_version"
+    if (providers.gradleProperty('modMenuJar').present) compileOnly files(providers.gradleProperty('modMenuJar').get())
+    else compileOnly 'com.terraformersmc:modmenu:21.0.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testImplementation 'org.lwjgl:lwjgl-glfw:3.4.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+configurations {
+    policyRuntime { canBeConsumed = false }
+    hvGlRuntime { canBeConsumed = false }
+}
+dependencies {
+    hvGlRuntime("com.atom.lib:atomlib-$projectDir.name:$mod.atomlib_version") { transitive = false }
+    hvGlRuntime('io.github.humbleui:skija-shared:0.143.18') { transitive = false }
+    hvGlRuntime 'io.github.humbleui:types:0.2.0'
+    ['lwjgl', 'lwjgl-opengl', 'lwjgl-glfw'].each { module ->
+        hvGlRuntime "org.lwjgl:$module:3.4.1"
+        hvGlRuntime "org.lwjgl:$module:3.4.1:natives-windows"
+    }
+    policyRuntime 'org.junit.jupiter:junit-jupiter:5.11.4'
+    policyRuntime 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+test {
+    useJUnitPlatform()
+    classpath = files(sourceSets.main.output, sourceSets.test.output, configurations.policyRuntime)
+    exclude '**/HvFilterGlTest.class'
+}
+tasks.register('hvGlTest', Test) {
+    description = 'Run Kawase on a hidden desktop GL context without launching Minecraft.'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = files(sourceSets.main.output, sourceSets.test.output, configurations.policyRuntime, configurations.hvGlRuntime)
+    useJUnitPlatform()
+    include '**/HvFilterGlTest.class'
+    outputs.upToDateWhen { false }
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(t.java) }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+def json = groovy.json.JsonOutput
+def fields = [id:mod.mod_id, name:mod.mod_name, version:version, mc:t.minecraft, loader:t.loader_min,
+              authors:json.toJson(mod.mod_authors.split(' & ')),
+              description:json.toJson(mod.mod_description + '\n\nCredits: ' + mod.mod_credits),
+              license:json.toJson(mod.mod_license), repository:json.toJson(mod.mod_repository_url),
+              issues:json.toJson(mod.mod_repository_url + '/issues'),
+              api:t.fabric_api_min, lib:mod.atomlib_min_version, jdk:t.java]
+processResources {
+    filteringCharset = 'UTF-8'
+    inputs.properties fields
+    // Only ship photos accepted into the current deck, even after an incremental build.
+    def photoRoot = 'assets/humanverification/photos/'
+    def manifest = file('../../shared/src/main/resources/' + photoRoot + 'field.tsv')
+    def published = manifest.readLines('UTF-8').drop(1).collect { photoRoot + it.tokenize('	')[0] }.toSet()
+    exclude { entry -> !entry.directory && entry.path.startsWith(photoRoot + 'field/') && !published.contains(entry.path) }
+    filesMatching('fabric.mod.json') { expand(fields) }
+}
+jar {
+    from('../../LICENSE', '../../THIRD_PARTY_NOTICES.md')
+    archiveFileName = "${mod.mod_name}-$t.loader-$t.minecraft-v${project.version}.jar"
+}

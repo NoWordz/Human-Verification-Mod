@@ -1,0 +1,43 @@
+// Keep gameplay and drawing code identical; translate the renamed game APIs at compile time.
+def early = targetSpec.minecraft == '26.1.2'
+def names = [
+    'com.mojang.renderpearl.api.':'com.mojang.blaze3d.',
+    'com.mojang.renderpearl.backend.opengl.':'com.mojang.blaze3d.opengl.',
+    'com/mojang/renderpearl/api/':'com/mojang/blaze3d/',
+    'shortcutKey()':'key()', 'KEYCODE_':'KEY_',
+    'var animation=stack.getInteractAnimation();':'', 'SwingSource.PREDICTED':'SwingSource.CLIENT',
+    'player.swing(hand,animation,false)':'player.swing(hand)',
+    'player.itemUsed(hand)':'mc.gameRenderer.itemInHandRenderer.itemUsed(hand)',
+    'UvMapping':'TextureAtlasSprite', 'pose.rotate(':'pose.mulPose(',
+    'false,seeThrough()':early ? 'this' : '',
+    'int outline){':'int outline,net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay crumbling){',
+    'uv,outline);':'uv,outline,crumbling);', 'layer.argb,uv,0);':'layer.argb,uv,0,crumbling);',
+    'GpuFormat.RGBA8_UNORM,GpuFormat.D32_FLOAT':early ? 'true' : 'true,GpuFormat.RGBA8_UNORM'
+]
+if (early) names.putAll([
+    'GuiRenderer;render()V':'GuiRenderer;render(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V',
+    '.gui.screen()':'.screen', '.gui.setScreen(':'.setScreen(', '.gui.overlay()':'.getOverlay()',
+    '.gui.toastManager()':'.getToastManager()', 'EntityTypes':'EntityType',
+    'Items.BED.pick(net.minecraft.world.item.DyeColor.RED)':'Items.RED_BED',
+    '.gameRenderer.mainRenderTarget()':'.getMainRenderTarget()', 'MinecraftRenderBridge.usesVulkan() || ':'',
+    'import com.mojang.blaze3d.GpuFormat;':'', '.gameRenderer.lighting()':'.gameRenderer.getLighting()',
+    'buffer.map(true,false)':'device.createCommandEncoder().mapBuffer(buffer,true,false)'
+])
+def portSources = tasks.register('portSources', Sync) {
+    inputs.properties(names)
+    from '../26.3-fabric/src/main/java'
+    exclude '**/PreviewPass.java'
+    if (early) exclude '**/PanelLayer.java', '**/PanelLayerPass.java', '**/PanelDraw.java'
+    if (early) from '../../layers/loader/fabric/src/main/java'
+    into layout.buildDirectory.dir('generated/port')
+    filteringCharset = 'UTF-8'
+    filter { String line ->
+        names.each { oldName, newName -> line = line.replace(oldName,newName) }
+        line
+    }
+}
+sourceSets {
+    main.java.srcDir portSources
+    main.resources.srcDir '../26.3-fabric/src/main/resources'
+    test.java.srcDir '../26.3-fabric/src/test/java'
+}

@@ -22,7 +22,7 @@ t.layers.each { name ->
 }
 roots.each { base ->
     [sourceSets.main, sourceSets.test].each { src ->
-        src.java.srcDir new File(base,"src/$src.name/java")
+        if (!(t.minecraft == '26.1.2' && base.name == 'fabric' && src.name == 'main')) src.java.srcDir new File(base,"src/$src.name/java")
         src.resources.srcDir new File(base,"src/$src.name/resources")
     }
 }

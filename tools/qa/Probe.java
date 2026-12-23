@@ -1790,7 +1790,7 @@ public final class Probe {
         if("1".equals(System.getenv("HV_QA_USE"))){
             var lever=new UseCheck.Lever();
             step("lever-setup",500,()->lever.place(mc));
-            step("lever-click",1500,()->{check(lever.aimed(mc),"lever aim: "+mc.hitResult);lever.click(mc);});
+            step("lever-click",1500,()->{check(lever.aimed(mc),"lever aim: "+mc.hitResult);forceCheckbox(6);lever.click(mc);});
             step("lever-pass",500,()->screen().finish());
             milestone(TrustBook.Event.FIRST,"lever-first");
             until("lever-powered",500,this::loaded,()->check(lever.powered(mc),"lever did not activate"));
@@ -1898,7 +1898,7 @@ public final class Probe {
                 step("survival-official-"+kind,250,()->{
                     var policy=VerificationScreen.p;
                     if(kind<50){
-                        policy.low[3]=policy.high[3]=2;
+                        int slot=Challenge.service(kind)-1;policy.low[slot]=policy.high[slot]=2;
                         policy.settings[9]=kind==20?0:1;
                     }
                     policy.chance[9]=100;
@@ -2197,7 +2197,11 @@ public final class Probe {
         });
         step("respawn",1800,()->{
             check(!mc.player.isAlive()&&!(mc.gui.screen() instanceof VerificationScreen)&&resumed[0]==0,"death");
-            mc.player.respawn();mc.gui.setScreen(null);
+            var death=mc.gui.screen();
+            check(death instanceof net.minecraft.client.gui.screens.DeathScreen,"expected death screen: "+death);
+            var respawn=(net.minecraft.client.gui.components.Button)((List<?>)field(death,"exitButtons")).getFirst();
+            check(respawn.active,"respawn locked");
+            respawn.onPress(new KeyEvent(KEY_RETURN,KEYCODE_RETURN,0));
         });
         until("dimension",1400,()->loaded()&&mc.player.isAlive(),()->{
             mc.gui.setScreen(new VerificationScreen(null,4,0,()->resumed[0]++));
@@ -2290,7 +2294,14 @@ public final class Probe {
         }
         var s=steps.element();long elapsed=(System.nanoTime()-since)/1000000;
         if(failure!=null)throw new Exception(failure);
-        check(elapsed<180000,"timeout at "+s.label+" screen="+mc.gui.screen());
+        if(elapsed>=180000){
+            var current=mc.gui.screen();
+            String detail=current instanceof VerificationScreen v
+                ? " action="+v.action+" kind="+v.panel.kind+" phase="+v.panel.phase+" tab="+v.panel.tab
+                    +" welcome="+(v.panel.welcome==null?"none":v.panel.welcome.events)+" archive="+v.panel.trust.active()
+                : "";
+            throw new IllegalStateException("timeout at "+s.label+" screen="+current+detail);
+        }
         if(writing||elapsed<s.delay||!s.ready.getAsBoolean())return;
         s.action.run();steps.remove();
         String state=mc.gui.screen() instanceof VerificationScreen v?" action="+v.action+" tab="+v.panel.tab+" kind="+v.panel.kind+" phase="+v.panel.phase+" legal="+v.panel.legal+" round="+v.panel.round+"/"+v.panel.total+(v.panel.kind==14?" mail="+field(v.panel.mail,"page"):""):"";

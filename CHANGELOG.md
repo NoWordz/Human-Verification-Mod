@@ -2,6 +2,10 @@
 
 ## v1.0.1
 
+**新增**
+
+- 新增 Minecraft 26.2 和 26.1.2 的 Fabric 版本，请按游戏版本选择对应的 JAR。
+
 **更改**
 
 - 按玩法重新分配七道题，保留题号和图鉴进度，历史统计按当前服务商汇总。
@@ -17,6 +21,10 @@
 - 修复档案保存失败时提前同步进度、连续受伤漏判和部分成就统计错误。
 
 ----
+
+**Added**
+
+- Added Fabric builds for Minecraft 26.2 and 26.1.2. Choose the JAR matching your Minecraft version.
 
 **Changed**
 

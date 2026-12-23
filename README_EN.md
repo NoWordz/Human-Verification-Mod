@@ -34,6 +34,8 @@ Found diamonds? First, select every image with a streetlight. Human Verification
 | Minecraft | Loader | Java | Install on | Required mods |
 | --- | --- | --- | --- | --- |
 | 26.3 | [Fabric Loader](https://fabricmc.net/use/installer/) ≥ 0.19.5 | ≥ 25 | Client | [Fabric API](https://modrinth.com/mod/fabric-api) ≥ 0.166.2+26.3 · [AtomLib](https://github.com/NoWordz/AtomLib-Mod/releases) ≥ 0.8.3 |
+| 26.2 | [Fabric Loader](https://fabricmc.net/use/installer/) ≥ 0.19.5 | ≥ 25 | Client | [Fabric API](https://modrinth.com/mod/fabric-api) ≥ 0.161.0+26.2 · [AtomLib](https://github.com/NoWordz/AtomLib-Mod/releases) ≥ 0.8.3 |
+| 26.1.2 | [Fabric Loader](https://fabricmc.net/use/installer/) ≥ 0.19.5 | ≥ 25 | Client | [Fabric API](https://modrinth.com/mod/fabric-api) ≥ 0.155.3+26.1.2 · [AtomLib](https://github.com/NoWordz/AtomLib-Mod/releases) ≥ 0.8.3 |
 
 Install Fabric and put the matching Human Verification, Fabric API and AtomLib JARs in your client’s `mods` folder.
 
@@ -63,12 +65,12 @@ Fabric stores settings in `config/human-verification-client.json`. If that file 
 
 ## Development
 
-All targets share `main`. [shared](shared) contains challenges and rules, [layers](layers) contains loader entry points, and [platforms](platforms) holds independent builds. The [target matrix](versions/targets.json) currently lists only 26.3 Fabric.
+All targets share `main`. [shared](shared) contains challenges and rules, [layers](layers) contains loader entry points, and [platforms](platforms) holds independent builds. The [target matrix](versions/targets.json) lists Fabric 26.3, 26.2 and 26.1.2. Use the corresponding platform directory below.
 
 Use JDK 25 and set `ATOMLIB_MAVEN_REPO` to the local AtomLib 0.11.2 Maven repository containing `com/atom/lib`. On Windows:
 
 ~~~powershell
-cd platforms/26.3-fabric
+cd platforms/26.3-fabric  # or use 26.2-fabric or 26.1.2-fabric
 ./gradlew.bat build hvGlTest
 ~~~
 

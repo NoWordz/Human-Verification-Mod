@@ -12,6 +12,7 @@
     "HealthLoss",
     "Craft",
     "Render",
+    "PanelDraw", "PanelLayerPass",
     "PreviewModelAccess"
   ],
   "injectors": {

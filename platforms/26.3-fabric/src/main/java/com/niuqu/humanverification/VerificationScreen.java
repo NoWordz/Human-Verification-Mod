@@ -192,6 +192,7 @@ public final class VerificationScreen extends Screen {
     // The vanilla menu texture otherwise survives the entire reverse animation.
     if(minecraft.level==null)extractPanorama(graphics,partial);
  }
+ public PanelLayer layer(){return panel.layer;}
  public void draw(){var mouse=minecraft.mouseHandler;var window=minecraft.getWindow();
     panel.draw(width,height,mouse.getScaledXPos(window),mouse.getScaledYPos(window),mouse.isLeftPressed());}
  @Override public boolean mouseClicked(MouseButtonEvent e,boolean twice){if(!closing&&e.button()==InputConstants.MOUSE_BUTTON_LEFT)panel.click(e.x(),e.y());return true;}

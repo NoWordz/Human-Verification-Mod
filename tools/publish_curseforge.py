@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
-from release import english, verify
+from release import MINECRAFT, english, verify
 
 PROJECT = 1896412
 REPO = 'NoWordz/Human-Verification-Mod'
@@ -121,14 +121,14 @@ def save_receipt(receipt, submitted):
         update.replace(receipt)
 
 
-def plan(tag, directory):
+def plan(tag, directory, minecraft):
     if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', tag):
         raise ValueError('CurseForge requires a stable release tag')
     release = json.loads(subprocess.check_output([
         'gh', 'release', 'view', tag, '-R', REPO, '--json', 'assets,body,isDraft,isPrerelease,tagName']))
     if release['isDraft'] or release['isPrerelease'] or release['tagName'] != tag:
         raise ValueError('Expected a published stable GitHub release')
-    name = f'Human-Verification-Fabric-26.3-{tag}.jar'
+    name = f'Human-Verification-Fabric-{minecraft}-{tag}.jar'
     asset, = [a for a in release['assets'] if a['name'] == name]
     subprocess.run(['gh', 'release', 'download', tag, '-R', REPO, '-p', name, '-D', str(directory)], check=True)
     path = directory / name
@@ -136,9 +136,9 @@ def plan(tag, directory):
         digest = file_digest(stream, 'sha256').hexdigest()
     if asset['digest'] != 'sha256:' + digest:
         raise ValueError('GitHub Release digest mismatch')
-    verify(path, tag[1:])
+    verify(path, tag[1:], minecraft)
     payload = {'displayName': 'Fabric-' + tag, 'releaseType': 'release',
-               'gameVersionNames': ['26.3', 'Fabric', 'Client'], 'changelogType': 'markdown',
+               'gameVersionNames': [minecraft, 'Fabric', 'Client'], 'changelogType': 'markdown',
                'changelog': english(release['body']), 'relations': {'projects': [
                    {'slug': slug, 'projectID': pid, 'type': 'requiredDependency'}
                    for slug, pid in REQUIRED_PROJECTS.items()]}}
@@ -204,6 +204,7 @@ def publish(path, digest, payload, receipt):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument('tag')
+    parser.add_argument('--minecraft', choices=MINECRAFT, required=True)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--publish', action='store_true')
     mode.add_argument('--prepare', action='store_true')
@@ -213,7 +214,7 @@ def main(argv=None):
     if args.publish and not receipt.exists():
         save_receipt(receipt, {})
     with TemporaryDirectory() as tmp:
-        submission = plan(args.tag, Path(tmp))
+        submission = plan(args.tag, Path(tmp), args.minecraft)
         pending = Path('pending/receipt.json')
         path, digest, _ = submission
         if args.prepare:
