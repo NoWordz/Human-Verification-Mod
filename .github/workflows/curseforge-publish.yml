@@ -1,0 +1,90 @@
+name: CurseForge Publish
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      publish:
+        type: boolean
+        default: false
+    secrets:
+      CURSEFORGE_UPLOAD_TOKEN:
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable GitHub release tag (vX.Y.Z)
+        type: string
+        required: true
+      publish:
+        description: Submit to CurseForge (unchecked = preview)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: curseforge-1896412-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Find previous submission for this release
+        if: inputs.publish
+        id: previous
+        shell: bash
+        run: |
+          [[ $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          for phase in pending result; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=curseforge-$TAG-$phase" \
+              --jq '.artifacts[] | select(.expired == false) | [.id, .workflow_run.id] | @tsv'
+          done > candidates.tsv
+          if [[ -s candidates.tsv ]]; then
+            read -r id run < <(sort -rn candidates.tsv)
+            echo "id=$id" >> "$GITHUB_OUTPUT"
+            echo "run=$run" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v8
+        if: steps.previous.outputs.id != ''
+        with:
+          artifact-ids: ${{ steps.previous.outputs.id }}
+          run-id: ${{ steps.previous.outputs.run }}
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: previous
+      - name: Restore receipt
+        if: steps.previous.outputs.id != ''
+        run: cp previous/receipt.json receipt.json
+      - name: Preview and verify release
+        run: python3 tools/publish_curseforge.py "$TAG" --prepare
+      - name: Persist pending receipt before upload
+        if: inputs.publish
+        uses: actions/upload-artifact@v7
+        with:
+          name: curseforge-${{ inputs.tag }}-pending
+          path: pending/receipt.json
+          if-no-files-found: error
+          overwrite: true
+      - name: Submit verified GitHub asset
+        if: inputs.publish
+        env:
+          CURSEFORGE_UPLOAD_TOKEN: ${{ secrets.CURSEFORGE_UPLOAD_TOKEN }}
+        run: python3 tools/publish_curseforge.py "$TAG" --publish
+      - uses: actions/upload-artifact@v7
+        if: always() && inputs.publish && hashFiles('receipt.json') != ''
+        with:
+          name: curseforge-${{ inputs.tag }}-result
+          path: receipt.json
+          overwrite: true

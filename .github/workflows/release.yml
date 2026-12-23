@@ -1,0 +1,85 @@
+name: Build and Release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Fetch AtomLib Maven input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^atomlib_version=//p' gradle.properties)
+          zip="atomlib-input-$version.zip"
+          gh release download "v$version" -R NoWordz/AtomLib-Mod -p "$zip"
+          echo "2c65d1ffd522e35cb29a3494e86f8b535b64eb4013e820851ab04890c302a186  $zip" | sha256sum -c -
+          unzip -q "$zip" -d "$RUNNER_TEMP/maven"
+      - name: Build Fabric 26.3 and run tests
+        working-directory: platforms/26.3-fabric
+        run: ATOMLIB_MAVEN_REPO="$RUNNER_TEMP/maven" bash gradlew build --stacktrace
+      - name: Verify distribution
+        shell: bash
+        run: |
+          python3 tools/qa/test_language.py
+          if [[ $GITHUB_REF_TYPE == tag ]]; then
+            python3 tools/release.py "$GITHUB_REF_NAME"
+          else
+            python3 tools/release.py
+          fi
+          python3 -m unittest discover -s tools -p test_release.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: distribution
+          path: build/dist/
+          if-no-files-found: error
+          overwrite: true
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: distribution
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          flags=()
+          if [[ $GITHUB_REF_NAME == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file notes.md "${flags[@]}" *.jar
+
+  curseforge:
+    needs: release
+    if: "!contains(github.ref_name, '-')"
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/curseforge-publish.yml
+    with:
+      tag: ${{ github.ref_name }}
+      publish: true
+    secrets:
+      CURSEFORGE_UPLOAD_TOKEN: ${{ secrets.CURSEFORGE_UPLOAD_TOKEN }}
