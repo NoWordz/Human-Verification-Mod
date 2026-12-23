@@ -7,6 +7,34 @@ import static org.lwjgl.opengl.GL33C.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class HvFilterGlTest {
+    @Test void closeWithDetachedContextDoesNotInterruptCleanup() {
+        assertTrue(glfwInit());
+        glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
+        long window = glfwCreateWindow(64,64,"HV teardown",0,0);
+        try {
+            assertNotEquals(0,window);
+            glfwMakeContextCurrent(window);
+            GL.createCapabilities();
+            var shell = new HvShell();
+            shell.open(0);
+            var frame = shell.frame(1000,HvShell.Mode.FULL);
+            int texture = glGenTextures();
+            glBindTexture(GL_TEXTURE_2D,texture);
+            glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,64,64,0,GL_RGBA,GL_UNSIGNED_BYTE,0L);
+            var filter = new HvFilter();
+            assertEquals(frame.passes(),filter.render(texture,64,64,frame,1));
+            glDeleteTextures(texture);
+            glfwMakeContextCurrent(0);
+            GL.setCapabilities(null);
+            assertThrows(IllegalStateException.class, () -> filter.render(texture,64,64,frame,1));
+            assertDoesNotThrow(filter::close);
+        } finally {
+            GL.setCapabilities(null);
+            if (window != 0) glfwDestroyWindow(window);
+            glfwTerminate();
+        }
+    }
+
     @Test void realShaderAndCache() {
         assertTrue(glfwInit());
         glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
@@ -56,6 +84,10 @@ class HvFilterGlTest {
                     benchmark(filter,texture,width,height,full,3);
                 }
                 assertEquals(GL_NO_ERROR,glGetError());
+                filter.close();
+                filter.close();
+                assertEquals(GL_NO_ERROR,glGetError(),"Repeated close must not delete stale names");
+                assertThrows(IllegalStateException.class, () -> filter.render(texture,64,64,full,1));
             } finally { glDeleteTextures(texture); }
         } finally {
             GL.setCapabilities(null);

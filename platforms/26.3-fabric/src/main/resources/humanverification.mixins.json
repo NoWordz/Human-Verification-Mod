@@ -8,6 +8,8 @@
     "Join",
     "Delete",
     "Game",
+    "DamageEvents",
+    "HealthLoss",
     "Craft",
     "Render",
     "PreviewModelAccess"

@@ -11,7 +11,7 @@ final class SurvivalRound {
     static final int[] LIGHT={0,1,2,3,0,0,1,0,0};
     SurvivalRound(int k,Random r){
         kind=k;
-        variant=r.nextInt(switch(k){case 50,64->9;case 52,53,55,58,61,65->3;case 56->12;case 60->5;default->4;});
+        variant=r.nextInt(switch(k){case 50,64->9;case 52,55,58,61,65->3;case 56->12;case 60->5;default->4;});
         offset=r.nextInt(6);
         int n=switch(k){case 50,51,54,64->9;case 52,55,58,61->3;case 56,59,62,65->6;case 60->5;default->4;};
         for(int i=0;i<n;i++)slots.add(i);

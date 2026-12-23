@@ -1,6 +1,26 @@
 # Human Verification / 人机验证 · 项目状态
 
-## 2026-12-22 · v1.0.0 Demo（已部署，未公开发布）
+## 2026-12-23 · v1.0.1 候选（26.3 Fabric）
+
+- 北京时间 12:41–12:43，平台目录离线 build hvGlTest 成功，XML 84 项，无失败、错误或跳过；py -3 tools/qa/test_language.py 通过 2 项。成品 SHA-256 FA3AFD0EF79856FEFFFF0612138EC75F101AA0AD8074CE56576731994DA350DE。已查 fabric.mod.json、压缩完整性、许可文件、79 张照片哈希、300 张场景和 40 道分割图引用。原站许可未逐页复核。
+- tools/qa/instance.ps1 隔离实测：HV_QA_CRAFT=1（2f987c7e），Modern UI、Sodium、Mod Menu、ImmediatelyFast、FerriteCore 同装；原版背包结果槽取消、材料变化、普通和 Shift 合成通过，3 原木得到 12 木板。旧包 71101860 在材料数量变化后仍保留免验，修正后 0529aaa1、a774dff3 及本次均通过。HV_QA_MAIL=1（78397fcc）同档一次、他档无信、Esc、无重放均通过。两项 v1.0.1 运行均正常退出。
+- 升版前同一生产代码的隔离验证（12:29–12:34）：HV_QA_MENU=1（fb2fa4f0）取消/通过，创建页打开、原版删除确认取消、重进原档；加入仅恢复至本机端口 0 的预期连接失败页。HV_QA_WORLD=1（74fb13bb）拉杆、床重生点、村民交易；HV_QA_WELCOME_RETRY=1（6fe70dfd）五模组同装，挖掘放置的试验使用模拟通过，实测重试和转向失效。未覆盖远端登录、真实 LAN、所有第三方容器或全部长按输入。此次新增改动由主线程自审。
+
+## 2026-12-23 · 26.3 Fabric 本地部署
+
+已替换下方实例同名包，SHA256 8287BFD45DDF04948EDA29C5C9E78D76160DD6203C154A96883857BC01A9F317，回滚 humanverification-rollback/BB1C3A9E.jar，两者哈希核对通过。离线 build hvGlTest 成功，XML 83 项无失败、错误、跳过。00:30 北京时间，HV_QA_MAIL=1 tools/qa/instance.ps1 隔离运行 976e1d30cf364c3e97e2f3db15732a61，使用实例 AtomLib 0.10.0-hotfix 和 Fabric API，complete=true、退出 0。第 14 题直接构造正式 action 6，点击 Yes 保存退出，另档无信，原档 LETTER 截图确认，Esc 后再进不弹，原操作回调 0 次。旧包 516d22e1 在 LETTER 断言失败。其余正式入口仅静态复核。存档 humanverification/<UUID>.suspension 只记录动作编号，写入失败记警告并原地显示；损坏标记需排查。未启动玩家实例。
+
+## 2026-12-22 · 当前状态与会话交接
+
+**[下次会话待办](NEXT-SESSION.md)** 已汇总审计问题、验收缺口与待选方案。先讨论交互恢复，再讨论档案写入失败时的进度同步。下方按时间倒序保留历史证据，旧版的“当前”与“待验”仅适用于该条记录。
+
+- v1.0.0 Demo，26.3 Fabric，Java 25，未公开发布。main 已推送至 d9f0425（双语 README）；ce56bf0 包含 Logo、作者、Credits、MIT 与第三方声明；4e26dc9 为 Demo 收尾与代码审计。当前 71 题、75 个练习入口、27 项成就，档案 v9。
+- 当前安装文件：D:/Myworld/.minecraft/versions/26.3-Fabric/mods/Human Verification-Fabric-26.3-v1.0.0.jar。清理后再次核对，仅一份，和平台构建包 SHA-256 均为 BB1C3A9EC9DC454F72867D03CC51776336A9E66897CC11AF83004DEA82EF024E。上一个可回滚包为实例 humanverification-rollback/17B31955.jar。
+- 沿用 2026-12-22 平台目录离线 build hvGlTest 成功记录，清理前核对测试 XML：71 单测及 1 GL，失败、错误、跳过均为 0。09:44–09:45 UTC 对 BB1C3A9E 使用 tools/qa/instance.ps1 隔离加载 Mod Menu 21.0.1，核对[实际列表](evidence/2026-12-22/metadata/mod-info.png)、[步骤](evidence/2026-12-22/metadata/steps.log)与[正常退出](evidence/2026-12-22/metadata/finished.json)。此后仅改 README。较早的 71 题与 43 题双语回归对应下方各自的包，不是对 BB1C3A9E 重跑。此次交接未修改运行代码、重建或启动游戏。
+- 10:03 UTC 清理：51 个隔离 QA 运行目录、临时图和日志、构建中间产物、旧开发包及过期回滚包，共 84 项、10,748 个文件、4,876,250,283 字节。全部移入 Windows 回收站，逐项核对来源、原路径消失及回收项存在。保留源码、当前成品、最近回滚包、两套 AtomLib Maven 输入、Gradle 共享缓存、测试结果与 docs/evidence。清理回执在本机 build/cleanup-20261222.json。
+- 清理前后实测可用空间（字节）：C 129885573120 → 129885200384，D 106401394688 → 106398744576。未清空回收站，移入体积不等于释放空间。
+
+## 2026-12-22 · v1.0.0 Demo 首次部署（历史）
 
 - Minecraft 26.3 Fabric，Java 25，71 个图鉴题型、75 个练习入口、27 项进度。完成[代码和触发审计](DEMO-AUDIT.md)、[一百万次策略模拟](distribution-v1.txt)、[中英文更新记录](../CHANGELOG.md)和[路线图整理](DESIGN-ROADMAP.md)。未更改触发策略或添加新入口。
 - 09:16 UTC 已核对 26.3-Fabric 实例中仅一份 Human Verification-Fabric-26.3-v1.0.0.jar，SHA-256 为 17B31955B144EAE9BB513A96370BA42EDDC482A1D1FC3134E0EA79FBA0398F9E，旧包备份 humanverification-rollback/A8B5F9EE.jar。未启动玩家实例。档案 v9，旧版不能读取 v9。

@@ -77,8 +77,15 @@ final class PuzzlePanel {
         if(k==22||k==23||k==28||k==31)q.held=i;
     }
     void drag(int x,int y,boolean release){
-        if(k==32){if(ready())q.gesture.move(x,y,release);else q.gesture.reset();return;}
+        if(k==32){
+            if(!ready()){q.gesture.reset();return;}
+            if(!q.gesture.dragging)return;
+            p.last=now();
+            q.gesture.move(x,y,release);
+            return;
+        }
         if(q.held<0)return;
+        p.last=now();
         int i=at(x,y);
         if(k==66||k==69||k==70){
             if(release){

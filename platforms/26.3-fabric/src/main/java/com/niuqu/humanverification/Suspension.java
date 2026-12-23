@@ -22,11 +22,12 @@ final class Suspension {
     void click(int x,int y){
         if(CANCEL.has(x,y)){p.host.onClose();return;}
         switch(page){
-            case QUESTION -> {if(YES.has(x,y))open(Page.LETTER);else if(NO.has(x,y))p.result(true);}
+            case QUESTION -> {if(YES.has(x,y)){if(!p.host.suspendToSave())open(Page.LETTER);}else if(NO.has(x,y))p.result(true);}
             case LETTER -> {if(APPEAL.has(x,y))open(Page.APPEAL);}
             case APPEAL -> {if(PROOF.has(x,y))p.result(true);else if(BACK.has(x,y))open(Page.LETTER);}
         }
     }
+    void letter(){open(Page.LETTER);}
     private void action(int id,Hit hit,String label,boolean primary){
         p.button(id,hit.x(),hit.y(),hit.w(),hit.h(),label,primary);
     }

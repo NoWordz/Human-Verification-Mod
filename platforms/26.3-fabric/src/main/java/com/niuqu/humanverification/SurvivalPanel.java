@@ -97,9 +97,12 @@ final class SurvivalPanel {
             float hot=p.ui.interaction(i,p.phase==0&&h.has(p.ui.x,p.ui.y));
             p.surface(h.x(),h.y(),h.w(),h.h(),on?0xffbadcff:hot>0?0xffdcecff:0xffeef3fa);
             if(k==50)p.sheep.draw(p,x,y,v==s.variant);
-            else if(h.w()>200){
-                if(k==53)villager(h.x()+32,y,v);
-                else p.variant.image(icon(v),h.x()+32,y,Math.min(42,h.h()-6));
+            else if(k==53){
+                villager(x-24,y-13,v);
+                p.variant.image(icon(v),x+24,y-9,36);
+                p.prose(h.x()+4,y+16,h.w()-8,h.bottom()-2,15,dark,true,title(v));
+            }else if(h.w()>200){
+                p.variant.image(icon(v),h.x()+32,y,Math.min(42,h.h()-6));
                 if(k==61){
                     p.box(h.x()+66,h.bottom()-12,222,5,0xffd3dfef);
                     p.box(h.x()+66,h.bottom()-12,222*progress(v)/100f,5,blue);

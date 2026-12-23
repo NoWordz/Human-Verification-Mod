@@ -87,7 +87,8 @@ final class Panel {
  void start(int k){start(k,null);}
  private void start(int k,Practice practice){
     retire();page.endRound();choice=practice;kind=k;rendered=false;
-    if(k>0&&k<=5||k==LIGHTS||k==23)real=rng.nextInt(100)<p.realPercent;
+    variant.beginVerification();
+    real=(k>0&&k<=5||k==LIGHTS)&&rng.nextInt(100)<p.realPercent;
     round=1;total=switch(host.action<0||k>=38?k:Challenge.service(k)){case 1,3,4,5->p.rounds(Challenge.service(k)-1,rng);default->1;};reset();
  }
  PuzzlePanel game;
@@ -124,7 +125,7 @@ final class Panel {
  void waitFor(int ms){phase=1;due=now()+ms;}
  void update(){
     if(kind<0||legal!=0)return;if(fade>=0&&now()-fadeAt>=300){replace(fade);arrivals[fade]=now();fade=-1;}
-    if(phase==0&&p.settings[5]>0&&now()-(game==null?last:game.q.idleSince(last))>=p.settings[5]*1000L){reset();return;}
+    if(!host.deliveredMail&&phase==0&&p.settings[5]>0&&now()-(game==null?last:game.q.idleSince(last))>=p.settings[5]*1000L){reset();return;}
     if(phase==0||now()<due)return;
     if(phase==3){if(host.action<0)start(-1);else host.finish();return;}
     if(phase==2){reset();return;}
@@ -140,7 +141,9 @@ final class Panel {
             else page.nextRound();
             slideAt=now();
         }
-        round++;reset();return;
+        round++;
+        if(kind==1||kind==2)real=rng.nextInt(100)<p.realPercent;
+        reset();return;
     }
     if(!ok&&kind==4)round=1;
     phase=ok?3:2;due=now()+750;
@@ -152,13 +155,14 @@ final class Panel {
  void turn(int d){if(testing()){lists[brand].wheel(d,now(),ui.enabled);return;}if(trust.active()){trust.wheel(d);return;}if(sliding())return;if(phase==0&&kind==4){last=now();previousAngle=angle(last);turned=last;rotation+=d;}}
  boolean rendered;
  void click(double mx,double my){
-    if(!rendered||sliding())return;
+    if(!rendered||sliding()||Math.round(255*page.frame.alpha())==0)return;
     if(legal!=0){if(new Hit(14,430,86,48).has(page.hitX(localX(mx),localY(my)),page.hitY(localX(mx),localY(my))))back();return;}
     if(phase!=0||fade>=0)return;
-    last=now();int x=localX(mx),y=localY(my);
-    if(kind<0)finishNumber(true);
+    int x=localX(mx),y=localY(my);
     int rawX=x;x=page.hitX(x,y);y=page.hitY(rawX,y);
     if(x<0||x>=panelWidth()||y<0||y>=500)return;
+    last=now();
+    if(kind<0)finishNumber(true);
     if(welcome!=null){if(Welcome.OK.has(x,y))host.onClose();return;}
     if(kind<0){if(trust.active())trust.click(x,y);else config(x,y);return;}
     if(smallCard()){
@@ -575,6 +579,7 @@ final class Panel {
  void finishNumber(boolean commit){
     if(editor==null)return;
     if(commit&&!digits.isEmpty())editor.set(Integer.parseInt(digits));
+    if(!commit)focusedSlider=-1;
     editor=null;editRow=-1;
  }
  int brand;
@@ -627,8 +632,9 @@ final class Panel {
     if(kind>=0||confirm||focusedSlider<0||slider!=null)return false;
     var field=numberAt(focusedSlider);
     int current=editor!=null&&!digits.isEmpty()?Integer.parseInt(digits):field.get();
-    field.set(delta<=-100?field.min():delta>=100?field.max():current+delta);
-    if(editor!=null){digits=Integer.toString(field.get());replaceDigits=true;}
+    int next=delta<=-100?field.min():delta>=100?field.max():Math.clamp(current+delta,field.min(),field.max());
+    if(editor!=null){digits=Integer.toString(next);replaceDigits=true;}
+    else field.set(next);
     status="";return true;
  }
  private Hit sliderBounds;
@@ -652,7 +658,14 @@ final class Panel {
        }
        return;
    }
-   if(x>=662&&y<52){host.onClose();return;} if(x<NAV){for(int i=0;i<TABS.length;i++)if(ConsoleLayout.navigation(i).has(x,y)){tab=TABS[i];ui.clear();break;}return;}
+   if(x>=662&&y<52){host.onClose();return;}
+   if(x<NAV){
+       for(int i=0;i<TABS.length;i++)if(ConsoleLayout.navigation(i).has(x,y)){
+           if(tab!=TABS[i])rendered=false;
+           tab=TABS[i];ui.clear();break;
+       }
+       return;
+   }
    if(y>=ConsoleLayout.BOTTOM){
        if(Hit.RESTORE.has(x,y))draft=new Policy();
        else if(CANCEL.has(x,y))draft=LocalData.copy(p); else if(Hit.SAVE.has(x,y)&&changed())saveChanges();
@@ -661,7 +674,7 @@ final class Panel {
    if(x<LEFT||x>=RIGHT)return;
    if(tab==3){
        int hit=ConsoleLayout.tabAt(true,x,y);
-       if(hit>=0){brand=hit;return;}
+       if(hit>=0){if(hit!=brand)rendered=false;brand=hit;return;}
        if(lists[brand].press(x,y))return;
        if(y<ConsoleLayout.PRACTICE_TOP||y>=ConsoleLayout.PRACTICE_TOP+ConsoleLayout.LIST_HEIGHT)return;
        for(int i=0;i<PRACTICE[brand].length;i++)if(practiceCell(i).has(x,y)){
@@ -711,15 +724,15 @@ final class Panel {
        return;
    }
    if(!edit){toggle(i,646,cy,provider?draft.enabled[i]!=0:draft.settings[i==0?7:9]!=0);return;}
+   boolean active=i==editRow&&editor!=null;
    if(isSlider(i)){
-       int v=numberAt(i).get();float length=v*1.55f;
+       int v=active&&!digits.isEmpty()?Math.clamp(Integer.parseInt(digits),0,100):numberAt(i).get();float length=v*1.55f;
        box(411,cy-2,155,4,0xff9db4d0);box(411,cy-2,length,4,blue);
        knob(411+length,cy);
        if(!provider)text("%",682,cy,30,15,grey,true);
    }else{
        line(561,cy,573,cy,2,blue);line(679,cy,691,cy,2,blue);line(685,cy-6,685,cy+6,2,blue);
    }
-   boolean active=i==editRow&&editor!=null;
    boolean invalid=active&&!digits.isEmpty()&&(Integer.parseInt(digits)<editor.min()||Integer.parseInt(digits)>editor.max());
    int edge=invalid?0xffb82626:active||i==focusedSlider||ui.inside(FIELD,y,PLUS-FIELD,pitch)?HvTokens.NUMBER_FOCUS:0xff96aec9;
    int fieldWidth=provider?62:PLUS-FIELD;

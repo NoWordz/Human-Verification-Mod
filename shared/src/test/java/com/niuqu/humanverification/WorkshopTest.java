@@ -7,6 +7,31 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class WorkshopTest {
+    @Test void randomShelvesAndFreePlacement(){
+        Random r=new Random(67);
+        Set<Integer> counts=new HashSet<>(),positions=new HashSet<>();
+        for(int seed=0;seed<128;seed++){
+            Puzzle q=new Puzzle(67,r,0);var c=q.cells;
+            int count=Collections.frequency(c,1);
+            assertTrue(count>=4&&count<=9,"initial shelves: "+count);
+            counts.add(count);
+            for(int i=0;i<25;i++){
+                if(c.get(i)==1)positions.add(i);
+                if(c.get(i)!=0)q.select(i,0);
+                if(i==12){assertEquals(2,c.get(i));continue;}
+                assertEquals(0,c.get(i));
+                q.select(i,0);assertEquals(1,c.get(i));
+            }
+            assertEquals(24,Collections.frequency(c,1));
+            assertEquals(0,Workshop.levels(c));
+            for(int i:new int[]{6,8,11,13,16,17,18})q.select(i,0);
+            assertEquals(26,Workshop.levels(c)); // cell 7 blocks three shelves
+            q.select(7,0);assertEquals(30,Workshop.levels(c));
+            q.select(0,0);assertTrue(q.correct());
+            q.select(1,0);assertEquals(28,Workshop.levels(c));assertFalse(q.correct());
+        }
+        assertEquals(6,counts.size());assertEquals(24,positions.size());
+    }
     @Test void solveAndReset(){
         Random r=new Random(47);
         for(int seed=0;seed<128;seed++)for(int k=66;k<=70;k++){
@@ -20,7 +45,10 @@ class WorkshopTest {
                     for(int i=0;i<3;i++)q.select((thorn+i)%3,0);
                 }
                 case 67 -> {
-                    q.select(w.side(2),0);assertFalse(q.correct());q.select(c.indexOf(3),0);
+                    for(int i=0;i<25;i++)if(i!=12){
+                        if(c.get(i)==3)q.select(i,0);
+                        if(c.get(i)!=(Workshop.ring(i)?1:0))q.select(i,0);
+                    }
                 }
                 case 68 -> {
                     for(int i:new int[]{7,12,17,22})q.select(w.side(i),0);

@@ -11,7 +11,7 @@ import static com.niuqu.humanverification.TrustBook.*;
 
 public final class TrustPanel {
     private static final Path OLD=LocalData.path.resolveSibling("humanverification-trust.dat");
-    private static Path file;
+    private static Path file,legacyFile;
     private static TrustBook book;
     private static boolean dirty;
     private static Object connection;
@@ -20,8 +20,8 @@ public final class TrustPanel {
         Object next=mc.getConnection();
         if(connection==next)return;
         VerificationScreen.p.resetSession();VerificationScreen.data.draws=new Challenge.Draws();
-        if(dirty){save();if(dirty)unsaved.put(file,book);}
-        file=null;book=null;dirty=false;connection=null;
+        if(dirty&&!save())unsaved.put(file,book);
+        file=null;legacyFile=null;book=null;dirty=false;connection=null;
         if(next==null||mc.level==null||mc.player==null)return;
         var local=mc.getSingleplayerServer();var remote=mc.getCurrentServer();
         if(local==null&&remote==null)return;
@@ -30,7 +30,9 @@ public final class TrustPanel {
             .resolve("humanverification").resolve(player+".dat");
         else{
             var key=java.util.UUID.nameUUIDFromBytes(remote.ip.toLowerCase(java.util.Locale.ROOT).getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            file=LocalData.path.resolveSibling("humanverification-archives").resolve(key.toString()).resolve(player+".dat");
+            Path relative=Path.of(key.toString(),player+".dat");
+            file=LocalData.storage.resolve("archives").resolve(relative);
+            legacyFile=LocalData.path.resolveSibling("humanverification-archives").resolve(relative);
         }
         connection=next;load();
     }
@@ -38,24 +40,32 @@ public final class TrustPanel {
     private static void load(){
         if(book!=null||file==null)return;
         try{
-            Files.createDirectories(file.getParent());book=unsaved.remove(file);dirty=book!=null;
-            if(!dirty)book=TrustBook.load(file,new long[7]);
-            HvAdvancements.sync(book);
+            book=unsaved.remove(file);dirty=book!=null;
+            if(dirty)return;
+            Files.createDirectories(file.getParent());
+            book=TrustBook.load(legacyFile==null?file:LocalData.source(file,legacyFile),new long[7]);
+            sync();
         }catch(Exception e){error(e);}
     }
-    private static void save(){
-        try{book.save(file);dirty=false;}catch(Exception e){dirty=true;error(e);}
+    private static boolean save(){
+        try{book.save(file);dirty=false;return true;}catch(Exception e){dirty=true;error(e);return false;}
+    }
+    private static void sync(){
+        if(connection==Minecraft.getInstance().getConnection())HvAdvancements.sync(book);
+    }
+    private static void saveAndSync(){
+        if(save())sync();
     }
     private static void toast(int id){Minecraft.getInstance().gui.toastManager().addToast(new HvAwardToast(id));}
     static TrustBook currentBook(){return book;}
     static void shown(TrustBook owner,int events){
-        if(book==owner){book.shown(events);save();}
+        if(book==owner){book.shown(events);if(dirty)saveAndSync();else save();}
     }
     static void record(int kind,int reason,boolean missed,long ms,boolean appeal,int action,boolean direct,long night){
         if(action<4)return;load();if(book==null)return;
         try{
             int fresh=book.settle(kind,reason,missed,ms,appeal,action,direct,night);
-            save();HvAdvancements.sync(book);
+            saveAndSync();
             for(int id=0;id<GOALS.length;id++)if((fresh&(1<<id))!=0)toast(id);
         }catch(RuntimeException e){error(e);}
     }
@@ -95,7 +105,7 @@ public final class TrustPanel {
         panX=Math.clamp(x-startX,-100,100);panY=Math.clamp(y-startY,-75,75);dragging=!release;
     }
     void wheel(int direction){if(tab==1&&detail<0)gallery.wheel(direction,VerificationScreen.now(),p.ui.enabled);}
-    private String t(String key,String zh){return Minecraft.getInstance().getLanguageManager().getSelected().startsWith("zh")?zh:p.t("trust."+key);}
+    private String t(String key){return p.t("trust."+key);}
 
     private void hit(int x,int y,int w,int h,Runnable action){hits.add(new Target(new Hit(x,y,w,h),action));}
     private void button(int x,int y,int w,int h,String label,boolean primary,Runnable action){
@@ -108,8 +118,8 @@ public final class TrustPanel {
         p.text(value,x+14,y+51,w-28,23,blue,false);p.page.end();
     }
     void draw(){
-        hits.clear();String[] titles={t("tab0","身份概览"),t("tab1","验证图鉴"),t("tab2","成就进度"),p.t("providers")};
-        p.frame(p.t("trust"),detail>=0?p.t("gallery.detail"):tab==5?t("tab6","档案管理"):titles[tab]);
+        hits.clear();String[] titles={t("tab0"),t("tab1"),t("tab2"),p.t("providers")};
+        p.frame(p.t("trust"),detail>=0?p.t("gallery.detail"):tab==5?t("tab6"):titles[tab]);
         icons.svg("settings",634,27,21);
         hit(612,4,44,46,()->select(5));hit(662,4,50,46,()->p.host.requestClose(detail>=0));
         for(int i=0;i<titles.length;i++){
@@ -117,9 +127,9 @@ public final class TrustPanel {
             p.nav(i,r.y(),r.h(),i==tab,titles[i]);hits.add(new Target(r,()->select(id)));
         }
         if(tab==3)providers();
-        else if(book==null){label(t("broken","档案无法读取，原件已保留"),215,150,470);button(215,190,170,40,t("retry","重试"),true,TrustPanel::load);return;}
+        else if(book==null){label(t("broken"),215,150,470);button(215,190,170,40,t("retry"),true,TrustPanel::load);return;}
         else switch(tab){case 0->overview();case 1->catalog();case 2->badges();case 5->storage();}
-        if(dirty)button(12,453,160,38,t("dirty","未保存 · 重试"),true,TrustPanel::save);
+        if(dirty)button(12,453,160,38,t("dirty"),true,TrustPanel::saveAndSync);
     }
     private static final int[] BRAND_COLORS={blue,0xff49399c,0xff007d75,0xffac480f};
     private void providers(){
@@ -164,18 +174,18 @@ public final class TrustPanel {
         Stats all=book.sum(-1);
         band(0,200,70,504,126);p.surface(200,70,504,126,PALE);avatar();
         p.text(Minecraft.getInstance().getUser().getName(),319,116,360,24,dark,false);
-        label(t("world","当前世界"),319,152,360);p.page.end();
-        metric(1,200,214,162,t("checks","验证次数"),""+all.seen());
-        metric(2,371,214,162,t("rate","通过率"),p.ratio(all.passed(),all.seen()));
-        metric(3,542,214,162,t("chain","连续正确"),""+book.period(2).streak);
+        label(t("world"),319,152,360);p.page.end();
+        metric(1,200,214,162,t("checks"),""+all.seen());
+        metric(2,371,214,162,t("rate"),p.ratio(all.passed(),all.seen()));
+        metric(3,542,214,162,t("chain"),""+book.period(2).streak);
         for(int i=1;i<=2;i++){
             int id=i,y=310+(i-1)*65;
             band(3+i,200,y,504,54);p.surface(200,y,504,54,p.ui.inside(200,y,504,54)?PALE:white);
-            icons.svg(i==1?"grid":"shield",227,y+27,23);label(t("tab"+i,i==1?"验证图鉴":"成就进度"),252,y+27,230);
+            icons.svg(i==1?"grid":"shield",227,y+27,23);label(t("tab"+i),252,y+27,230);
             label(i==1?book.discovered()+" / "+COUNT:earnedCount()+" / 27",570,y+27,90);
             p.arrow(677,y+27,8,blue);p.page.end();hit(200,y,504,54,()->select(id));
         }
-        p.caption(t("hint","只记录世界内正式验证，练习不计入"),200,451,504,40,15,grey,false);
+        p.caption(t("hint"),200,451,504,40,15,grey,false);
     }
     private int earnedCount(){int n=0;for(int[] ids:BRANCHES)for(int id:ids)if(book.earned(id))n++;return n;}
     private void catalog(){
@@ -192,13 +202,13 @@ public final class TrustPanel {
             p.surface(x,y,160,116,hover?PALE:known?white:0xffedf1f6);
             icons.draw(known?k:-1,x+80,y+31,known?40:23);
             p.caption(known?p.t("service"+k):"???",x+3,y+55,154,32,16,dark,true);
-            p.caption(hover?p.t("gallery.view"):done?t("passed","已通过"):known?t("found","已发现"):"#"+k,x,y+87,160,23,14,done||hover?blue:grey,true);
+            p.caption(hover?p.t("gallery.view"):done?t("passed"):known?t("found"):"#"+k,x,y+87,160,23,14,done||hover?blue:grey,true);
             p.page.end();if(known)hit(x,Math.max(67,y),160,Math.min(435,y+116)-Math.max(67,y),()->{detail=k;p.ui.clear();});
         }
         p.page.endViewport();gallery.draw(p);
         label(book.discovered()+" / "+COUNT,208,472,120);
-        button(439,453,125,38,t("up","上一行"),false,()->wheel(-1));
-        button(575,453,129,38,t("down","下一行"),false,()->wheel(1));
+        button(439,453,125,38,t("up"),false,()->wheel(-1));
+        button(575,453,129,38,t("down"),false,()->wheel(1));
     }
     private void drawDetail(int k){
         Stats stats=book.get(k);
@@ -209,9 +219,9 @@ public final class TrustPanel {
         PanelArt.icon(p,service,311,135,20);
         p.text(PanelArt.brand(service)+"   ·   #"+String.format(java.util.Locale.ROOT,"%03d",k),330,135,350,16,BRAND_COLORS[provider],false);
         p.page.end();
-        metric(1,200,175,162,t("checks","验证次数"),Long.toString(stats.seen()));
-        metric(2,371,175,162,t("passed","已通过"),Long.toString(stats.passed()));
-        metric(3,542,175,162,t("rate","通过率"),p.ratio(stats.passed(),stats.seen()));
+        metric(1,200,175,162,t("checks"),Long.toString(stats.seen()));
+        metric(2,371,175,162,t("passed"),Long.toString(stats.passed()));
+        metric(3,542,175,162,t("rate"),p.ratio(stats.passed(),stats.seen()));
         boolean unlocked=stats.passed()>0;
         band(4,200,263,504,172);p.surface(200,263,504,172,white);
         icons.svg(unlocked?"grid":"lock",230,291,20);
@@ -220,14 +230,13 @@ public final class TrustPanel {
         p.region(220,322,464,425,18,unlocked?dark:grey,false,true,HvTokens.TYPE_LINE,p.t(unlocked?"gallery.note"+k:"gallery.locked"));
         p.page.end();
         button(200,453,152,39,p.t("gallery.back"),false,()->select(1));
-        button(552,453,152,39,t("try","重新练习"),true,()->p.start(k));
+        button(552,453,152,39,t("try"),true,()->p.start(k));
     }
     private static final int[] BADGE_ART={0,1,40,6,14,8,9,15,47,16,24,25,32,33,35,36,37,30,13,10,11,12,22,23,26,27,42,44};
     private static final Hit TREE=new Hit(200,123,504,311);
     private void badges(){
-        String[] names={"认证","收集","挑战","异常","经历"};
         for(int i=0;i<BRANCHES.length;i++){
-            int b=i;button(200+102*i,67,96,44,t("branch"+i,names[i]),branch==i,()->{branch=b;panX=panY=0;});
+            int b=i;button(200+102*i,67,96,44,t("branch"+i),branch==i,()->{branch=b;panX=panY=0;});
         }
         band(2,200,123,504,311);p.surface(200,123,504,311,0xffe6edf6);
         p.c.save();p.c.clipRect(Rect.makeXYWH(201,124,502,309));
@@ -254,28 +263,28 @@ public final class TrustPanel {
             boolean done=book.earned(hover),hidden=!done&&hover>=18&&hover<=21;
             p.surface(left,top,316,108,white);p.text(hidden?"???":p.t("award"+hover),left+12,top+20,288,18,dark,false);
             p.prose(left+12,top+36,292,top+78,15,dark,false,hidden?"???":p.t("goal"+hover));
-            p.text(done?t("earned","已达成"):Math.min(GOALS[hover],book.progress(hover))+" / "+GOALS[hover],left+12,top+91,290,15,blue,false);
+            p.text(done?t("earned"):Math.min(GOALS[hover],book.progress(hover))+" / "+GOALS[hover],left+12,top+91,290,15,blue,false);
         }
         p.page.end();label(earnedCount()+" / 27",208,472,120);
-        button(552,453,152,39,t("center","回到中心"),false,()->{panX=panY=0;});
+        button(552,453,152,39,t("center"),false,()->{panX=panY=0;});
     }
     private void storage(){
         boolean old=legacy!=null;
         var stats=(old?legacy:book).sum(-1);
         band(0,200,70,504,190);p.surface(200,70,504,190,white);
-        label(old?t("legacy","旧版全局档案"):t("world","当前世界"),220,104,460);
-        label(t("checks","验证次数")+"   "+stats.seen()+"     "+t("passed","已通过")+"   "+stats.passed(),220,145,460);
-        if(confirm)p.prose(220,170,461,245,16,0xffa23232,false,old?t("oldErase","永久清除旧版全局档案？"):t("worldErase","清除当前世界的档案、图鉴及 HV 进度？此操作无法撤销"));
-        if(failed)label(t("failed","操作失败，请查看日志"),217,290,460);p.page.end();
-        if(!confirm&&!old&&Files.isRegularFile(OLD))button(200,315,250,42,t("legacy","旧版全局档案"),false,()->{
+        label(old?t("legacy"):t("world"),220,104,460);
+        label(t("checks")+"   "+stats.seen()+"     "+t("passed")+"   "+stats.passed(),220,145,460);
+        if(confirm)p.prose(220,170,461,245,16,0xffa23232,false,old?t("oldErase"):t("worldErase"));
+        if(failed)label(t("failed"),217,290,460);p.page.end();
+        if(!confirm&&!old&&Files.isRegularFile(OLD))button(200,315,250,42,t("legacy"),false,()->{
             try{legacy=TrustBook.load(OLD,new long[7]);}catch(Exception e){failed=true;error(e);}
         });
-        button(200,453,152,39,t("back","返回"),false,this::back);
-        button(462,453,242,39,confirm?t("erase","确认清除"):t("delete","清除档案…"),false,()->{
+        button(200,453,152,39,t("back"),false,this::back);
+        button(462,453,242,39,confirm?t("erase"):t("delete"),false,()->{
             if(!confirm){confirm=true;failed=false;return;}
             try{
                 if(old)Files.delete(OLD);
-                else{book=TrustBook.clear(file);dirty=false;HvAdvancements.sync(book);}
+                else{book=TrustBook.clear(file);dirty=false;sync();}
                 failed=false;select(0);
             }catch(Exception e){failed=true;error(e);}
         });

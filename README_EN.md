@@ -16,9 +16,9 @@
 
 ## What it is
 
-Human Verification brings the CAPTCHA challenges you see online into Minecraft, just for fun. Loading a world, mining a block, interacting with a villager or going to bed can all prompt you to prove you’re human.
+Found diamonds? First, select every image with a streetlight. Human Verification brings familiar web CAPTCHAs into Minecraft. Loading a world, mining a block, trading with a villager or going to bed can all trigger a challenge.
 
-You can also play it as a collection of minigames. Pick a challenge from the practice menu whenever you like, without waiting for one to pop up.
+**Just here for the minigames?** Run `/hv` and open **Practice** to choose from 75 entries. Practice doesn’t affect your stats.
 
 **Client-side:** Only you see the challenges. The server and other players don’t need to install the mod.
 
@@ -44,11 +44,22 @@ Install Fabric and put the matching Human Verification, Fabric API and AtomLib J
 
 ## Getting started
 
-Run `/hv` in game to open the control panel.
+Run `/hv` to open the control panel. In **Practice**, pick a provider based on what you like to play:
 
-- **Play a minigame:** Open **Practice**, choose a provider and pick a challenge. The 75 entries include different versions of some puzzles. Practice doesn’t affect your stats.
+| Provider | Challenge style | Try this |
+| --- | --- | --- |
+| reCRAFTCHA | Checkboxes and image recognition | Spot the green particles to find the villager who claimed the lectern |
+| Bedrock Labs | Spatial puzzles and game mechanics | Arrange bookshelves to unlock level 30 enchantments |
+| Jeetest | Ordered clicks and dragging | Match animals to food or wire a redstone lamp |
+| Claudeflare | Access checks and status updates | Watch the server save progress and spot a rollback |
+
+- **After a check:** Repeat the action to mine, place a block or craft. For crafting, leave the ingredients, output and cursor stack unchanged and click the result slot the same way as before.
 - **Change the settings:** Set the chances under **Triggers** and choose providers under **Verification**, then save your changes.
 - **Revisit a challenge:** Press **H** to open the Trust Center. Select a gallery entry to read its notes or play it again.
+
+**Will the suspension notice close my world?** In a singleplayer world that isn’t open to LAN, choosing Yes during a live check saves and exits the world. The next time you load that save, a fictional letter appears once. Closing it won’t replay your action. In practice, menus and multiplayer, the letter appears immediately. Your account is unaffected.
+
+Fabric stores settings in `config/human-verification-client.json`. If that file is missing, the mod reads `config/humanverification.json` and keeps the old file when you save. See [storage and settings (中文)](docs/TRUST.md).
 
 ## Development
 

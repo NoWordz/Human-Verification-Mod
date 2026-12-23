@@ -78,6 +78,29 @@ class SceneDeckTest {
             }
         }
     }
+    @Test void visibleFragmentsAreOptionalButCannotReplaceTheSubject(){
+        var checked=new HashSet<String>();
+        for(int i=0;i<34;i++){
+            var split=deck.split(rng,true);
+            String file=SceneDeck.scene(split.id()).file();
+            var answer=new GridAnswer(split.mask(),split.optional());
+            switch(file){
+                case "field/pd3475.jpg" -> {
+                    assertTrue(answer.accepts(0x1110)); // pole
+                    assertTrue(answer.accepts(0x1113)); // both halves of the lamp
+                    assertFalse(answer.accepts(0x1117)); // adjacent sky
+                }
+                case "field/pd837.jpg" -> {
+                    assertTrue(answer.accepts(0x6666)); // central lettering
+                    assertTrue(answer.accepts(0xff66)); // lower panel edges
+                    assertFalse(answer.accepts(0x9999)); // edges alone
+                }
+                default -> {continue;}
+            }
+            checked.add(file);
+        }
+        assertEquals(2,checked.size());
+    }
     @Test void bothSourcesCycleSeparately(){
         for(boolean real:new boolean[]{true,false}){
             var ids=new HashSet<Integer>();

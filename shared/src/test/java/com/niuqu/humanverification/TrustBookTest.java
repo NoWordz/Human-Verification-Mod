@@ -7,6 +7,54 @@ import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TrustBookTest {
+    @Test void previousProviderReviewsStayWithBrandWhileRowsRegroup()throws IOException{
+        var b=new TrustBook(old);var file=dir.resolve("providers");
+        for(int k:new int[]{53,58})b.record(k,1,false,100,false,4,false);
+        b.save(file);
+        // v9: version, seven legacy counters, six longs per kind, achievements, review mask.
+        try(var data=new java.io.RandomAccessFile(file.toFile(),"rw")){
+            assertEquals(9,data.readInt());data.seek(4+7*8+71*6*8+4);data.writeByte(1<<3);
+        }
+        b=TrustBook.load(file,old);
+        assertEquals(2,b.sum(-1).passed());assertEquals(2,b.discovered());
+        assertEquals(1,b.sum(0).passed());assertEquals(1,b.sum(1).passed());assertEquals(0,b.sum(3).seen());
+        assertTrue(b.reviewed(3));assertFalse(b.reviewed(0));b.review(0);b.review(1);
+        b.save(file);var saved=TrustBook.load(file,old);
+        assertTrue(saved.reviewed(0)&&saved.reviewed(1)&&saved.reviewed(3));
+        for(int k:new int[]{53,58})assertEquals(1,saved.get(k).passed());
+    }
+    @Test void halfGalleryNeeds36DistinctDiscoveries()throws IOException{
+        var b=new TrustBook(old);var file=dir.resolve("half");
+        for(int k=0;k<35;k++)b.settle(k,5,false,1,false,4,false,-1);
+        assertFalse(b.earned(10));
+        b.save(file);b=TrustBook.load(file,old);
+        b.settle(34,5,false,1,false,4,false,-1);
+        assertFalse(b.earned(10));
+        assertEquals(1<<10,b.settle(35,5,false,1,false,4,false,-1)&(1<<10));
+        assertTrue(b.earned(10));assertEquals(0,b.mastered());
+    }
+    @Test void existingHalfGalleryAt35IsRetainedWithoutReaward()throws IOException{
+        var b=new TrustBook(old);var file=dir.resolve("previous-half");
+        for(int k=0;k<35;k++)b.record(k,5,false,1,false);
+        b.claimAchievement(10);b.save(file);
+        b=TrustBook.load(file,old);assertTrue(b.earned(10));
+        assertEquals(0,b.settle(35,5,false,1,false,4,false,-1)&(1<<10));
+    }
+    @Test void legacyHalfGalleryRoundsUpOnlyForOddCatalogues()throws IOException{
+        for(int size:new int[]{15,32})for(int seen:new int[]{7,8,15,16}){
+            if(seen>size)continue;
+            var file=dir.resolve("legacy-"+size+"-"+seen);
+            try(var out=new java.io.DataOutputStream(Files.newOutputStream(file))){
+                out.writeInt(size==15?1:2);
+                for(long n:old)out.writeLong(n);
+                for(int i=0;i<size;i++)for(long n:new long[]{i<seen?1:0,0,0,0,0,0})out.writeLong(n);
+                out.writeByte(0);
+            }
+            var b=TrustBook.load(file,old);
+            assertEquals(seen>=(size==15?8:16),b.earned(10),seen+"/"+size);
+            b.save(file);assertEquals(b.earned(10),TrustBook.load(file,old).earned(10));
+        }
+    }
     @Test void noticesArePerBookAndOnlyForNewMilestones()throws IOException{
         var b=new TrustBook(old);var path=dir.resolve("pending");
         for(int action=-1;action<4;action++)b.settle(13,1,false,1,false,action,true,-1);

@@ -16,19 +16,22 @@ final class VariantPanel {
     private final PanelMotion ui;
     private final Map<String,Image> art=new HashMap<>();
     private Challenge q;
+    // A timeout replaces the question, but does not start a new verification.
+    private boolean triedHuman;
     private boolean grabbed, moved, armed;
     private int downX,downY;
     private long changed;
     private String label(int id){return q.kind==WORDS?p.t(q.labels[id]):switch(q.labels[id]){case "ender_pearl","snowball","egg","bucket"->"16";case "diamond","emerald","apple","iron_ingot","stick","carrot"->"64";default->"1";};}
     private static final String[] BLOCK={"copper_block","weathered_copper","oxidized_copper"};
     VariantPanel(Panel panel){p=panel;ui=p.ui;}
+    void beginVerification(){triedHuman=false;}
     void reset(){
         q=p.kind>=WORDS&&p.kind<=MAIL?new Challenge(p.kind,rng):null;
         grabbed=moved=armed=false;
         changed=now()-500;
     }
     void close(){art.values().forEach(Image::close);art.clear();}
-    boolean directCounter(){return q!=null&&q.kind==TROLL&&q.counter&&q.attempts==0;}
+    boolean directCounter(){return q!=null&&q.kind==TROLL&&q.counter&&!triedHuman;}
     void submit(){
         if(grabbed || q.kind==TROLL&&!q.counter)return;
         p.result(q.correct());
@@ -58,7 +61,7 @@ final class VariantPanel {
     void click(int x,int y){
         if(q.kind==TROLL){
             if(BOT.hit(x,y))q.counter=!q.counter;
-            else if(!q.counter&&HUMAN.hit(x,y)){q.attempts++;changed=now();}
+            else if(!q.counter&&HUMAN.hit(x,y)){triedHuman=true;q.attempts++;changed=now();}
             else if(q.counter&&uiHit(x,y,109,291,233,38))submit();
             else if(uiHit(x,y,18,291,82,38))p.host.onClose();
             return;

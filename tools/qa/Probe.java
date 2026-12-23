@@ -5,6 +5,22 @@ import static com.mojang.blaze3d.platform.InputConstants.*;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.input.*;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.worldselection.*;
+import net.minecraft.client.gui.screens.ConnectScreen;
+import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.multiplayer.resolver.ServerAddress;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
@@ -106,7 +122,8 @@ public final class Probe {
                 // Check the displaced edge before a long frame can consume the entire rise.
                 if(!trustPage&&tab==2){
                     int y=p.page.hitY(400,93);
-                    check(y>=65&&y<92,"animated first row edge: "+y);
+                    if(Math.round(255*p.page.optionOpacity(0))==0)check(y==-1,"transparent edge: "+y);
+                    else check(y>=65&&y<92,"animated first row edge: "+y);
                 }
             });
             step(name+"-"+tab,tab==1?350:60,()->{
@@ -141,6 +158,7 @@ public final class Probe {
     }
     private static boolean adjacent(int i,int j){return Math.abs(i/5-j/5)+Math.abs(i%5-j%5)==1;}
     private void mazes(){
+        selectProvider(31);
         for(int n=0;n<16;n++){
             String name="maze-"+n;
             step(name+"-open",260,()->{practice(31);expect(31,0);});
@@ -227,9 +245,12 @@ public final class Probe {
     }
     private final int[] realCounts=new int[6];
     private void inspectSource(int kind,int percent,int draw)throws Exception{
+        check(VerificationScreen.p.realPercent==percent,"unexpected source policy");
+        inspectAssets(kind,percent,draw,"sources.tsv");
+    }
+    private void inspectAssets(int kind,int percent,int draw,String file)throws Exception{
         expect(kind,0);
         var p=panel();
-        check(VerificationScreen.p.realPercent==percent,"unexpected source policy");
         int count=kind<=2?9:1;
         for(int slot=0;slot<count;slot++){
             String asset;
@@ -239,7 +260,7 @@ public final class Probe {
                 int id=kind<=2?p.cells[slot]:p.photo;
                 asset=SceneDeck.scene(id).file();real=asset.startsWith("field/");
             }
-            Files.writeString(dir.resolve("sources.tsv"),percent+"\t"+kind+"\t"+draw+"\t"+slot+"\t"+asset+"\t"+real+"\t"+p.real+"\n",StandardOpenOption.APPEND);
+            Files.writeString(dir.resolve(file),percent+"\t"+kind+"\t"+draw+"\t"+slot+"\t"+asset+"\t"+real+"\t"+p.real+"\n",StandardOpenOption.APPEND);
             check(real==p.real&&(percent==30||real==(percent==100)),"source mismatch: "+asset);
             if(percent==30&&slot==0&&real)realCounts[kind]++;
         }
@@ -254,6 +275,7 @@ public final class Probe {
             for(int k=1;k<=5;k++)for(int n=1;n<=(percent==30?10:1);n++){
                 int kind=k,draw=n;
                 String name="source-"+percent+"-"+kind+"-"+draw;
+                selectProvider(kind);
                 step(name,320,()->{expect(-1,0);check(panel().tab==3,"tab");practice(kind);});
                 step(name+"-check",350,()->{inspectSource(kind,percent,draw);if(percent!=30)shot(name);});
                 step(name+"-back",0,()->screen().onClose());
@@ -266,7 +288,225 @@ public final class Probe {
             Files.write(dir.resolve("source-counts.csv"),lines);
         });
     }
+    private int mailResumes;
+    private boolean watchMail,allowLetter;
+    private void checkMailDelivery(){
+        check(mailResumes==0,"mail replayed original action 6");
+        if(mc.gui.screen() instanceof VerificationScreen v&&v.panel.kind==14&&v.panel.mail.route()==2)
+            check(allowLetter&&mc.level!=null,"LETTER before rejoin, in another world or repeated after Esc");
+    }
+    private void mailWorld(String name)throws Exception{
+        var root=mc.getSingleplayerServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT);
+        check(Files.isSameFile(root,dir.resolve("game/saves/"+name)),"wrong mail world: "+name);
+        log("mail world="+name+" callbacks="+mailResumes);
+    }
+    private static final class CraftScreen extends InventoryScreen {
+        CraftScreen(Minecraft mc){super(mc.player);}
+        void take(ContainerInput input){slotClicked(getMenu().getResultSlot(),0,0,input);}
+    }
+    private void forceCheckbox(int action){
+        var policy=VerificationScreen.p;
+        policy.chance[action]=100;policy.settings[0]=0;
+        Arrays.fill(policy.weights[action],0);policy.weights[action][0]=100;
+        VerificationScreen.data.draws=new Challenge.Draws();
+        for(int i=0;i<10000;i++){
+            var r=new Random(i);var copy=LocalData.copy(policy);copy.pending=policy.pending;
+            int b=copy.request(action,VerificationScreen.now(),r);
+            if(b==0&&new Challenge.Draws().draw(b,action,r)==0){VerificationScreen.rng.setSeed(i);return;}
+        }
+        throw new IllegalStateException("no checkbox seed");
+    }
+    private void menuChecks(String world){
+        step("save-test-world",500,()->{
+            mc.level.disconnect(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+            mc.disconnectWithSavingScreen();mc.gui.setScreen(new TitleScreen());
+        });
+        until("title-ready",500,()->mc.level==null&&mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{});
+        for(int action:new int[]{1,2,3,0}){
+            for(boolean pass:new boolean[]{false,true}){
+                String tag="menu-"+action+(pass?"-pass":"-cancel");
+                WorldSelectionList[] list={null};
+                if(action==0||action==3){
+                    step(tag+"-list",500,()->{
+                        var select=new SelectWorldScreen(new TitleScreen());mc.gui.setScreen(select);
+                        list[0]=(WorldSelectionList)field(select,"list");
+                    });
+                    until(tag+"-loaded",0,()->list[0].children().stream().anyMatch(e->e instanceof WorldSelectionList.WorldListEntry),()->{});
+                }
+                step(tag+"-trigger",400,()->{
+                    forceCheckbox(action);
+                    if(action==1)CreateWorldScreen.openFresh(mc,()->mc.gui.setScreen(new TitleScreen()));
+                    else if(action==2){
+                        var data=new ServerData("HV QA","127.0.0.1:0",ServerData.Type.OTHER);
+                        ConnectScreen.startConnecting(mc.gui.screen(),mc,ServerAddress.parseString(data.ip),data,false,null);
+                    }else{
+                        var entry=(WorldSelectionList.WorldListEntry)list[0].children().getFirst();
+                        check(entry.getLevelSummary().getLevelId().equals(world),"wrong isolated save");
+                        if(action==3)entry.deleteWorld();else entry.joinWorld();
+                    }
+                    expect(0,0);check(screen().action==action,"wrong hook");
+                });
+                step(tag,600,()->{if(pass){click(36,250);expect(0,1);}else screen().onClose();});
+                until(tag+"-resolved",500,()->!(mc.gui.screen() instanceof VerificationScreen),()->{});
+                if(!pass)step(tag+"-back",350,()->check((action==0||action==3)?mc.gui.screen() instanceof SelectWorldScreen:mc.gui.screen() instanceof TitleScreen,"cancel did not restore parent"));
+                else if(action==1)until("creation-screen",0,()->mc.gui.screen() instanceof CreateWorldScreen,()->mc.gui.screen().onClose());
+                else if(action==2)until("loopback-refused",0,()->mc.gui.screen() instanceof net.minecraft.client.gui.screens.DisconnectedScreen,()->mc.gui.setScreen(new TitleScreen()));
+                else if(action==3)step("decline-delete",2000,()->{
+                    check(mc.gui.screen() instanceof ConfirmScreen,"missing vanilla confirmation");
+                    check(mc.gui.screen().keyPressed(new KeyEvent(KEY_ESCAPE,27,0)),"decline failed");
+                });
+                else until("reopened",500,this::loaded,()->mailWorld(world));
+            }
+        }
+        finish();
+    }
+    private void useWorldChecks(){
+        var lever=new UseCheck.Lever();
+        step("lever-setup",400,()->lever.place(mc));
+        step("lever-click",1400,()->{forceCheckbox(6);lever.click(mc);expect(0,0);});
+        step("lever-answer",650,()->{click(36,250);expect(0,1);});
+        milestone(TrustBook.Event.FIRST,"lever-first");
+        step("lever-on",500,()->check(lever.powered(mc),"lever off"));
+        BlockPos[] target={null};
+        for(int action:new int[]{9,8}){
+            step("prepare-"+action,300,()->{
+                var server=mc.getSingleplayerServer();var pos=target[0]=mc.player.blockPosition().south(2);
+                var delta=Vec3.atCenterOf(pos).add(0,action==9?-.25:.65,0).subtract(mc.player.getEyePosition());
+                mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));
+                mc.player.setXRot((float)Math.toDegrees(Math.atan2(-delta.y,delta.horizontalDistance())));
+                server.execute(()->{
+                    var level=server.overworld();
+                    for(var cell:List.of(pos,pos.south(),pos.north())){
+                        level.setBlockAndUpdate(cell.below(),Blocks.STONE.defaultBlockState());
+                        for(int i=0;i<3;i++)level.setBlockAndUpdate(cell.above(i),Blocks.AIR.defaultBlockState());
+                    }
+                    if(action==9){
+                        var bed=Blocks.BED.red().defaultBlockState().setValue(BedBlock.FACING,Direction.SOUTH);
+                        level.setBlock(pos,bed.setValue(BedBlock.PART,BedPart.FOOT),2);
+                        level.setBlock(pos.south(),bed.setValue(BedBlock.PART,BedPart.HEAD),2);
+                    }else{
+                        var farmer=net.minecraft.world.entity.EntityTypes.VILLAGER.spawn(level,pos,net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                        farmer.setNoAi(true);farmer.setVillagerData(farmer.getVillagerData().withProfession(level.registryAccess(),VillagerProfession.FARMER));
+                    }
+                });
+            });
+            for(boolean pass:new boolean[]{false,true}){
+                String tag="use-"+action+"-"+pass;
+                step(tag,1300,()->{
+                    forceCheckbox(action);
+                    check(VerificationScreen.classify(net.minecraft.world.InteractionHand.MAIN_HAND)==action,"aim: "+mc.hitResult);
+                    var method=Minecraft.class.getDeclaredMethod("startUseItem");method.setAccessible(true);method.invoke(mc);
+                    expect(0,0);check(screen().action==action,"wrong use");
+                });
+                step(tag+"-answer",650,()->{if(pass){click(36,250);expect(0,1);}else screen().onClose();});
+                step(tag+"-effect",2300,()->{
+                    if(action==9){
+                        var server=mc.getSingleplayerServer();var id=mc.player.getUUID();
+                        var respawn=server.submit(()->server.getPlayerList().getPlayer(id).getRespawnConfig()).get(3,java.util.concurrent.TimeUnit.SECONDS);
+                        check(pass?respawn!=null&&respawn.respawnData().pos().equals(target[0].south()):respawn==null,"bed result "+respawn);
+                    }else if(pass){
+                        check(mc.player.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu,"no trade "+mc.gui.screen());
+                        mc.player.closeContainer();
+                    }else check(loaded()&&mc.player.containerMenu==mc.player.inventoryMenu,"trade after cancel");
+                });
+            }
+        }
+        finish();
+    }
+    private void craftChecks(){
+        step("ingredients",300,()->{
+            var server=mc.getSingleplayerServer();var id=mc.player.getUUID();
+            server.execute(()->{
+                var player=server.getPlayerList().getPlayer(id);player.setGameMode(GameType.SURVIVAL);
+                var menu=player.inventoryMenu;
+                menu.getSlot(1).set(new ItemStack(Items.OAK_LOG,3));menu.slotsChanged(menu.getSlot(1).container);menu.broadcastChanges();
+            });
+        });
+        until("open-craft",250,()->mc.player.inventoryMenu.getSlot(0).getItem().is(Items.OAK_PLANKS),()->mc.gui.setScreen(new CraftScreen(mc)));
+        for(String mode:List.of("cancel","change","normal","shift")){
+            var input=mode.equals("shift")?ContainerInput.QUICK_MOVE:ContainerInput.PICKUP;
+            step("craft-"+mode,400,()->{
+                forceCheckbox(7);((CraftScreen)mc.gui.screen()).take(input);expect(0,0);
+                check(screen().action==7,"craft hook");
+            });
+            step("answer-"+mode,650,()->{
+                if(mode.equals("cancel"))screen().onClose();else{click(36,250);expect(0,1);}
+            });
+            until("returned-"+mode,300,()->mc.gui.screen() instanceof CraftScreen,()->{
+                var menu=mc.player.inventoryMenu;
+                check(menu.getCarried().isEmpty()&&menu.getSlot(1).getItem().getCount()==(mode.equals("shift")?2:3),"unexpected craft on return");
+                check(VerificationScreen.waitingFor(7)!=mode.equals("cancel"),"retry state");
+                if(mode.equals("change")){
+                    var stack=menu.getSlot(1).getItem();stack.shrink(1);VerificationScreen.checkRetry();stack.grow(1);
+                    check(!VerificationScreen.waitingFor(7),"changed input kept retry");
+                }else if(!mode.equals("cancel")){
+                    var inv=(CraftScreen)mc.gui.screen();inv.take(input);
+                    check(mc.gui.screen()==inv&&!VerificationScreen.waitingFor(7),"single consumption");
+                    if(mode.equals("normal")){
+                        check(menu.getCarried().is(Items.OAK_PLANKS)&&menu.getCarried().getCount()==4,"cursor output");
+                        mc.gameMode.handleContainerInput(menu.containerId,9,0,ContainerInput.PICKUP,mc.player);
+                    }
+                }
+            });
+        }
+        step("totals",700,()->{
+            var menu=mc.player.inventoryMenu;
+            check(menu.getCarried().isEmpty()&&!menu.getSlot(1).hasItem()&&mc.player.getInventory().countItem(Items.OAK_PLANKS)==12,"3 logs must yield 12 planks");
+            mc.gui.screen().onClose();
+        });
+        finish();
+    }
+    private void mailChecks(String world){
+        step("mail-formal",500,()->{
+            watchMail=true;mailWorld(world);
+            mc.gui.setScreen(new VerificationScreen(null,6,14,()->mailResumes++));
+        });
+        step("mail-check",700,()->{check(screen().action==6,"mail action");mail("CHECK");click(36,250);expect(14,1);});
+        until("mail-question",700,()->panel().phase==0,()->mail("QUESTION"));
+        until("mail-yes",150,()->panel().page.frame.progress()==1,()->{
+            mail("QUESTION");click(100,373);checkMailDelivery();
+        });
+        for(int i=0;i<3;i++){
+            boolean other=i==0,delivery=i==1;
+            String name=other?world+"-other":world;
+            String tag=other?"other":delivery?"original":"again";
+            if(!other)step("mail-save-"+tag,300,()->{
+                check(loaded(),"unexpected screen before disconnect");
+                mc.level.disconnect(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+                mc.disconnectWithSavingScreen();mc.gui.setScreen(new TitleScreen());
+            });
+            until("mail-title-"+tag,500,()->mc.level==null&&mc.getSingleplayerServer()==null&&mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                check(Files.isRegularFile(dir.resolve("game/saves/"+world+"/level.dat")),"original save missing");
+                if(other){
+                    check(Files.notExists(dir.resolve("game/saves/"+name)),"other save exists");
+                    var settings=new LevelSettings(name,GameType.CREATIVE,new LevelSettings.DifficultySettings(Difficulty.PEACEFUL,false,false),false,WorldDataConfiguration.DEFAULT);
+                    mc.createWorldOpenFlows().createFreshLevel(name,settings,new WorldOptions(264L,true,false),WorldPresets::createNormalWorldDimensions,mc.gui.screen());
+                }else{
+                    // Skip only the menu challenge so it cannot enqueue a first-pass milestone.
+                    var policy=VerificationScreen.p;int chance=policy.chance[0];
+                    policy.chance[0]=0;
+                    try{mc.createWorldOpenFlows().openWorld(world,()->mc.gui.setScreen(new TitleScreen()));}
+                    finally{policy.chance[0]=chance;}
+                    allowLetter=delivery;
+                }
+            });
+            if(other)until("mail-other-welcome",0,()->mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null&&v.panel.welcome.ready(),()->{
+                check(panel().welcome.events==0,"expected fresh welcome");click(180,436);
+            });
+            if(delivery){
+                until("mail-auto-letter",0,()->mc.gui.screen() instanceof VerificationScreen v&&v.panel.kind==14&&v.panel.rendered,()->{
+                    mailWorld(world);mail("LETTER");
+                });
+                step("mail-visible",700,()->{mail("LETTER");shot("delivered");});
+                step("mail-escape",100,()->{mail("LETTER");screen().keyPressed(new KeyEvent(KEY_ESCAPE,27,0));});
+            }
+            until("mail-loaded-"+tag,0,this::loaded,()->{allowLetter=false;mailWorld(name);});
+            step("mail-stable-"+tag,2000,()->{check(loaded(),"unexpected screen: "+tag);checkMailDelivery();});
+        }
+        finish();
+    }
     private void mailBranches(){
+        selectProvider(14);
         for(String branch:List.of("no","cancel")){
             step(branch+"-open",350,()->{expect(-1,0);practice(14);mail("CHECK");});
             step(branch+"-check",350,()->{click(36,250);expect(14,1);});
@@ -322,12 +562,19 @@ public final class Probe {
         }
         return p.phase==3;
     }
+    private void selectProvider(int kind){
+        int brand=TrustBook.brand(kind);
+        until("provider-for-"+kind,0,()->panel().rendered&&panel().page.frame.progress()==1,()->{
+            if(panel().brand!=brand)center(ConsoleLayout.tab(true,brand));
+            check(panel().brand==brand,"provider tab "+kind);
+        });
+        until("provider-ready-"+kind,0,()->panel().rendered&&panel().page.options==1,()->{});
+    }
     private void practice(int kind){
         practice(kind,kind==15?Puzzle.Theme.CAVE:kind==27?Puzzle.Theme.COPPER:Puzzle.Theme.CLASSIC);
     }
     private void practice(int kind,Puzzle.Theme theme){
         int b=TrustBook.brand(kind);
-        center(ConsoleLayout.tab(true,b));
         check(panel().brand==b,"brand");
         int slot=-1;
         for(int i=0;i<Panel.PRACTICE[b].length;i++){
@@ -534,7 +781,12 @@ public final class Probe {
             case 38,39,40,41,42,43,44,45,46,47,48,49 -> expansion(k);
             case 66 -> {int first=c.indexOf(0);var e=event(g.x(first),g.y(first));screen().mouseClicked(e,false);
                 var boots=event(46,131);screen().mouseDragged(boots,boots.x()-e.x(),boots.y()-e.y());screen().mouseReleased(boots);tile((first+1)%3);tile((first+2)%3);}
-            case 67 -> {tile(q.workshop.side(7));tile(q.workshop.side(2));}
+            case 67 -> {
+                for(int i=0;i<25;i++)if(i!=12){
+                    if(c.get(i)==3)tile(i);
+                    if(c.get(i)!=(Workshop.ring(i)?1:0))tile(i);
+                }
+            }
             case 68 -> {int d=c.get(q.workshop.side(11))==4?1:-1;for(int j:new int[]{7,7+d,12+d,17+d,17,22})tile(q.workshop.side(j));}
             case 69 -> {int water=c.get(5)==0?0:3;dragTile(8,water);dragTile(9,3-water);}
             case 70 -> {
@@ -549,6 +801,7 @@ public final class Probe {
     }
     private int capturedRound,observedSlides;
     private void row(int i){
+        selectProvider(i);
         if(i==14)mailBranches();
         step("row-"+i,350,()->{
             expect(-1,0);check(panel().tab==3,"tab");
@@ -582,7 +835,8 @@ public final class Probe {
             step("counter",350,()->{click(215,310);expect(13,3);});
         }else if(i==14){
             step("check",0,()->{mail("CHECK");click(36,250);expect(14,1);});
-            until("yes",700,()->panel().phase==0,()->{mail("QUESTION");click(100,373);mail("LETTER");perf.scene="letter-animation";});
+            until("yes-question",700,()->panel().phase==0,()->mail("QUESTION"));
+            until("yes",100,()->panel().page.frame.progress()==1,()->{mail("QUESTION");click(100,373);mail("LETTER");perf.scene="letter-animation";});
             step("letter",700,()->{perf.scene=null;mail("LETTER");shot("suspension");});
             step("appeal",0,()->{mail("LETTER");click(265,450);mail("APPEAL");});
             step("appeal-shot",450,()->{mail("APPEAL");shot("mail-appeal");});
@@ -893,6 +1147,17 @@ public final class Probe {
             step("verify",100,()->{expect(1,0);cache("end",on,false,true);shot("image");});
             finish();return;
         }
+        if("1".equals(System.getenv("HV_QA_COPY"))){
+            until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                perf=new Timings(false);
+                VerificationScreen.p.systemFont="1".equals(System.getenv("HV_QA_SYSTEM_FONT"));
+                mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
+                log("systemFont="+VerificationScreen.p.systemFont+" pixels="+mc.getWindow().getWidth()+"x"+mc.getWindow().getHeight());
+            });
+            step("practice",750,()->consoleTab(3));
+            for(int id:new int[]{0,1,19,20,33,36,39,41,44,46,54,57,58,59,61,62,64,66,67,68})row(id);
+            finish();return;
+        }
         if(Files.exists(dir.resolve("practice-pages"))){
             until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
                 perf=new Timings(false);
@@ -902,6 +1167,7 @@ public final class Probe {
             step("entries",850,()->{check(panel().tab==3,"practice tab");shot("practice");});
             for(int id:new int[]{1,2,3,7,5,4,8,9})row(id);
             for(int id:new int[]{15,27})for(var theme:new Puzzle.Theme[]{id==15?Puzzle.Theme.CAVE:Puzzle.Theme.COPPER,Puzzle.Theme.CLASSIC}){
+                selectProvider(id);
                 String name=id+"-"+theme;
                 step("open-"+name,600,()->{practice(id,theme);expect(id,0);});
                 step("shot-"+name,750,()->{check(panel().game.q.theme==theme,name);shot(name);});
@@ -912,6 +1178,7 @@ public final class Probe {
             step("bedrock",500,()->center(ConsoleLayout.tab(true,1)));
             step("bedrock-menu",800,()->{check(panel().brand==1,"brand");shot("bedrock");});
             for(var theme:new Puzzle.Theme[]{Puzzle.Theme.CLASSIC,Puzzle.Theme.WATERLOGGED,Puzzle.Theme.VERTICAL}){
+                selectProvider(35);
                 String name="35-"+theme;
                 step("open-"+name,600,()->{practice(35,theme);expect(35,0);});
                 step("shot-"+name,750,()->{check(panel().game.q.theme==theme,name);shot(name);});
@@ -925,12 +1192,53 @@ public final class Probe {
             step("finish-practice",600,()->{Files.writeString(dir.resolve("complete.txt"),"Practice pages");done=true;mc.stop();});
             return;
         }
+        if("1".equals(System.getenv("HV_QA_DRAG"))){
+            until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                perf=new Timings(false);mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
+            });
+            int[] failures={0};
+            for(int kind:new int[]{32,22,31,28}){
+                PuzzlePanel[] original=new PuzzlePanel[1];
+                MouseButtonEvent[] cursor=new MouseButtonEvent[1];
+                step("open-"+kind,650,()->{VerificationScreen.p.settings[5]=0;panel().start(kind);});
+                until("hold-"+kind,650,()->switch(kind){case 32->panel().enderman.ready();case 28->panel().game.animalsReady();default->true;},()->{
+                    var g=original[0]=panel().game;
+                    cursor[0]=kind==32?event(49,280):event(g.x(0),g.y(0));
+                    screen().mouseClicked(cursor[0],false);
+                    check(kind==32?g.q.gesture.dragging:g.q.held==0,"not held "+kind);
+                    VerificationScreen.p.settings[5]=1;
+                });
+                for(int n=1;n<=6;n++){
+                    int offset=n;
+                    step("drag-"+kind+"-"+n,250,()->{
+                        var g=original[0];var from=cursor[0];
+                        var to=kind==32?event(49,280-offset*12):event(g.x(0)+offset*4,g.y(0));
+                        screen().mouseDragged(to,to.x()-from.x(),to.y()-from.y());cursor[0]=to;
+                    });
+                }
+                step("active-"+kind,100,()->{
+                    var g=original[0];boolean active=panel().game==g&&(kind==32?g.q.gesture.dragging:g.q.held==0);
+                    log(kind+" active="+active);if(!active)failures[0]++;
+                    original[0]=panel().game;
+                });
+                step("idle-"+kind,1100,()->{
+                    boolean expired=panel().game!=original[0];log(kind+" idleReset="+expired);
+                    check(expired,"held still did not expire "+kind);
+                    long last=panel().last;
+                    screen().mouseDragged(event(10,10),-1,-1);screen().mouseReleased(cursor[0]);
+                    check(panel().last==last,"unheld input extended timer "+kind);
+                });
+            }
+            step("drag-results",0,()->check(failures[0]==0,"active resets="+failures[0]));
+            finish();return;
+        }
         if(Files.exists(dir.resolve("gaze-page"))){
             until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
                 check(mc.level==null,"world loaded");perf=new Timings(false);
                 mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
             });
             step("practice",750,()->consoleTab(3));
+            selectProvider(32);
             step("open-gaze",750,()->{practice(32);expect(32,0);});
             until("gaze",750,()->panel().enderman.ready(),()->{
                 var gaze=panel().game.q.gesture;
@@ -953,6 +1261,7 @@ public final class Probe {
                 check(((Map<?,?>)field(panel(),"previews")).isEmpty(),"test previews on dashboard");shot("dashboard");
             });
             step("practice",100,()->consoleTab(3));
+            selectProvider(37);
             step("open-pigs",750,()->{practice(37);expect(37,0);});
             until("pigs",750,()->panel().pigs.ready(),()->{
                 var pigs=panel().pigs;
@@ -1020,6 +1329,137 @@ public final class Probe {
             step("cleared",400,()->shot("cleared"));
             finish();return;
         }
+        if("1".equals(System.getenv("HV_QA_SOURCES"))){
+            until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                perf=new Timings(false);mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
+            });
+            step("round-sources",750,()->{
+                String file="round-sources.tsv";
+                Files.writeString(dir.resolve(file),"expectedPercent\tkind\tstage\tslot\tasset\tactualReal\tselectedReal\n");
+                var p=panel();var policy=VerificationScreen.p;
+                int empty=policy.settings[4],idle=policy.settings[5];
+                for(int k:new int[]{1,2})for(int percent:new int[]{0,100}){
+                    policy.settings[4]=0;policy.realPercent=percent;p.start(k);p.total=2;
+                    inspectAssets(k,percent,1,file);
+                    if(k==2){
+                        while(p.required!=0){p.replace(Integer.numberOfTrailingZeros(p.required));inspectAssets(k,percent,2,file);}
+                    }
+                    policy.realPercent=100-percent;
+                    p.result(false);p.due=0;p.update();check(p.real==(percent==100)&&p.round==1,"retry source");
+                    inspectAssets(k,percent,3,file);
+                    policy.settings[4]=100;policy.settings[5]=1;p.last-=2000;p.update();
+                    check(p.required==0&&p.real==(percent==100)&&p.round==1,"idle empty source");
+                    inspectAssets(k,percent,4,file);
+                    p.result(true);check(p.round==2,"next round");inspectAssets(k,100-percent,5,file);
+                }
+                policy.settings[4]=empty;policy.settings[5]=idle;policy.realPercent=100;
+                p.start(23);check(!p.real,"block-only source");policy.realPercent=30;p.start(-1);
+            });
+            step("practice-tab",500,()->consoleTab(3));
+            sources();finish();return;
+        }
+        if("1".equals(System.getenv("HV_QA_SETTINGS"))){
+            int[] errors={0};
+            until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                mc.options.renderDistance().set(32);
+                perf=new Timings(false);mc.gui.setScreen(new VerificationScreen(mc.gui.screen(),-1,-1,null));
+            });
+            step("enter-options",750,()->{
+                consoleTab(2);int old=panel().draft.enabled[3];
+                click(640,ConsoleLayout.row(false,3).midY());
+                log("before paint changed="+(old!=panel().draft.enabled[3]));
+                if(old!=panel().draft.enabled[3])errors[0]++;
+            });
+            step("transparent-toggle",0,()->{
+                check(panel().page.optionOpacity(3)==0,"not transparent");
+                int old=panel().draft.enabled[3];click(640,ConsoleLayout.row(false,3).midY()+3);
+                log("hidden changed="+(old!=panel().draft.enabled[3]));
+                if(old!=panel().draft.enabled[3])errors[0]++;
+            });
+            step("edit-cancel",700,()->{
+                click(620,ConsoleLayout.row(false,8).midY());check(panel().editingNumber(),"focus");
+                panel().typeDigit('4');panel().typeDigit('2');
+                screen().keyPressed(new KeyEvent(KEY_RIGHT,KEYCODE_RIGHT,MOD_SHIFT));
+                screen().keyPressed(new KeyEvent(KEY_ESCAPE,27,0));
+                log("after escape="+panel().draft.realPercent);
+                if(panel().editingNumber()||panel().draft.realPercent!=30)errors[0]++;
+            });
+            step("edit-commit",250,()->{
+                click(620,ConsoleLayout.row(false,8).midY());panel().typeDigit('4');panel().typeDigit('2');
+                screen().keyPressed(new KeyEvent(KEY_RIGHT,KEYCODE_RIGHT,MOD_SHIFT));
+                screen().keyPressed(new KeyEvent(KEY_RETURN,KEYCODE_RETURN,0));
+                check(panel().draft.realPercent==52&&VerificationScreen.p.realPercent==30,"enter");
+                center(Hit.SAVE);check(LocalData.load().config.realPercent==52,"save");
+                center(Hit.RESTORE);check(panel().draft.realPercent==30,"restore");
+                Files.setAttribute(LocalData.path,"dos:readonly",true);
+                try{center(Hit.SAVE);check(VerificationScreen.p.realPercent==52&&LocalData.load().config.realPercent==52&&panel().draft.realPercent==30,"failed save");}
+                finally{Files.setAttribute(LocalData.path,"dos:readonly",false);}
+                click(464,470);check(panel().draft.realPercent==52,"cancel");
+                check(errors[0]==0,"settings errors="+errors[0]);
+            });
+            step("practice-tab",500,()->consoleTab(3));
+            step("before-practice-paint",700,()->{
+                center(ConsoleLayout.tab(true,3));center(panel().practiceCell(0));
+                expect(-1,0);
+            });
+            for(int id:new int[]{53,56,67}){
+                selectProvider(id);
+                step("practice-"+id,750,()->{practice(id);expect(id,0);});
+                step("inspect-"+id,750,()->{
+                    var q=panel().game.q;
+                    if(id==56){check(q.survival.solution.size()>1,"expected multiple gates");log("gate slots="+q.survival.solution);}
+                    else log(id+" cells="+q.cells+" answer="+(id==53?q.survival.variant+1:Workshop.levels(q.cells)));
+                    shot("practice-"+id);
+                });
+                step("solve-"+id,300,()->{
+                    var q=panel().game.q;
+                    if(id==67){
+                        int count=Collections.frequency(q.cells,1);check(count>=4&&count<=9,"initial shelves");
+                        tile(12);check(q.cells.get(12)==2,"center changed");
+                        for(int i=0;i<25;i++)if(i!=12){
+                            if(q.cells.get(i)!=0)tile(i);
+                            tile(i);check(q.cells.get(i)==1,"placement "+i);
+                            tile(i);check(q.cells.get(i)==0,"removal "+i);
+                        }
+                    }else if(id==56){
+                        int one=q.survival.solution.getFirst();
+                        tile(one);check(!q.correct(),"one gate accepted");tile(one);
+                    }else{
+                        int wrong=q.cells.indexOf((q.survival.variant+1)%4);
+                        tile(wrong);check(!q.correct(),"wrong villager accepted");tile(wrong);
+                    }
+                    puzzle(id);
+                });
+                until("return-"+id,0,()->panel().kind==-1,()->{});
+            }
+            for(int id:new int[]{16,35,37,58,64,65}){
+                selectProvider(id);
+                step("moved-"+id,300,()->{practice(id);expect(id,0);});
+                step("moved-view-"+id,700,()->shot("practice-"+id));
+                step("moved-back-"+id,100,()->screen().onClose());
+            }
+            step("round-settings",600,()->{
+                var policy=VerificationScreen.p;
+                policy.low[0]=policy.high[0]=2;policy.low[4]=policy.high[4]=3;
+                for(int id:new int[]{16,35,37,53,58,64,65}){
+                    var view=new VerificationScreen(mc.gui.screen(),4,id,null);
+                    int expected=id==16?3:id==35||id==37?2:1;
+                    check(view.panel.total==expected,"rounds "+id);view.panel.close();
+                }
+            });
+            step("reload",650,()->mc.reloadResourcePacks());
+            until("after-reload",1200,()->mc.gui.overlay()==null,()->{check(panel().rendered,"missing console");shot("reload");});
+            step("archive",450,()->{
+                var book=TrustBook.clear(dir.resolve("display.dat"));
+                var f=TrustPanel.class.getDeclaredField("book");f.setAccessible(true);f.set(null,book);
+                mc.gui.setScreen(VerificationScreen.archive(null));
+            });
+            step("archive-overview",800,()->shot("archive-overview"));
+            step("archive-badges",300,()->archiveTab(2));
+            step("badge-labels",800,()->shot("badges"));
+            step("archive-close",300,()->click(685,32));
+            finish();return;
+        }
         if(Files.exists(dir.resolve("rapid-pages"))){
             until("menu",1000,()->mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
                 perf=new Timings(false);
@@ -1027,7 +1467,14 @@ public final class Probe {
                 mc.gui.setScreen(console);
             });
             step("slider-tab",700,()->{defaults();consoleTab(2);});
-            step("animated-slider",65,()->{
+            step("hidden-slider",0,()->{
+                var p=panel();
+                check(p.rendered&&p.page.optionOpacity(4)==0,"expected hidden slider");
+                int initial=p.draft.settings[0];
+                click(initial<50?550:425,ConsoleLayout.row(false,4).midY()+3);
+                check(p.draft.settings[0]==initial,"invisible slider accepted input");
+            });
+            until("animated-slider",0,()->panel().page.optionOpacity(4)>.1f,()->{
                 var bounds=ConsoleLayout.row(false,4);
                 int x=550;
                 while(x>490&&Math.round((panel().page.dragX(bounds,x)-411)/1.55f)==Math.round((x-411)/1.55f))x--;
@@ -1146,6 +1593,58 @@ public final class Probe {
             var settings=new LevelSettings(world,GameType.CREATIVE,new LevelSettings.DifficultySettings(Difficulty.PEACEFUL,false,false),false,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel(world,settings,new WorldOptions(263L,true,false),WorldPresets::createNormalWorldDimensions,mc.gui.screen());
         });
+        boolean welcomeRetry="1".equals(System.getenv("HV_QA_WELCOME_RETRY"));
+        if(welcomeRetry){
+            int[] interrupted={0};
+            var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+            var stone=net.minecraft.world.level.block.Blocks.STONE;
+            var target=new net.minecraft.core.BlockPos[1];
+            for(String tag:List.of("mine","place","invalidate-mine","invalidate-place")){
+                boolean invalidate=tag.startsWith("invalidate");
+                int action=tag.endsWith("place")?5:4;
+                until("prepare-"+tag,0,()->mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null&&!v.panel.welcome.ready(),()->{
+                    mc.gui.setScreen(null);mc.player.hurtTime=100;
+                    var direction=switch(tag){
+                        case "mine"->net.minecraft.core.Direction.SOUTH;
+                        case "place"->net.minecraft.core.Direction.EAST;
+                        case "invalidate-mine"->net.minecraft.core.Direction.WEST;
+                        default->net.minecraft.core.Direction.NORTH;
+                    };
+                    var pos=target[0]=mc.player.blockPosition().relative(direction,3).above();
+                    var toward=direction.getOpposite();
+                    var delta=net.minecraft.world.phys.Vec3.atCenterOf(pos).subtract(mc.player.getEyePosition());
+                    mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));
+                    mc.player.setXRot((float)Math.toDegrees(Math.atan2(-delta.y,delta.horizontalDistance())));
+                    var server=mc.getSingleplayerServer();server.execute(()->{
+                        for(int i=1;i<=2;i++)server.overworld().setBlockAndUpdate(pos.relative(toward,i),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                        server.overworld().setBlockAndUpdate(pos,stone.defaultBlockState());
+                    });
+                });
+                step("trigger-"+tag,1000,()->{
+                    check(loaded()&&mc.player.hurtTime>0,"notice during hurt");
+                    check(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult b&&target[0].equals(b.getBlockPos()),"aim expected="+target[0]+" actual="+mc.hitResult.getLocation());
+                    mc.player.hurtTime=0;
+                    mc.player.setItemInHand(hand,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STONE));
+                    VerificationScreen.p.resetSession();VerificationScreen.p.chance[action]=100;
+                    var method=Minecraft.class.getDeclaredMethod(action==4?"startAttack":"startUseItem");method.setAccessible(true);method.invoke(mc);
+                    check(screen().action==action,"wrong interception");
+                });
+                step("pass-"+tag,400,()->screen().finish());
+                step("consume-"+tag,950,()->{
+                    boolean waiting=VerificationScreen.waitingFor(action);
+                    log(tag+" waiting="+waiting+" screen="+mc.gui.screen());
+                    if(!waiting||!loaded()){interrupted[0]++;return;}
+                    if(invalidate){mc.player.hurtTime=60;mc.player.setYRot(mc.player.getYRot()+120);return;}
+                    var method=Minecraft.class.getDeclaredMethod(action==4?"startAttack":"startUseItem");method.setAccessible(true);method.invoke(mc);
+                    check(!VerificationScreen.waitingFor(action)&&mc.gui.screen()==null,"retry blocked");
+                    var pos=target[0];check(action==4?mc.level.getBlockState(pos).isAir():mc.level.getBlockState(pos.west()).is(stone),"missing block effect");
+                });
+                if(invalidate)step("invalidated-"+tag,600,()->{
+                    check(loaded()&&!VerificationScreen.waitingFor(action)&&mc.player.hurtTime>0,"invalid target or hurt");mc.player.hurtTime=0;
+                });
+            }
+            step("no-interruptions",0,()->check(interrupted[0]==0,"welcome interruptions="+interrupted[0]));
+        }
         if(Files.exists(dir.resolve("welcome-test"))){
             until("interrupt",0,()->mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null&&v.panel.welcome.remaining()<4300,()->{
                 check(!panel().welcome.ready(),"already acknowledged");
@@ -1165,6 +1664,10 @@ public final class Probe {
         until("welcome-ready",0,()->panel().welcome.ready(),()->check(panel().welcome.remaining()==0,"timer"));
         step("welcome-enabled",150,()->shot("enabled"));
         step("welcome-close",100,()->click(180,436));
+        if(welcomeRetry){
+            until("welcome-dismissed",0,()->!(mc.gui.screen() instanceof VerificationScreen v)||v.panel.welcome==null||v.panel.welcome.events!=0,()->{});
+            milestone(TrustBook.Event.FIRST,"retry-first");
+        }
         until("ready",0,this::loaded,()->{
             // Frame is the only installed probe. Submit is required for GPU samples.
             perf=new Timings(false);
@@ -1173,6 +1676,128 @@ public final class Probe {
             Files.writeString(dir.resolve("device.txt"),gpu.name()+" "+gpu.backendName()+" "+mc.getWindow().getWidth()+"x"+mc.getWindow().getHeight()+" chunks="+mc.options.getEffectiveRenderDistance());
         });
         // Defer constructing the gameplay action queue until world loading is over.
+        if(welcomeRetry){finish();return;}
+        if("1".equals(System.getenv("HV_QA_WORLD"))){useWorldChecks();return;}
+        if("1".equals(System.getenv("HV_QA_MENU"))){menuChecks(world);return;}
+        if("1".equals(System.getenv("HV_QA_CRAFT"))){craftChecks();return;}
+        if("1".equals(System.getenv("HV_QA_MAIL"))){mailChecks(world);return;}
+        if("1".equals(System.getenv("HV_QA_POLICY"))){policyChecks();return;}
+        if("1".equals(System.getenv("HV_QA_DAMAGE"))){damageChecks();return;}
+        if("1".equals(System.getenv("HV_QA_COUNTER"))){
+            Path file=dir.resolve("game/saves/"+world+"/humanverification/"+mc.getUser().getProfileId()+".dat");
+            for(int n=0;n<4;n++){
+                int round=n;
+                until("counter-open-"+n,450,this::loaded,()->{
+                    VerificationScreen.p.settings[5]=0;
+                    mc.gui.setScreen(new VerificationScreen(null,4,13,null));
+                });
+                if(n==0){
+                    step("human",650,()->{
+                        click(36,219);check(challenge().attempts==1,"human click");
+                        VerificationScreen.p.settings[5]=1;
+                    });
+                    step("timeout",1300,()->{
+                        expect(13,0);check(challenge().attempts==0,"question did not reset");
+                        VerificationScreen.p.settings[5]=0;
+                    });
+                }
+                step("bot-"+n,650,()->click(30,264));
+                step("counter-"+n,300,()->{click(215,310);expect(13,3);});
+                if(n==0)until("notice",0,()->mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null&&v.panel.rendered&&v.panel.welcome.ready(),()->click(180,436));
+                until("counter-check-"+n,500,this::loaded,()->{
+                    var disk=TrustBook.load(file,new long[7]);
+                    log("passed="+disk.progress(20)+" direct="+disk.progress(21)+" earned="+disk.earned(21));
+                    for(var book:List.of(disk,TrustPanel.currentBook())){
+                        check(book.progress(20)==round+1,"normal count");
+                        check(book.progress(21)==round&&book.earned(21)==(round==3),"direct count");
+                    }
+                });
+            }
+            finish();return;
+        }
+        if("1".equals(System.getenv("HV_QA_ARCHIVE"))){
+            Path file=dir.resolve("game/saves/"+world+"/humanverification/"+mc.getUser().getProfileId()+".dat");
+            step("client-config",100,()->{
+                Path config=dir.resolve("game/config/human-verification-client.json");
+                Path legacy=config.resolveSibling("humanverification.json");
+                check(LocalData.path.toAbsolutePath().normalize().equals(config.toAbsolutePath().normalize()),"config path");
+                check(Files.notExists(legacy),"old config generated");
+                var sample=new LocalData();sample.history[0]=41;
+                Files.writeString(legacy,LocalData.gson.toJson(sample));
+                if(Files.exists(config))Files.move(config,dir.resolve("initial.json"));
+                var migrated=LocalData.load();check(migrated.history[0]==41,"legacy read");
+                migrated.history[0]=42;check(migrated.save()&&LocalData.load().history[0]==42,"new config priority");
+                Files.setAttribute(config,"dos:readonly",true);
+                try{migrated.history[0]=43;check(!migrated.save()&&LocalData.load().history[0]==42,"failed config save");}
+                finally{Files.setAttribute(config,"dos:readonly",false);}
+                try(var files=Files.newDirectoryStream(config.getParent(),"hv-*.tmp")){check(!files.iterator().hasNext(),"config temp");}
+                Files.move(legacy,dir.resolve("legacy.json"));
+            });
+            step("deny-write",500,()->{
+                TrustBook.clear(file);archive=Files.readAllBytes(file);
+                Files.setAttribute(file,"dos:readonly",true);
+                TrustPanel.record(0,1,false,20,false,4,false,-1);
+            });
+            milestone(TrustBook.Event.FIRST,"dirty-first");
+            for(String destination:List.of(world+"-other",world)){
+                boolean fresh=!destination.equals(world);
+                step("before-switch",800,this::readServerAwards);
+                until("check-before-switch",0,()->serverAwards.isDone(),()->{
+                    log("server="+serverAwards.join()+" client="+hvAwards());
+                    check(Arrays.equals(archive,Files.readAllBytes(file)),"original changed");
+                    check(TrustPanel.currentBook().earned(0)==fresh,"memory");
+                    check(serverAwards.join()==0&&hvAwards()==0,"unsaved awards sent");
+                    mc.level.disconnect(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+                    mc.disconnectWithSavingScreen();mc.gui.setScreen(new TitleScreen());
+                });
+                until("switch-open",1000,()->mc.level==null&&mc.gui.screen() instanceof TitleScreen&&mc.gui.overlay()==null,()->{
+                    if(fresh){
+                        var settings=new LevelSettings(destination,GameType.CREATIVE,new LevelSettings.DifficultySettings(Difficulty.PEACEFUL,false,false),false,WorldDataConfiguration.DEFAULT);
+                        mc.createWorldOpenFlows().createFreshLevel(destination,settings,new WorldOptions(264L,true,false),WorldPresets::createNormalWorldDimensions,mc.gui.screen());
+                    }else{
+                        seedCheckbox();mc.createWorldOpenFlows().openWorld(world,()->mc.gui.setScreen(new TitleScreen()));expect(0,0);
+                    }
+                });
+                if(fresh)until("other-notice",0,()->mc.gui.screen() instanceof VerificationScreen v&&v.panel.welcome!=null&&v.panel.welcome.ready(),()->click(180,436));
+                else step("rejoin-checkbox",700,()->{VerificationScreen.rng.setSeed(0);click(36,250);expect(0,1);});
+                until("joined",500,this::loaded,()->{});
+            }
+            step("reconnected",1000,()->{readServerAwards();mc.gui.setScreen(VerificationScreen.archive(null));});
+            until("retry",750,()->serverAwards.isDone(),()->{
+                trust(0);check((boolean)field(panel().trust,"dirty")&&TrustPanel.currentBook().earned(0),"lost dirty book");
+                check(Arrays.equals(archive,Files.readAllBytes(file))&&serverAwards.join()==0&&hvAwards()==0,"dirty reconnect");
+                Files.setAttribute(file,"dos:readonly",false);click(80,469);
+                check(!(boolean)field(panel().trust,"dirty"),"retry failed");
+            });
+            step("close-retried",500,()->click(685,32));
+            until("after-retry",1000,this::loaded,this::readServerAwards);
+            until("saved",0,()->serverAwards.isDone(),()->{
+                check(TrustBook.load(file,new long[7]).earned(0),"retry disk");
+                log("retry server="+serverAwards.join()+" client="+hvAwards());
+                check(serverAwards.join()>0&&hvAwards()==serverAwards.join(),"retry awards");mc.gui.setScreen(VerificationScreen.archive(null));
+            });
+            step("options",600,()->click(634,27));
+            step("erase",700,()->{trust(5);click(550,469);});
+            step("confirm",500,()->click(550,469));
+            step("close-cleared",500,()->click(685,32));
+            until("after-clear",1000,this::loaded,this::readServerAwards);
+            until("revoked",0,()->serverAwards.isDone(),()->{
+                var root=net.minecraft.resources.Identifier.fromNamespaceAndPath("humanverification","trust/award_0");
+                check(!TrustBook.load(file,new long[7]).earned(0)&&!TrustPanel.currentBook().earned(0)&&serverAwards.join()==0&&mc.getConnection().getAdvancements().get(root)==null,"clear");
+            });
+            finish();return;
+        }
+        if("1".equals(System.getenv("HV_QA_USE"))){
+            var lever=new UseCheck.Lever();
+            step("lever-setup",500,()->lever.place(mc));
+            step("lever-click",1500,()->{check(lever.aimed(mc),"lever aim: "+mc.hitResult);lever.click(mc);});
+            step("lever-pass",500,()->screen().finish());
+            milestone(TrustBook.Event.FIRST,"lever-first");
+            until("lever-powered",500,this::loaded,()->check(lever.powered(mc),"lever did not activate"));
+            step("lever-stable",500,()->check(lever.powered(mc),"lever toggled back"));
+            step("use-continuation",500,()->UseCheck.run(mc,dir));
+            finish();return;
+        }
         if(Files.exists(dir.resolve("welcome-test"))){
             step("h",500,()->KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard.h")));
             until("archive",0,()->mc.gui.screen() instanceof VerificationScreen,()->trust(0));
@@ -1423,6 +2048,173 @@ public final class Probe {
         }
         step("schedule",0,()->scheduleWorld(world));
     }
+    private void policyChecks(){
+        var policy=VerificationScreen.p;
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        step("legacy-weights",200,()->{
+            var old=new LocalData();old.config.enabled=new int[]{0,0,0,0,1,0,0};
+            for(int i=0;i<10;i++)old.config.weights[i]=new int[]{100,0,0,0,0,0,0};
+            old.config.settings[1]=1;
+            for(int a:new int[]{4,5})old.config.chance[a]=100;
+            var json=LocalData.gson.toJsonTree(old).getAsJsonObject();
+            json.getAsJsonObject("config").remove("realPercent");
+            Files.writeString(LocalData.path,json.toString(),StandardOpenOption.CREATE_NEW);
+            var loaded=LocalData.load();check(!loaded.broken&&loaded.config.realPercent==30,"legacy load");
+            policy.apply(loaded.config);
+            check(java.util.Arrays.equals(policy.enabled,new int[]{0,1,0,0}),"legacy brand");
+        });
+        for(int a:new int[]{4,5}){
+            step("fallback-"+a,500,()->{
+                policy.resetSession();VerificationScreen.discardRetry();
+                policy.enabled[1]=0;check(!blockRequest(a,hand),"all disabled");
+                policy.enabled[1]=1;check(blockRequest(a,hand)&&screen().action==a&&Challenge.provider(panel().kind)==1,"fallback");
+            });
+            step("cancel-"+a,500,()->screen().onClose());
+            until("pending-"+a,500,this::loaded,()->{
+                check(policy.pending==(1<<a),"pending action");
+                policy.chance[a]=1;VerificationScreen.rng.setSeed(42);
+                check(blockRequest(a,hand)&&screen().action==a,"pending bypass");
+            });
+            step("pass-"+a,500,()->screen().finish());
+            if(a==4)milestone(TrustBook.Event.FIRST,"policy-first");
+            until("cooldown-"+a,500,this::loaded,()->{
+                VerificationScreen.discardRetry();policy.chance[a]=100;
+                check(policy.pending==0&&policy.cooldown>VerificationScreen.now(),"success cooldown");
+                check(!blockRequest(4,hand)&&!blockRequest(5,hand),"cooldown bypass");
+            });
+        }
+        for(int a:new int[]{4,5})step("streak-"+a,500,()->{
+            policy.resetSession();policy.chance[a]=5;
+            for(int n=0;n<=9;n++){
+                policy.last[a]=VerificationScreen.now()-200;policy.gap[a]=200;
+                VerificationScreen.rng.setSeed(42);
+                check(!blockRequest(a,hand)&&policy.streak[a]==n+1&&policy.streak[9-a]==0,"independent streak "+n);
+            }
+            long seed=0;
+            while(true){double roll=new java.util.Random(seed).nextDouble(100);if(roll>=10&&roll<15)break;seed++;}
+            VerificationScreen.rng.setSeed(seed);policy.last[a]=VerificationScreen.now()-200;
+            check(blockRequest(a,hand)&&screen().action==a,"triple boost");
+            screen().onClose();
+        });
+        finish();
+    }
+    private boolean blockRequest(int action,net.minecraft.world.InteractionHand hand){
+        mc.player.setItemInHand(hand,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STONE));
+        var pos=mc.player.blockPosition().below();
+        mc.hitResult=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),net.minecraft.core.Direction.UP,pos,false);
+        if(action==4)return VerificationScreen.mine(true);
+        check(VerificationScreen.classify(hand)==5,"placement target");
+        return VerificationScreen.use(hand,5);
+    }
+    private void damageChecks(){
+        int[] missed={0}, resumed={0};
+        step("private-pause",200,()->{
+            mc.gui.setScreen(new VerificationScreen(null,4,0,()->resumed[0]++));
+            check(screen().isPauseScreen(),"private world not paused");
+        });
+        step("lan-mode",450,()->{
+            check(mc.isPaused(),"private tick");
+            var server=mc.getSingleplayerServer();
+            var scope=server.getClass().getDeclaredField("multiplayerScope");scope.setAccessible(true);
+            scope.set(server,net.minecraft.server.MinecraftServer.MultiplayerScope.LAN);
+            check(!screen().isPauseScreen(),"LAN paused");mc.gui.setScreen(null);
+        });
+        for(String kind:List.of("event","health")){
+            step("repeat-"+kind,600,()->{
+                check(!mc.isPaused()&&loaded(),"LAN tick");
+                var player=mc.player;var listener=mc.getConnection();
+                var packet=new net.minecraft.network.protocol.game.ClientboundDamageEventPacket(player,player.damageSources().generic());
+                listener.handleDamageEvent(packet);
+                mc.gui.setScreen(new VerificationScreen(null,4,0,()->resumed[0]++));
+                int before=player.hurtTime;float hp=player.getHealth();
+                if(kind.equals("event")){
+                    screen().finish();
+                    listener.handleDamageEvent(packet);
+                }
+                else listener.handleSetHealth(new net.minecraft.network.protocol.game.ClientboundSetHealthPacket(hp-1,20,5));
+                log(kind+" hurtTime="+before+"->"+player.hurtTime+" hp="+hp+"->"+player.getHealth());
+                check(before==10&&player.hurtTime==before,"not consecutive");
+            });
+            step("result-"+kind,250,()->{
+                log(kind+" interrupted="+(mc.gui.screen()==null));
+                if(mc.gui.screen()!=null){missed[0]++;mc.gui.setScreen(null);}
+                else{
+                    var p=VerificationScreen.p;long now=VerificationScreen.now();
+                    check(p.protection>now+29000&&p.protection<=now+30000,"default protection");
+                    p.chance[4]=100;
+                    check(p.request(4,p.protection-1,VerificationScreen.rng)<0&&p.request(4,p.protection,VerificationScreen.rng)>=0,"protection boundary");
+                }
+                VerificationScreen.p.resetSession();
+            });
+        }
+        step("repeat-results",0,()->check(missed[0]==0&&resumed[0]==0&&TrustPanel.currentBook().get(0).hurt()==2,"missed="+missed[0]));
+        step("control",600,()->{
+            mc.gui.setScreen(new VerificationScreen(null,4,0,()->resumed[0]++));
+            mc.getConnection().handleSetHealth(new net.minecraft.network.protocol.game.ClientboundSetHealthPacket(20,20,5));
+            var other=new net.minecraft.world.entity.animal.pig.Pig(net.minecraft.world.entity.EntityTypes.PIG,mc.level);
+            check(mc.level.getEntity(1000000)==null,"QA entity ID in use");
+            other.setId(1000000);other.setPos(mc.player.position());mc.level.addEntity(other);
+            mc.getConnection().handleDamageEvent(new net.minecraft.network.protocol.game.ClientboundDamageEventPacket(other,other.damageSources().generic()));
+            check(other.hurtTime>0,"other damage missing");other.discard();
+        });
+        step("control-check",350,()->{check(screen().action==4&&VerificationScreen.p.protection==0,"false interrupt");mc.gui.setScreen(null);});
+        var hits=new java.util.concurrent.CompletableFuture<List<Float>>();
+        for(String kind:List.of("attack","fire","poison")){
+            step("server-"+kind,1300,()->{
+                VerificationScreen.p.resetSession();
+                mc.gui.setScreen(new VerificationScreen(null,4,0,()->resumed[0]++));
+                var server=mc.getSingleplayerServer();var uuid=mc.player.getUUID();
+                server.execute(()->{
+                    var player=server.getPlayerList().getPlayer(uuid);player.setGameMode(GameType.SURVIVAL);
+                    switch(kind){
+                        case "attack"->{
+                            float initial=player.getHealth();
+                            player.hurtServer(server.overworld(),player.damageSources().generic(),2);
+                            float first=player.getHealth();
+                            player.hurtServer(server.overworld(),player.damageSources().generic(),4);
+                            hits.complete(List.of(initial,first,player.getHealth()));
+                        }
+                        case "fire"->player.igniteForSeconds(3);
+                        case "poison"->player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,80,1));
+                    }
+                });
+            });
+            step("observed-"+kind,2300,()->{
+                if(kind.equals("attack")){
+                    var hp=hits.getNow(List.of());log("server hits="+hp);
+                    check(hp.size()==3&&hp.get(0)>hp.get(1)&&hp.get(1)>hp.get(2),"both hits must deal damage");
+                }
+                var book=TrustPanel.currentBook();log(kind+" hp="+mc.player.getHealth()+" hurt="+book.get(0).hurt()+" screen="+mc.gui.screen());
+                check(loaded()&&VerificationScreen.p.protection>VerificationScreen.now()&&book.get(0).hurt()==3+List.of("attack","fire","poison").indexOf(kind),"server damage "+kind);
+                var server=mc.getSingleplayerServer();var uuid=mc.player.getUUID();server.execute(()->{
+                    var player=server.getPlayerList().getPlayer(uuid);player.clearFire();player.removeEffect(net.minecraft.world.effect.MobEffects.POISON);player.setHealth(20);
+                });
+            });
+        }
+        step("death",1300,()->{
+            VerificationScreen.p.resetSession();mc.gui.setScreen(new VerificationScreen(null,4,0,()->resumed[0]++));
+            var server=mc.getSingleplayerServer();var uuid=mc.player.getUUID();server.execute(()->server.getPlayerList().getPlayer(uuid).kill(server.overworld()));
+        });
+        step("respawn",1800,()->{
+            check(!mc.player.isAlive()&&!(mc.gui.screen() instanceof VerificationScreen)&&resumed[0]==0,"death");
+            mc.player.respawn();mc.gui.setScreen(null);
+        });
+        until("dimension",1400,()->loaded()&&mc.player.isAlive(),()->{
+            mc.gui.setScreen(new VerificationScreen(null,4,0,()->resumed[0]++));
+            var server=mc.getSingleplayerServer();var uuid=mc.player.getUUID();server.execute(()->{
+                var player=server.getPlayerList().getPlayer(uuid);player.setGameMode(GameType.CREATIVE);
+                player.teleportTo(server.getLevel(Level.NETHER),0,150,0,Set.of(),0,0,true);
+            });
+        });
+        step("disconnect-check",5500,()->{
+            check(loaded()&&mc.level.dimension()==Level.NETHER&&resumed[0]==0,"dimension");
+            mc.gui.setScreen(new VerificationScreen(null,4,0,()->resumed[0]++));
+            mc.level.disconnect(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+            mc.disconnectWithSavingScreen();mc.gui.setScreen(new TitleScreen());
+        });
+        step("disconnected",1000,()->check(mc.level==null&&mc.player==null&&TrustPanel.currentBook()==null&&resumed[0]==0&&VerificationScreen.p.protection==0,"disconnect"));
+        finish();
+    }
     private void scheduleWorld(String world){
         step("world",20000,()->{
             log("world screen="+mc.gui.screen()+" overlay="+mc.gui.overlay()+" distance="+mc.options.getEffectiveRenderDistance());
@@ -1491,6 +2283,7 @@ public final class Probe {
     }
     private final StringBuilder motion=new StringBuilder("ms,step,progress,y,alpha,nav,content,footer\n");
     private void advance()throws Exception{
+        if(watchMail)checkMailDelivery();
         if(mc.gui.screen() instanceof VerificationScreen v && v.panel.page.frame!=null){
             var f=v.panel.page.frame;
             if(f.progress()<1)motion.append(v.panel.ui.time).append(',').append(steps.element().label).append(',').append(f.progress()).append(',').append(f.dy()).append(',').append(f.alpha()).append(',').append(f.group(HvShell.Group.NAV)).append(',').append(f.group(HvShell.Group.CONTENT)).append(',').append(f.group(HvShell.Group.FOOTER)).append('\n');

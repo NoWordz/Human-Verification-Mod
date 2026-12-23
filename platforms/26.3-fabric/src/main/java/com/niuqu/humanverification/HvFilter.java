@@ -10,6 +10,7 @@ import static org.lwjgl.opengl.GL33C.*;
 final class HvFilter implements AutoCloseable {
     private record Key(int source, int width, int height, int divisor, int passes, float radius, long revision) {}
     private Key cached;
+    private boolean closed;
     private final int[] textures = new int[2];
     private int program, vao, fbo, sampler, offset, opacity, w, h;
     private final long context = GlContext.current();
@@ -95,6 +96,7 @@ final class HvFilter implements AutoCloseable {
         return render(source,width,height,frame,revision,1f);
     }
     int render(int source,int width,int height,HvShell.Frame frame,long revision,float multiplier) {
+        if (closed) throw new IllegalStateException("Kawase filter already closed");
         if (frame.strength() <= 0) return 0;
         checkContext();
         Key key = new Key(source,width,height,frame.downsample(),frame.passes(),frame.radius()*multiplier,revision);
@@ -153,7 +155,21 @@ final class HvFilter implements AutoCloseable {
     }
 
     @Override public void close() {
-        checkContext();
+        if (closed) return;
+        if (program == 0) {
+            closed = true;
+            return;
+        }
+        long current = GlContext.current();
+        if (current != context) {
+            // GL names may refer to unrelated objects here. The owner will reclaim them on teardown.
+            closed = true;
+            System.getLogger("humanverification").log(System.Logger.Level.WARNING,
+                "Skipping Kawase deletion outside owning GL context: owner=" + context + ", current=" + current);
+            return;
+        }
+        SkijaRenderBridge.assertOutsideSkijaPass();
+        closed = true;
         glDeleteFramebuffers(fbo);
         glDeleteTextures(textures);
         glDeleteSamplers(sampler);

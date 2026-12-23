@@ -37,6 +37,16 @@ import org.spongepowered.asm.mixin.injection.callback.*;
  @Inject(method="deleteWorld",at=@At("HEAD"),cancellable=true)
  private void hv$delete(CallbackInfo c){if(VerificationScreen.ask(3,()->((WorldSelectionList.WorldListEntry)(Object)this).deleteWorld()))c.cancel();}
 }
+// Damage and health updates can both reset hurtTime to the same value between ticks.
+@Mixin(ClientPacketListener.class) abstract class DamageEvents {
+ @Inject(method="handleDamageEvent",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/Entity;handleDamageEvent(Lnet/minecraft/world/damagesource/DamageSource;)V"))
+ private void hv$damage(net.minecraft.network.protocol.game.ClientboundDamageEventPacket packet,CallbackInfo ci,
+                        @Local net.minecraft.world.entity.Entity target){VerificationScreen.noteDamage(target);}
+}
+@Mixin(net.minecraft.client.player.LocalPlayer.class) abstract class HealthLoss {
+ @Inject(method="hurtTo",at=@At(value="FIELD",opcode=org.objectweb.asm.Opcodes.PUTFIELD,target="Lnet/minecraft/client/player/LocalPlayer;hurtTime:I"))
+ private void hv$health(float health,CallbackInfo ci){VerificationScreen.noteDamage((net.minecraft.client.player.LocalPlayer)(Object)this);}
+}
 @Mixin(Minecraft.class) abstract class Game {
  @Inject(method="tick",at=@At("HEAD"))
  private void hv$validate(CallbackInfo c){VerificationScreen.checkRetry();}

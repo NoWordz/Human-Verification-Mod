@@ -5,6 +5,22 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SurvivalRoundTest {
+    @Test void everyVillagerCanClaimTheLecternInAnySlot(){
+        var random=new Random(53);
+        var positions=new HashSet<List<Integer>>();
+        for(int round=0;round<256;round++){
+            Puzzle q=new Puzzle(53,random,0);
+            assertEquals(4,q.cells.size());
+            assertEquals(Set.of(0,1,2,3),new HashSet<>(q.cells));
+            for(int i=0;i<4;i++){
+                q.select(i,1);
+                assertEquals(q.cells.get(i)==q.survival.variant,q.correct());
+                if(q.correct())positions.add(List.of(q.cells.get(i),i));
+            }
+        }
+        assertEquals(16,positions.size());
+    }
+
     @Test void generatedBoardsAcceptOnlyTheIntendedInputs(){
         var random=new Random(713);
         for(int k=50;k<66;k++)for(int attempt=0;attempt<128;attempt++){

@@ -7,14 +7,19 @@ import java.util.random.RandomGenerator;
 final class Challenge {
     static final int LIGHTS=7, WORDS=8, NUMBERS=9, COOKIE=10, COPPER=11, CAT=12, TROLL=13, MAIL=14;
     static final int COUNT=71;
-    // Physical interaction determines the provider, independently of the underlying round timer.
+    // Group by what the player actually does. Keep IDs stable for saved collections.
     static int provider(int k){
         if(k<0||k>=COUNT)throw new IllegalArgumentException("Unknown challenge "+k);
         return switch(k){
-            case 0,1,2,3,7,13,15,25,29,34,36,43,44,45,46,50,51,59,62,64 -> 0;
-            case 4,16,18,20,21,24,26,35,37,38,39,40,41,52,55,56,61,63,67 -> 1;
-            case 6,14,49,53,58 -> 3;
-            default -> 2;
+            // reCRAFTCHA: visual identification and checkbox checks.
+            case 0,1,2,3,7,13,15,25,29,34,35,36,37,43,44,45,46,50,51,53,59,62 -> 0;
+            // Bedrock Labs: spatial reasoning and Minecraft mechanics.
+            case 4,18,20,21,24,26,38,39,40,41,52,55,56,58,61,63,64,65,67 -> 1;
+            // Jeetest: ordered clicks, dragging, and gestures.
+            case 5,8,9,10,11,12,16,17,19,22,23,27,28,30,31,32,33,42,47,48,54,57,60,66,68,69,70 -> 2;
+            // Claudeflare: access checks, notices, and waiting for server status.
+            case 6,14,49 -> 3;
+            default -> throw new IllegalArgumentException("Unassigned challenge "+k);
         };
     }
     static int service(int kind){

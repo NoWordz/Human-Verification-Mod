@@ -20,9 +20,9 @@ final class Welcome {
         if(connection==null){checked=null;return;}
         if(mc.level==null || mc.player==null || !mc.player.isAlive()
             || mc.player.hurtTime>0 || mc.gui.screen()!=null || mc.gui.overlay()!=null)return;
+        // Both the first welcome and milestone screens invalidate a pending block retry.
+        if(VerificationScreen.waitingFor(4)||VerificationScreen.waitingFor(5))return;
         if(checked==connection){
-            // Opening a screen invalidates a pending block retry. Let the player use it first.
-            if(VerificationScreen.waitingFor(4)||VerificationScreen.waitingFor(5))return;
             var book=TrustPanel.currentBook();
             if(book!=null&&book.pendingEvents()!=0){
                 var screen=new VerificationScreen(null,-1,-1,null);
@@ -39,10 +39,30 @@ final class Welcome {
         if(local!=null){
             // Keep the marker with the save, so reusing its directory name starts fresh.
             file=local.getWorldPath(LevelResource.ROOT).resolve("humanverification").resolve(player+".welcome");
+            Path suspension=file.resolveSibling(player+".suspension");
+            if(!local.isPublished()&&Files.isRegularFile(suspension,LinkOption.NOFOLLOW_LINKS)){
+                try{
+                    int action;
+                    try(var input=Files.newInputStream(suspension,LinkOption.NOFOLLOW_LINKS)){
+                        action=input.read()-'0';
+                        if(action<4||action>9||input.read()!=-1)throw new IOException("Invalid suspension marker");
+                    }
+                    var screen=new VerificationScreen(null,action,Challenge.MAIL,null);
+                    screen.deliveredMail=true;
+                    screen.panel.mail.letter();
+                    mc.gui.setScreen(screen);
+                    if(mc.gui.screen()==screen)Files.delete(suspension);
+                    return;
+                }catch(IOException e){
+                    System.getLogger("humanverification").log(System.Logger.Level.WARNING,"Cannot consume suspension marker",e);
+                    if(mc.gui.screen()!=null){checked=connection;return;}
+                }
+            }
         }else{
             String identity=player+":server:"+server.ip.toLowerCase(Locale.ROOT);
-            file=LocalData.path.resolveSibling("humanverification-visits")
-                .resolve(UUID.nameUUIDFromBytes(identity.getBytes(StandardCharsets.UTF_8)).toString());
+            String key=UUID.nameUUIDFromBytes(identity.getBytes(StandardCharsets.UTF_8)).toString();
+            file=LocalData.storage.resolve("visits").resolve(key);
+            if(Files.exists(LocalData.path.resolveSibling("humanverification-visits").resolve(key))){checked=connection;return;}
         }
         if(Files.exists(file)){checked=connection;return;}
         var screen=new VerificationScreen(null,-1,-1,null);

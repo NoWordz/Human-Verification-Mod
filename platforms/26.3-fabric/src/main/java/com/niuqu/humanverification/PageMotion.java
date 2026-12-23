@@ -155,7 +155,7 @@ final class PageMotion {
             dy=Math.min(dy,HvTokens.LAYOUT_CONTROL_GAP);
             if(y<viewport.y()||y+h>viewport.bottom()){dy=0;scale=1;}
         }
-        Shift shift=new Shift(new Hit(x,y,w,h),dy,scale,viewport,viewport==null||Math.round(255*opacity)>0);
+        Shift shift=new Shift(new Hit(x,y,w,h),dy,scale,viewport,Math.round(255*opacity)>0);
         shifts.add(shift);
         p.ui.x=shift.x(pointerX);p.ui.y=shift.y(pointerY);
         p.c.translate(x+w/2f,y+h/2f+dy);

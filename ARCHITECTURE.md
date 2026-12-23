@@ -4,7 +4,7 @@
 
 ## 构建与分层
 
-main 单分支；根 gradle.properties 统一身份，当前为 v1.0.0 Demo，版本号不代表已公开发布。versions/targets.json 登记目标，buildable 表示允许分发。每个 platforms/<目标> 自带独立 Gradle 工程。用 JDK 25 在 platforms/26.3-fabric 运行 ./gradlew.bat build，环境变量 ATOMLIB_MAVEN_REPO 指向 AtomLib 0.11.2 构建依赖中直接含 com/atom/lib 的目录。输出 build/atomlib-consumer/libs。
+main 单分支；模组版本以根目录 gradle.properties 的 mod_version 为准，版本号不代表已公开发布。versions/targets.json 登记目标，buildable 表示允许分发。每个 platforms/<目标> 自带独立 Gradle 工程。用 JDK 25 在 platforms/26.3-fabric 运行 ./gradlew.bat build，环境变量 ATOMLIB_MAVEN_REPO 指向 AtomLib 0.11.2 构建依赖中直接含 com/atom/lib 的目录。输出 build/atomlib-consumer/libs。
 
 - shared：双语、题库、判题、会话和冷却。题目数据与皮肤独立，不依赖 MC 对象。
 - layers/loader/fabric：客户端注册；gradle/layers.gradle 根据矩阵挂载，只有实际复用需求出现后才扩展版本与映射层。

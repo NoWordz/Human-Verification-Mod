@@ -52,11 +52,37 @@ public final class VerificationScreen extends Screen {
     var m=Minecraft.getInstance();var level=m.level;var player=m.player;
     var screen=m.gui.screen();var menu=player.containerMenu;
     var result=slot.getItem().copy();var carried=menu.getCarried().copy();
+    var inputs=menu instanceof AbstractCraftingMenu crafting?crafting.getInputGridSlots():java.util.List.<Slot>of();
+    var ingredients=inputs.stream().map(s->s.getItem().copy()).toList();
     return ask(7,null,new RetryGate.Target(7,click,()->m.level==level&&m.player==player&&player.isAlive()
         &&m.gui.screen()==screen&&player.containerMenu==menu&&ItemStack.matches(result,slot.getItem())
-        &&ItemStack.matches(carried,menu.getCarried())));
+        &&ItemStack.matches(carried,menu.getCarried())&&sameIngredients(inputs,ingredients)));
+ }
+ private static boolean sameIngredients(java.util.List<Slot> inputs,java.util.List<ItemStack> expected){
+    if(inputs.size()!=expected.size())return false;
+    for(int i=0;i<inputs.size();i++)if(!ItemStack.matches(inputs.get(i).getItem(),expected.get(i)))return false;
+    return true;
  }
  static long now(){return System.nanoTime()/1000000L;}
+ boolean suspendToSave(){
+    var mc=Minecraft.getInstance();
+    var server=mc.getSingleplayerServer();
+    if(action<4||server==null||server.isPublished()||world==null||world!=mc.level||owner==null||owner!=mc.player)return false;
+    try{
+        var file=server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+            .resolve("humanverification").resolve(mc.getUser().getProfileId()+".suspension");
+        java.nio.file.Files.createDirectories(file.getParent());
+        java.nio.file.Files.writeString(file,Integer.toString(action),java.nio.file.StandardOpenOption.CREATE_NEW);
+    }catch(java.io.IOException e){
+        System.getLogger("humanverification").log(System.Logger.Level.WARNING,"Cannot save suspension marker",e);
+        return false;
+    }
+    ended=true; // Settle the delivered letter only.
+    mc.level.disconnect(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+    mc.disconnectWithSavingScreen();
+    mc.gui.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
+    return true;
+ }
  public static boolean ask(int a,Runnable resume){
     return ask(a,resume,null);
  }
@@ -98,17 +124,17 @@ public final class VerificationScreen extends Screen {
  }
  public static boolean use(InteractionHand hand,int a){
     if(a==5)return !retry.consume(5,hand)&&ask(a,null,blockTarget(a,hand));
-    var m=Minecraft.getInstance();var player=m.player;var mode=m.gameMode;
-    var stack=player.getItemInHand(hand).copy();
-    if(m.hitResult instanceof EntityHitResult e){var target=e.getEntity();
-        return ask(a,()->{if(m.gameMode==mode&&target.isAlive()&&target.level()==m.level&&player.isWithinEntityInteractionRange(target,0)&&net.minecraft.world.item.ItemStack.matches(stack,player.getItemInHand(hand)))mode.interact(player,target,e,hand);});}
-    var b=(BlockHitResult)m.hitResult;var pos=b.getBlockPos();var state=m.level.getBlockState(pos);var entity=m.level.getBlockEntity(pos);
-    return ask(a,()->{if(m.gameMode==mode&&m.level.getBlockState(pos)==state&&m.level.getBlockEntity(pos)==entity&&player.isWithinBlockInteractionRange(pos,0)&&net.minecraft.world.item.ItemStack.matches(stack,player.getItemInHand(hand)))mode.useItemOn(player,hand,b);});
+    return ask(a,new PendingUse(hand));
  }
  boolean restoring;
  void restore(){restoring=true;minecraft.gui.setScreen(parent);}
  final Screen parent; final int action; final Runnable resume;
  final Object world,owner;int damage;
+ private boolean hurtDuringCheck;
+ public static void noteDamage(net.minecraft.world.entity.Entity player){
+    if(Minecraft.getInstance().gui.screen() instanceof VerificationScreen screen
+        &&screen.owner==player&&!screen.isPauseScreen())screen.hurtDuringCheck=true;
+ }
  final long night;
  final Panel panel=new Panel(this);
  VerificationScreen(Screen from,int a,int kind,Runnable run){
@@ -128,15 +154,15 @@ public final class VerificationScreen extends Screen {
  @Override public void tick(){
     if(world!=minecraft.level||owner!=minecraft.player||owner!=null&&!minecraft.player.isAlive()){minecraft.gui.setScreen(null);return;}
     if(action==7&&parent instanceof AbstractContainerScreen<?> c&&c.getMenu()!=minecraft.player.containerMenu){minecraft.gui.setScreen(null);return;}
-    if(owner!=null&&!isPauseScreen()&&minecraft.player.hurtTime>damage){end(6);if(action>=0)p.protection=now()+p.settings[2]*1000L;restore();return;}
+    if(owner!=null&&!isPauseScreen()&&(hurtDuringCheck||minecraft.player.hurtTime>damage)){end(6);if(action>=0)p.protection=now()+p.settings[2]*1000L;restore();return;}
     if(owner!=null)damage=minecraft.player.hurtTime;
     if(closing){
         if(panel.shell.frame(now(),panel.mode()).closed()){
-            if(passed)complete();else{end(5);if(action>=4)p.pending|=1<<action;restore();}
+            if(passed)complete();else{end(5);if(action>=4&&!deliveredMail)p.pending|=1<<action;restore();}
         }
     }else panel.update();
  }
- boolean closing,passed;
+ boolean closing,passed,deliveredMail;
  void finish(){closing=passed=true;panel.shell.close(now());}
  private void complete(){
     if(minecraft.gui.screen()!=this)return;

@@ -14,8 +14,12 @@ final class Workshop {
                 start.addAll(List.of(0,1,2,3));start.remove(1+r.nextInt(3));Collections.shuffle(start,r);
             }
             case 67 -> {
-                for(int i=0;i<25;i++)start.add(i==12?2:ring(i)?1:0);
-                start.set(side(2),0);start.set(side(20),0);start.set(side(7),3);
+                int shelves=4+r.nextInt(6);
+                for(int i=0;i<23;i++)start.add(i<shelves?1:0);
+                Collections.shuffle(start,r);
+                int torch=side(7);
+                start.add(torch<12?torch:torch-1,3);
+                start.add(12,2);
             }
             case 68 -> {
                 for(int i=0;i<25;i++)start.add(0);
@@ -43,7 +47,7 @@ final class Workshop {
     static int limit(int type){return type<2?64:16;}
     static int levels(List<Integer> c){
         int shelves=0;
-        for(int i=0;i<25;i++)if(c.get(i)==1&&c.get((2+(i/5-2)/2)*5+2+(i%5-2)/2)==0)shelves++;
+        for(int i=0;i<25;i++)if(ring(i)&&c.get(i)==1&&c.get((2+(i/5-2)/2)*5+2+(i%5-2)/2)==0)shelves++;
         return Math.min(30,2*shelves);
     }
     static int cost(List<Integer> c,int slot,int step){return (8<<step)-1+COST[c.get(slot)];}
@@ -51,8 +55,7 @@ final class Workshop {
         switch(kind){
             case 66 -> {if(!moves.contains(i))moves.add(i);}
             case 67 -> {
-                if(c.get(i)==3)c.set(i,0);
-                else if(ring(i)&&(c.get(i)==1||Collections.frequency(c,1)<15))c.set(i,1-c.get(i));
+                if(i!=12)c.set(i,c.get(i)==0?1:0);
             }
             case 68 -> {
                 int from=moves.isEmpty()?c.indexOf(1):moves.getLast();

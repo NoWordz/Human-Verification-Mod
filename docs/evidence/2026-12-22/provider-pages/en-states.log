@@ -1,0 +1,5 @@
+before paint changed=false
+hidden changed=false
+after escape=30
+53 cells=[2, 0, 3, 1] answer=4
+67 cells=[0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 3, 2, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0] answer=4

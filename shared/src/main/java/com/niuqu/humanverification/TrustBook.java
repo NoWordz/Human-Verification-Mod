@@ -98,7 +98,7 @@ final class TrustBook {
         return i==0?session:i==1?today:lifetime;
     }
     boolean earned(int id){return (achievements&(1<<id))!=0;}
-    static final int[] GOALS={1,5,COUNT,4,1,10,50,100,10,5,COUNT/2,COUNT,1,1,1,1,1,1,1,2,5,3,1,3,1,1,10,3};
+    static final int[] GOALS={1,5,COUNT,4,1,10,50,100,10,5,Math.ceilDiv(COUNT,2),COUNT,1,1,1,1,1,1,1,2,5,3,1,3,1,1,10,3};
     static final int[][] BRANCHES={{0,1,5,6,7,8},{9,10,11,2},{12,13,14,15,16,17},{18,4,19,20,21},{22,23,24,25,26,27}};
     long progress(int id){
         Stats all=sum(-1);
@@ -200,7 +200,7 @@ final class TrustBook {
                 }
             }else{
                 for(int k=0;k<entries;k++)book.lifetime.misses[k]=book.get(k).passed-book.get(k).clean;
-                if(entries>=15&&book.discovered()>=entries/2)book.claimAchievement(10);
+                if(entries>=15&&book.discovered()>=Math.ceilDiv(entries,2))book.claimAchievement(10);
             }
             if(version>=8){
                 book.pendingEvents=in.readUnsignedByte();

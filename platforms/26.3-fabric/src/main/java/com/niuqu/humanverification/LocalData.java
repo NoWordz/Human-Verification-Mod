@@ -6,7 +6,11 @@ import net.fabricmc.loader.api.FabricLoader;
 
 final class LocalData {
  static final Gson gson=new Gson();
- static final Path path=FabricLoader.getInstance().getConfigDir().resolve("humanverification.json");
+ static final Path path=FabricLoader.getInstance().getConfigDir().resolve("human-verification-client.json");
+ static final Path storage=FabricLoader.getInstance().getGameDir().resolve("human-verification");
+ static Path source(Path current,Path legacy){
+    return Files.notExists(current)&&!Files.notExists(legacy)?legacy:current;
+ }
  static final System.Logger log=System.getLogger("humanverification");
  transient Challenge.Draws draws=new Challenge.Draws();
  Policy config=new Policy(),custom;
@@ -16,8 +20,9 @@ final class LocalData {
  transient boolean broken;
  static LocalData load(){
     try{
-        if(Files.notExists(path))return new LocalData();
-        var d=gson.fromJson(Files.readString(path),LocalData.class);
+        Path input=source(path,path.resolveSibling("humanverification.json"));
+        if(Files.notExists(input))return new LocalData();
+        var d=gson.fromJson(Files.readString(input),LocalData.class);
         d.config.migrate();if(d.custom!=null)d.custom.migrate();
         if(d.today.length!=7||d.history.length!=7||d.date==null)throw new IllegalArgumentException("statistics");
         d.midnight();return d;
@@ -29,7 +34,13 @@ final class LocalData {
     if(broken)return false;
     try{
        config.validate();Path tmp=Files.createTempFile(path.getParent(),"hv-",".tmp");
-       Files.writeString(tmp,gson.toJson(this));Files.move(tmp,path,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);return true;
+       try{
+          Files.writeString(tmp,gson.toJson(this));
+          Files.move(tmp,path,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);return true;
+       }catch(Exception e){
+          try{Files.deleteIfExists(tmp);}catch(Exception cleanup){e.addSuppressed(cleanup);}
+          throw e;
+       }
     }catch(Exception e){log.log(System.Logger.Level.ERROR,"Cannot save local data",e);return false;}
  }
  static Policy copy(Policy from){return gson.fromJson(gson.toJson(from),Policy.class);}

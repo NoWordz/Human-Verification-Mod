@@ -3,6 +3,30 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 class PolicyTest {
+    @Test void zeroEffectiveWeightsFallBackOnlyToEnabledGameplayBrands(){
+        for(int action:new int[]{4,5}){
+            p.chance[action]=100;
+            p.weights[action]=new int[]{80,0,20,0};p.enabled=new int[]{0,1,0,1};
+            for(int slot=0;slot<2;slot++){
+                int selected=slot;
+                var draw=new Random(1){@Override public int nextInt(int bound){assertEquals(2,bound);return selected;}};
+                assertEquals(slot==0?1:3,p.request(action,100,draw));
+            }
+            p.enabled=new int[4];assertEquals(-1,p.request(action,200,rng));
+        }
+    }
+    @Test void miningAndBuildingUseIndependentStreaksAndCancellation(){
+        for(int action:new int[]{4,5}){
+            p.resetSession();
+            var draw=new Random(1){@Override public double nextDouble(double bound){return 7;}};
+            for(int i=0;i<4;i++)assertEquals(-1,p.request(action,5000+i*200,draw));
+            assertTrue(p.request(action,5800,draw)>=0);
+            int other=9-action;assertEquals(-1,p.request(other,5800,draw));
+            p.pending=1<<other;p.cooldown=9000;
+            assertEquals(-1,p.request(other,8999,draw));assertTrue(p.request(other,9000,draw)>=0);
+            p.success(9000);assertEquals(-1,p.request(other,9100,draw));
+        }
+    }
     final Random rng=new Random(119);
     final Policy p=new Policy();
     @Test void legacySettingsKeepTheirIndicesAndDefaultLibrarySplit(){

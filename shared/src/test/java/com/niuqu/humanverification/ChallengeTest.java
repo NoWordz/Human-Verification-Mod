@@ -5,6 +5,36 @@ import java.util.random.RandomGenerator;
 import org.junit.jupiter.api.Test;
 
 class ChallengeTest {
+    @Test void providerStyleAndPracticeMembership(){
+        int[][] groups={
+            {0,1,2,3,7,13,15,25,29,34,35,36,37,43,44,45,46,50,51,53,59,62},
+            {4,18,20,21,24,26,38,39,40,41,52,55,56,58,61,63,64,65,67},
+            {5,8,9,10,11,12,16,17,19,22,23,27,28,30,31,32,33,42,47,48,54,57,60,66,68,69,70},
+            {6,14,49}
+        };
+        var seen=new java.util.HashSet<Integer>();
+        for(int b=0;b<groups.length;b++){
+            var entries=Practice.entries(b);
+            for(int k:groups[b]){
+                assertTrue(seen.add(k));assertEquals(b,TrustBook.brand(k),"kind "+k);
+                assertEquals(k==35?3:k==15||k==27?2:1,entries.stream().filter(e->e.kind()==k).count());
+            }
+        }
+        assertEquals(Challenge.COUNT,seen.size());
+        assertEquals(5,Challenge.service(16));
+        for(int k:new int[]{35,37,53})assertEquals(1,Challenge.service(k));
+        for(int k:new int[]{58,64,65})assertEquals(4,Challenge.service(k));
+    }
+    @Test void accessChecksExhaustTheirOwnPoolBeforeRepeating(){
+        var draws=new Challenge.Draws();var random=new java.util.Random(42);
+        int[] last=new int[3];
+        for(int i=0;i<12;i++){
+            int k=draws.draw(3,9,random);
+            if(i>=3)assertEquals(last[i%3],k);
+            last[i%3]=k;
+        }
+        assertEquals(java.util.Set.of(6,14,49),java.util.Set.of(last[0],last[1],last[2]));
+    }
     @Test void caveAndFuelSetsRequireEveryTargetAndNothingElse(){
         var r=new java.util.Random(72);
         var counts=new java.util.HashSet<Integer>();

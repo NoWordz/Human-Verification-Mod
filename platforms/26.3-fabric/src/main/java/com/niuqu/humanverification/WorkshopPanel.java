@@ -27,7 +27,7 @@ final class WorkshopPanel {
         }else p.text(hint,180,121,319,16,dark,true);
         for(int i=0;i<b.tiles.length;i++){
             Hit h=b.tiles[i];int x=b.x(i),y=b.y(i),v=q.cells.get(i),n=q.picks.indexOf(i);
-            float hot=p.ui.interaction(i>=20?i+4:i,p.phase==0&&h.has(p.ui.x,p.ui.y));
+            float hot=p.ui.interaction(i>=20?i+4:i,p.phase==0&&!(k==67&&i==12)&&h.has(p.ui.x,p.ui.y));
             p.page.begin(HvShell.Group.CONTENT,i,h.x(),h.y(),h.w(),h.h());
             p.box(h.x(),h.y(),h.w(),h.h(),n>=0?0xffbbdcff:HvTokens.BUTTON_HOVER);
             p.box(h.x(),h.y(),h.w(),h.h(),((int)(hot*40)<<24)|(blue&0xffffff));
